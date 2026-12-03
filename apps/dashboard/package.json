@@ -35,7 +35,7 @@
   "overrides": {
     "postcss": "^8.5.18",
     "sharp": "^0.35.5",
-    "minimatch": "^11.0.4"
+    "minimatch": "^11.0.8"
   },
   "allowScripts": {
     "esbuild": true,
