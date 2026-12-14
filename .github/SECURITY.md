@@ -11,7 +11,7 @@ report a problem privately.
 **Please don't open a public issue for a security problem.** Use GitHub's
 **Private Vulnerability Reporting (PVR)** instead:
 
-➡️ **[Report a vulnerability](https://github.com/aeonfun/aeon/security/advisories/new)**
+➡️ **[Report a vulnerability](https://github.com/aeonfun/diel-cloud/security/advisories/new)**
 
 (Repo → **Security** tab → **Report a vulnerability**.) This opens a private
 advisory that only the maintainers can see — never a public issue, so a fix can
@@ -43,7 +43,7 @@ rather stay anonymous.
 ## Supported versions
 
 Aeon ships as a public template: your instance is a fork or a copy of it. Security fixes land on the `main`
-branch of [`aeonfun/aeon`](https://github.com/aeonfun/aeon) only.
+branch of [`aeonfun/diel-cloud`](https://github.com/aeonfun/diel-cloud) only.
 
 | Version | Supported |
 |---------|-----------|
@@ -52,11 +52,11 @@ branch of [`aeonfun/aeon`](https://github.com/aeonfun/aeon) only.
 | Older tags / releases | ❌ No |
 
 Instances are self-maintained. To stay current, run the `aeon-update` skill (it
-opens a PR that merges `aeonfun/aeon` into your instance, fork or copy), or merge
+opens a PR that merges `aeonfun/diel-cloud` into your instance, fork or copy), or merge
 by hand:
 
 ```bash
-git remote add upstream https://github.com/aeonfun/aeon.git
+git remote add upstream https://github.com/aeonfun/diel-cloud.git
 git fetch upstream && git merge upstream/main --no-edit
 ```
 

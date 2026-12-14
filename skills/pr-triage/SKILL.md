@@ -27,7 +27,7 @@ Everything else is **external** and gets triaged.
 
 ```markdown
 # Watched Repos
-- aeonfun/aeon
+- aeonfun/diel-cloud
 - aeonfun/aeon-agent
 
 ## Trusted Authors
@@ -190,7 +190,7 @@ Append the triage record to `memory/triaged-prs.json`:
 
 ```json
 {
-  "aeonfun/aeon": [
+  "aeonfun/diel-cloud": [
     {"n": 143, "sha": "abc1234", "at": "2026-04-29", "verdict": "ACCEPTED"},
     {"n": 145, "sha": "def5678", "at": "2026-04-29", "verdict": "DEFER"}
   ]

@@ -15,7 +15,7 @@
   <strong>Multiply yourself ⭐<br/>Give every idea its own swarm, 24/7.<br/>Outwork any company.</strong>
 </p>
 
-> **This is a live Aeon instance**: the growth agent for the Aeon framework, running the aeonfun/aeon repo and $AEON in public. Want your own? **[Run now at www.aeon.fun/connect](https://www.aeon.fun/connect)**, no clone needed. The framework lives at [aeonfun/aeon](https://github.com/aeonfun/aeon); start from there, not from this repo.
+> **This is a live Aeon instance**: the growth agent for the Aeon framework, running the aeonfun/diel-cloud repo and $AEON in public. Want your own? **[Run now at www.aeon.fun/connect](https://www.aeon.fun/connect)**, no clone needed. The framework lives at [aeonfun/diel-cloud](https://github.com/aeonfun/diel-cloud); start from there, not from this repo.
 
 > **🤖 Using a coding agent?** Point it here: **read https://www.aeon.fun/skills/aeon.md and follow the instructions to set up your Aeon agent.**
 
@@ -40,14 +40,14 @@
   <img src="../docs/assets/quickstart-aeon.jpg" alt="Quick start in four steps: Sign in, Connect, Pick, Run. 1 Sign in - log in with GitHub at www.aeon.fun/connect and get your own repo. 2 Connect - connect a model, such as your Claude subscription. 3 Pick skills - toggle skills on and set their schedule. 4 Runs itself - Aeon runs unattended on GitHub Actions." width="100%" />
 </p>
 
-Make your own agent from the framework repo, [aeonfun/aeon](https://github.com/aeonfun/aeon), not from this instance. Three ways in:
+Make your own agent from the framework repo, [aeonfun/diel-cloud](https://github.com/aeonfun/diel-cloud), not from this instance. Three ways in:
 
-1. **Browser (recommended): [Run now at www.aeon.fun/connect](https://www.aeon.fun/connect).** Sign in with GitHub, create your aeon (a public fork or a private copy of aeonfun/aeon), install the Aeon Connect GitHub App on that one repo, connect a model, pick skills. No clone, no terminal, no Node.
+1. **Browser (recommended): [Run now at www.aeon.fun/connect](https://www.aeon.fun/connect).** Sign in with GitHub, create your aeon (a public fork or a private copy of aeonfun/diel-cloud), install the Aeon Connect GitHub App on that one repo, connect a model, pick skills. No clone, no terminal, no Node.
 2. **Coding agent:** paste `read https://www.aeon.fun/skills/aeon.md and follow the instructions to set up your aeon agent` into Claude Code, Codex, Hermes or OpenClaw.
 3. **Terminal:** needs Node.js 20+ and the [GitHub CLI](https://cli.github.com/) (`gh auth login`).
 
    ```bash
-   git clone https://github.com/aeonfun/aeon && cd aeon && ./aeon init
+   git clone https://github.com/aeonfun/diel-cloud && cd aeon && ./aeon init
    ```
 
    `./aeon init` creates your own repo from the template and connects GitHub, a model and a channel. `./aeon` opens the same dashboard locally on [localhost:5555](http://localhost:5555).

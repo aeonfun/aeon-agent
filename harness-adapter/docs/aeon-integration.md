@@ -1,6 +1,6 @@
 # Wiring the harness swap into an aeon instance
 
-A deployment runbook for putting `run-harness` into [aeonfun/aeon](https://github.com/aeonfun/aeon)
+A deployment runbook for putting `run-harness` into [aeonfun/diel-cloud](https://github.com/aeonfun/diel-cloud)
 so a skill can run on **codex, pi, vibe, or kimi** instead of only claude/grok.
 
 > **Historical runbook.** This records the original four-harness wiring. aeon now

@@ -175,19 +175,19 @@ Models (`sort=trendingScore` returns the same ranking that backs the HF front pa
 ```bash
 curl -sf -o /tmp/hf-models.json "https://huggingface.co/api/models?sort=trendingScore&direction=-1&limit=20" \
   -H "accept: application/json" \
-  -H "user-agent: aeon/1.0 (+https://github.com/aeonfun/aeon)"
+  -H "user-agent: aeon/1.0 (+https://github.com/aeonfun/diel-cloud)"
 ```
 Datasets:
 ```bash
 curl -sf -o /tmp/hf-datasets.json "https://huggingface.co/api/datasets?sort=trendingScore&direction=-1&limit=15" \
   -H "accept: application/json" \
-  -H "user-agent: aeon/1.0 (+https://github.com/aeonfun/aeon)"
+  -H "user-agent: aeon/1.0 (+https://github.com/aeonfun/diel-cloud)"
 ```
 Spaces:
 ```bash
 curl -sf -o /tmp/hf-spaces.json "https://huggingface.co/api/spaces?sort=trendingScore&direction=-1&limit=15" \
   -H "accept: application/json" \
-  -H "user-agent: aeon/1.0 (+https://github.com/aeonfun/aeon)"
+  -H "user-agent: aeon/1.0 (+https://github.com/aeonfun/diel-cloud)"
 ```
 
 If the sub-scope is `models` / `datasets` / `spaces`, fetch only that endpoint.

@@ -21,7 +21,7 @@ Copy the skill, plus `vuln-scanner` (its triage and disclosure sections are refe
 mkdir audits && cd audits && git init
 echo ".scan/" >> .gitignore           # clones, build artifacts and fuzz corpora land here
 mkdir -p .claude/skills skills
-git clone --depth 1 https://github.com/aeonfun/aeon /tmp/aeon
+git clone --depth 1 https://github.com/aeonfun/diel-cloud /tmp/aeon
 cp -r /tmp/aeon/skills/sc-audit /tmp/aeon/skills/vuln-scanner .claude/skills/
 cp -r /tmp/aeon/skills/sc-audit skills/   # fixture mode reads skills/sc-audit/fixtures/
 ```

@@ -43,7 +43,7 @@ Every Aeon instance ships this skill at [`.claude/skills/aeon/`](../.claude/skil
 The setup skill also ships as a [Claude Code plugin](https://code.claude.com/docs/en/plugins), so you can install it from a marketplace instead of copying files: versioned, and updatable with `/plugin update`.
 
 ```
-/plugin marketplace add aeonfun/aeon
+/plugin marketplace add aeonfun/diel-cloud
 /plugin install aeon@aeon
 ```
 
@@ -52,7 +52,7 @@ Then type `/aeon` in any session and point it at your instance when it asks whic
 The same plugin installs on **Codex** too - it ships a Codex manifest and a repo-scoped marketplace catalog (`.agents/plugins/marketplace.json`):
 
 ```
-codex plugin marketplace add aeonfun/aeon
+codex plugin marketplace add aeonfun/diel-cloud
 codex plugin add aeon@aeon
 ```
 

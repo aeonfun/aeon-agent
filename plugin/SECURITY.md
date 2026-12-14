@@ -14,8 +14,8 @@ reads or writes secret values.
 
 Report security issues against the upstream repository rather than here:
 
-- Full policy: https://github.com/aeonfun/aeon/security/policy
-- Private report: https://github.com/aeonfun/aeon/security/advisories/new
+- Full policy: https://github.com/aeonfun/diel-cloud/security/policy
+- Private report: https://github.com/aeonfun/diel-cloud/security/advisories/new
 
 Please do not open a public issue for a suspected vulnerability. We aim to
 acknowledge reports within a few days.

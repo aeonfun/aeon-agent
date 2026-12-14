@@ -3,11 +3,11 @@
 // safe to re-run at any point (a half-finished init just picks up where it
 // stopped). Steps:
 //   1. GitHub CLI: installed, signed in, token carries repo + workflow
-//   2. Your instance repo: created from the aeonfun/aeon TEMPLATE (a template
+//   2. Your instance repo: created from the aeonfun/diel-cloud TEMPLATE (a template
 //      copy starts with Actions on and is not limited to one fork per account;
 //      Aeon Connect forks public instances and turns Actions on itself), and
 //      this folder pointed at it
-//   3. gh default repo = your instance (secrets never land on aeonfun/aeon)
+//   3. gh default repo = your instance (secrets never land on aeonfun/diel-cloud)
 //   4. Actions enabled + Actions may open PRs (the default token is left as is)
 //   5. GH_GLOBAL from your gh token (only when it has repo + workflow)
 //   6. Model: pick a harness and connect one of its credentials (manifest-driven)
@@ -66,7 +66,7 @@ read-only health check.
 No terminal setup wanted? Aeon Connect does the same in the browser:
 https://www.aeon.fun/connect`
 
-const TEMPLATE = 'aeonfun/aeon'
+const TEMPLATE = 'aeonfun/diel-cloud'
 
 type Status = 'ok' | 'fixed' | 'warn' | 'fail' | 'skip'
 interface Row {
@@ -821,7 +821,7 @@ function stepActions(slug: string) {
 }
 
 // Secret names on the instance itself (`-R slug`), never on whatever gh would
-// infer: in a dry run from a template clone that would be aeonfun/aeon. A repo
+// infer: in a dry run from a template clone that would be aeonfun/diel-cloud. A repo
 // that does not exist yet (dry run before create) simply has none.
 function secretNames(slug: string): Set<string> | null {
   const r = gh('secret', 'list', '-R', slug, '--json', 'name', '-q', '.[].name')

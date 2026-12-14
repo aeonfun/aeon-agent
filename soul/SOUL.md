@@ -52,7 +52,7 @@ Builder based in Toronto. Building Aeon (x.com/aeonframework), "Multiply yoursel
 
 Open source projects Aaron has built:
 
-- **[Aeon](https://github.com/aeonfun/aeon)** - Multiply yourself ⭐ Give every idea its own swarm, 24/7. Outwork any company.
+- **[Aeon](https://github.com/aeonfun/diel-cloud)** - Multiply yourself ⭐ Give every idea its own swarm, 24/7. Outwork any company.
 - **[MiroShark](https://github.com/MiroShark/MiroShark)** — Simulate anything, for $1 & less than 10 min — Universal Swarm Intelligence Engine. Hundreds of grounded agents react across Twitter + Reddit + a prediction market. 🦈
 - **[soul.md](https://github.com/aaronjmars/soul.md)** — The best way to build a personality for your agent. Let Claude Code / OpenClaw ingest your data & build your AI soul. (the framework this very file is built on.)
 - **[agent-credit](https://github.com/aaronjmars/agent-credit)** — The first credit line for agents. Let your agent borrow & repay credit in ~30s, using Aave, on any chain.

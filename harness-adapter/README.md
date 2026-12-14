@@ -15,7 +15,7 @@ argument, keep everything else. `.github/workflows/aeon.yml` runs **every** skil
 through it, whichever harness is configured (claude is wrapped in the multi-provider
 gateway cascade; `scripts/run-grok.sh` is now setup-only), so everything downstream
 (scoring, token accounting, memory, notifications) is unchanged. The pattern
-generalizes [aeonfun/aeon](https://github.com/aeonfun/aeon)'s original `run-grok.sh`,
+generalizes [aeonfun/aeon](https://github.com/aeonfun/diel-cloud)'s original `run-grok.sh`,
 which proved it for one harness.
 
 ```sh
@@ -278,7 +278,7 @@ docs/aeon-integration.md  deployment runbook: wiring the swap into a live aeon
 ## Credits
 
 The normalize-to-Claude's-envelope pattern, the grok permission stance, and the
-thought-firewall come from [aeonfun/aeon](https://github.com/aeonfun/aeon)'s
+thought-firewall come from [aeonfun/aeon](https://github.com/aeonfun/diel-cloud)'s
 `run-grok.sh`.
 
 MIT — see [LICENSE](LICENSE).

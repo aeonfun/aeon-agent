@@ -60,7 +60,7 @@ ROOT=$(records "$ROOT_CFG")
 # aeon.yml (heartbeat var/schedule, chains, reactive triggers), so on an instance
 # these would go red on every push with nothing broken. The structural checks
 # below (no stray skill records, every entry parses) hold everywhere.
-if [ "${GITHUB_REPOSITORY:-aeonfun/aeon}" = "aeonfun/aeon" ]; then
+if [ "${GITHUB_REPOSITORY:-aeonfun/diel-cloud}" = "aeonfun/diel-cloud" ]; then
   has   "root: heartbeat enabled"         "$ROOT" "skill|heartbeat|true|0 8 * * *|"
   has   "root: dev-loop chain is manual"  "$ROOT" "chain|dev-loop|workflow_dispatch|feature,pr-review"
   hasnt "root: no morning-digest chain (commented example)" "$ROOT" "^chain\|morning-digest\|"
