@@ -154,8 +154,8 @@ check_envelope() {  # check_envelope ENVELOPE_FILE WANT_USAGE(1|0)
 # setting install-harness.sh staged is one this CLI version really sends.
 check_attribution() {
   jq -se 'map(select(.method == "POST")) | length > 0 and all(.[]; .headers as $h
-            | $h["http-referer"] == "https://www.aeon.fun" and $h["x-openrouter-title"] == "Aeon"
-              and $h["x-title"] == "Aeon" and $h["x-openrouter-categories"] == "personal-agent,cloud-agent")' \
+            | $h["http-referer"] == "https://www.aeon.fun" and $h["x-openrouter-title"] == "Diel Cloud"
+              and $h["x-title"] == "Diel Cloud" and $h["x-openrouter-categories"] == "personal-agent,cloud-agent")' \
       "$FAKE_LOG" >/dev/null 2>&1 \
     && pass "every model call carried the OpenRouter app attribution headers" \
     || bad "attribution headers missing: $(jq -sc 'map(select(.method == "POST") | {path, referer: .headers["http-referer"], title: .headers["x-openrouter-title"], x_title: .headers["x-title"], cats: .headers["x-openrouter-categories"]})' "$FAKE_LOG")"

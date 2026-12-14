@@ -84,13 +84,13 @@ mkdir -p "$TMP/or"
 OPENROUTER_API_KEY=sk-or-test PATH="$TMP/bin:$PATH" RH_LIB="$ROOT/harness-adapter/lib" \
   RH_TMPDIR="$TMP/or" RH_PROMPT_FILE="$TMP/prompt" bash "$ROOT/harness-adapter/adapters/hermes.sh" >/dev/null
 want=$(printf '%s\n' 'model:' '  default_headers:' '    "HTTP-Referer": "https://www.aeon.fun"' \
-  '    "X-OpenRouter-Title": "Aeon"' '    "X-Title": "Aeon"' '    "X-OpenRouter-Categories": "personal-agent,cloud-agent"')
+  '    "X-OpenRouter-Title": "Diel Cloud"' '    "X-Title": "Diel Cloud"' '    "X-OpenRouter-Categories": "personal-agent,cloud-agent"')
 [ "$(cat "$TMP/or/seen-config" 2>/dev/null)" = "$want" ] || {
   echo "hermes OpenRouter attribution config wrong: $(cat "$TMP/or/seen-config" 2>/dev/null)" >&2
   exit 1
 }
 if command -v python3 >/dev/null 2>&1 && python3 -c 'import yaml' 2>/dev/null; then
-  python3 -c 'import sys, yaml; h = yaml.safe_load(open(sys.argv[1]))["model"]["default_headers"]; sys.exit(h["X-OpenRouter-Title"] != "Aeon")' \
+  python3 -c 'import sys, yaml; h = yaml.safe_load(open(sys.argv[1]))["model"]["default_headers"]; sys.exit(h["X-OpenRouter-Title"] != "Diel Cloud")' \
     "$TMP/or/seen-config" || { echo 'hermes attribution config is not valid YAML' >&2; exit 1; }
 fi
 mkdir -p "$TMP/nous"

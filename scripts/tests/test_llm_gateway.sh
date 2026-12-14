@@ -150,8 +150,8 @@ or_model() {  # $1 = run model id; prints the MODEL the arm resolves
   export GATEWAY=openrouter OPENROUTER_API_KEY=test-key MODEL=claude-sonnet-5-5
   # shellcheck disable=SC1090
   source "$GW" >/dev/null
-  [ "$ANTHROPIC_CUSTOM_HEADERS" = "$(printf '%s\n' 'HTTP-Referer: https://www.aeon.fun' 'X-OpenRouter-Title: Aeon' \
-      'X-Title: Aeon' 'X-OpenRouter-Categories: personal-agent,cloud-agent')" ]
+  [ "$ANTHROPIC_CUSTOM_HEADERS" = "$(printf '%s\n' 'HTTP-Referer: https://www.aeon.fun' 'X-OpenRouter-Title: Diel Cloud' \
+      'X-Title: Diel Cloud' 'X-OpenRouter-Categories: personal-agent,cloud-agent')" ]
 ) && pass "openrouter: ANTHROPIC_CUSTOM_HEADERS carries referer, both titles and categories" \
   || bad "openrouter: ANTHROPIC_CUSTOM_HEADERS carries referer, both titles and categories"
 ( export GATEWAY=openrouter OPENROUTER_API_KEY=test-key MODEL=claude-sonnet-5-5 \
