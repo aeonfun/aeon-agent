@@ -1,22 +1,20 @@
-## Heartbeat: ambient fleet check, 2026-11-12 22:28 UTC
+🚨 Heartbeat: DEGRADED
 
-**Status: 🟡 WATCH.** Nothing new needs attention, so no notification was sent. The only flag is an older carry-over, already reported in the 01:03 run.
+🔴 DEGRADED: the fleet has gone quiet since 11-13.
 
-- **P0 (failed / stuck skills): clean.** No skill has a failed status, a stuck dispatch, or consecutive failures. Heartbeat's last success was 01:04 UTC today, inside the 36h self-check window.
-- **P1 (PRs / urgent issues): clean.** No open PRs and no urgent-labelled issues.
-- **P2 (memory follow-ups): carry-over.** Nine `health:` issues (#230, #231, #234, #247, #248, #258, #270, #271, #272) are still open on GitHub, while `memory/issues/INDEX.md` shows 0 open. The `AGENTS.md` deletion and the untracked `notify`, `notify-jsonrender`, and `secretcurl` files also persist. This was already reported at 01:03 today, so it is deduped.
-- **P3 (missing or overdue scheduled skills): clean.** All nine enabled skills are within 2x their schedule interval.
+🔴 STALE: no scheduled skill has a recorded success since 2026-11-13.
+- token-report 31d, tweet-digest 32d, changelog / holdings / repo-pulse / shiplog 35d, memory-flush 36d
+- heartbeat's own last success is 2026-11-12 22:29 UTC, past the 36h self-check.
 
-**Token pulse:** I regenerated it from today's token report, which replaces the 11-11 BREAKDOWN figures. AEON is at $0.00001786, +12.0% over 24h, verdict RALLYING.
+🟡 FAILED: heartbeat failed 2026-12-14 21:59 UTC (exit 1, OpenRouter gateway pin). consecutive_failures 1.
 
-**Next scheduled run on the page:** token-report at 06:00 UTC on 2026-11-13. The heartbeat slot at 19:00 UTC today had already passed.
+🟡 STALLED: aeon-update's log entry says push rejected (GitHub App token lacks `workflows`). No open PR, but cron-state shows a 18:38 UTC success. Verify the branch landed.
 
-## Summary
+🟡 NO STATE: diel-cloud-update is enabled but has no cron-state entry.
 
-**Files modified**
-- `docs/status.md`: rewritten with the new timestamp, the current token pulse, the nine-skill health table, and the next scheduled run.
-- `memory/logs/2026-11-12.md`: appended a `### heartbeat` entry (`mode: ambient`) with the findings.
+🔵 MEMORY: `AGENTS.md` deleted, and `notify` / `notify-jsonrender` / `secretcurl` untracked since 08-18.
 
-**Follow-up needed (operator)**
-- Close the nine stale `health:` issues on GitHub, or fix the auto-close logic. This is the same item the 11-08 to 11-12 runs have carried.
-- Decide what to do with the `AGENTS.md` deletion and the three untracked root files.
+Git and logs: main has no commits since 11-13 except today's c98ab75. No logs exist for 11-14 through 12-13. I can't tell from the repo whether the runs stopped or only the state write-back did. Check the Actions runs before assuming either.
+
+Next scheduled run: token-report, 2026-12-15 06:00 UTC.
+Status page regenerated: docs/status.md.

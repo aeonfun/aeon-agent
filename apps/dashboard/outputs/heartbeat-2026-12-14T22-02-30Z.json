@@ -1,0 +1,194 @@
+{
+  "root": "card",
+  "state": {},
+  "elements": {
+    "card": {
+      "type": "Card",
+      "props": {
+        "title": "🚨 Heartbeat: DEGRADED"
+      },
+      "children": [
+        "main"
+      ]
+    },
+    "main": {
+      "type": "Stack",
+      "props": {
+        "direction": "vertical",
+        "gap": "lg"
+      },
+      "children": [
+        "degraded",
+        "sep1",
+        "stale",
+        "stale_table",
+        "stale_note",
+        "sep2",
+        "failed",
+        "failures_stat",
+        "stalled",
+        "nostate",
+        "memory",
+        "sep3",
+        "git_h",
+        "git_text",
+        "sep4",
+        "next_run",
+        "status_page"
+      ]
+    },
+    "degraded": {
+      "type": "Alert",
+      "props": {
+        "type": "error",
+        "title": "🔴 DEGRADED",
+        "message": "The fleet has gone quiet since 11-13."
+      }
+    },
+    "sep1": {
+      "type": "Separator",
+      "props": {
+        "orientation": "horizontal"
+      }
+    },
+    "stale": {
+      "type": "Alert",
+      "props": {
+        "type": "error",
+        "title": "🔴 STALE",
+        "message": "No scheduled skill has a recorded success since 2026-11-13."
+      }
+    },
+    "stale_table": {
+      "type": "Table",
+      "props": {
+        "columns": [
+          "Skill",
+          "Days since last success"
+        ],
+        "rows": [
+          [
+            "token-report",
+            "31d"
+          ],
+          [
+            "tweet-digest",
+            "32d"
+          ],
+          [
+            "changelog",
+            "35d"
+          ],
+          [
+            "holdings",
+            "35d"
+          ],
+          [
+            "repo-pulse",
+            "35d"
+          ],
+          [
+            "shiplog",
+            "35d"
+          ],
+          [
+            "memory-flush",
+            "36d"
+          ]
+        ]
+      }
+    },
+    "stale_note": {
+      "type": "Text",
+      "props": {
+        "text": "heartbeat's own last success is 2026-11-12 22:29 UTC, past the 36h self-check.",
+        "variant": "body"
+      }
+    },
+    "sep2": {
+      "type": "Separator",
+      "props": {
+        "orientation": "horizontal"
+      }
+    },
+    "failed": {
+      "type": "Alert",
+      "props": {
+        "type": "warning",
+        "title": "🟡 FAILED",
+        "message": "heartbeat failed 2026-12-14 21:59 UTC (exit 1, OpenRouter gateway pin). consecutive_failures 1."
+      }
+    },
+    "failures_stat": {
+      "type": "Stat",
+      "props": {
+        "label": "consecutive_failures",
+        "value": "1"
+      }
+    },
+    "stalled": {
+      "type": "Alert",
+      "props": {
+        "type": "warning",
+        "title": "🟡 STALLED",
+        "message": "aeon-update's log entry says push rejected (GitHub App token lacks `workflows`). No open PR, but cron-state shows a 18:38 UTC success. Verify the branch landed."
+      }
+    },
+    "nostate": {
+      "type": "Alert",
+      "props": {
+        "type": "warning",
+        "title": "🟡 NO STATE",
+        "message": "diel-cloud-update is enabled but has no cron-state entry."
+      }
+    },
+    "memory": {
+      "type": "Alert",
+      "props": {
+        "type": "info",
+        "title": "🔵 MEMORY",
+        "message": "`AGENTS.md` deleted, and `notify` / `notify-jsonrender` / `secretcurl` untracked since 08-18."
+      }
+    },
+    "sep3": {
+      "type": "Separator",
+      "props": {
+        "orientation": "horizontal"
+      }
+    },
+    "git_h": {
+      "type": "Heading",
+      "props": {
+        "text": "Git and logs",
+        "level": "h3"
+      }
+    },
+    "git_text": {
+      "type": "Text",
+      "props": {
+        "text": "main has no commits since 11-13 except today's c98ab75. No logs exist for 11-14 through 12-13. I can't tell from the repo whether the runs stopped or only the state write-back did. Check the Actions runs before assuming either.",
+        "variant": "body"
+      }
+    },
+    "sep4": {
+      "type": "Separator",
+      "props": {
+        "orientation": "horizontal"
+      }
+    },
+    "next_run": {
+      "type": "Text",
+      "props": {
+        "text": "Next scheduled run: token-report, 2026-12-15 06:00 UTC.",
+        "variant": "body"
+      }
+    },
+    "status_page": {
+      "type": "Text",
+      "props": {
+        "text": "Status page regenerated: docs/status.md.",
+        "variant": "muted"
+      }
+    }
+  }
+}

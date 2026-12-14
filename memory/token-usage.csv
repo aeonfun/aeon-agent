@@ -726,3 +726,4 @@ date,skill,model,input_tokens,output_tokens,cache_read,cache_creation
 2026-11-12,heartbeat,claude-haiku-5-5,18,10364,453091,72766
 2026-11-13,token-report,claude-sonnet-5-5,18,6641,399837,45699
 2026-12-14,aeon-update,claude-sonnet-5-5,34,6325,712665,47206
+2026-12-14,heartbeat,anthropic/claude-haiku-5.5,22,17505,873981,107719
