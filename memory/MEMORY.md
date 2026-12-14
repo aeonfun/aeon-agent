@@ -16,7 +16,7 @@ type: Index
 `token-report` reads this table. Latest 11-08: price 0.00001998, 24h -1.5%, 7d +6.3%, 30d +1.8%, CONSOLIDATING (11-04 spike 0.00002469 +33.8%, then SLIDING 11-05/06). Holdings 11-02: 15.18% of supply. [source: logs/2026-11-08#token-report]
 
 ## Watched Repos
-See `memory/watched-repos.md` - `aeonfun/diel-cloud`, `aeonfun/aeon-agent`, `aeonfun/minitor`.
+See `memory/watched-repos.md` - `aeonfun/diel-cloud`, `aeonfun/diel-cloud-aeon`, `aeonfun/minitor`.
 
 ## Recent Articles
 Full history: `memory/topics/articles-history.md` (no repo-article/project-lens pieces since 2026-06-24; shiplog/token-report/holdings are routine, untracked here).
