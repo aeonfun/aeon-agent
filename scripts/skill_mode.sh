@@ -55,14 +55,14 @@ BASE_TOOLS="$BASE_TOOLS,Bash(cd:*)"
 BASE_TOOLS="$BASE_TOOLS,Bash(date:*),Bash(echo:*),Bash(node:*),Bash(npm:*),Bash(npx:*)"
 BASE_TOOLS="$BASE_TOOLS,Bash(head:*),Bash(tail:*),Bash(wc:*),Bash(sort:*),Bash(grep:*)"
 # base64 is a pure stdin-to-stdout filter like head/tail. Six write-tier skills
-# (strategy-builder, article, fork-fleet, fleet-control, pr-review, aeon-update)
+# (strategy-builder, article, fork-fleet, fleet-control, pr-review, diel-cloud-update)
 # read GitHub file contents via `gh api ... --jq .content | base64 -d`; without
-# this grant the whole pipe is denied (live: strategy-builder on aeon-test lost
+# this grant the whole pipe is denied (live: strategy-builder on a test instance lost
 # the README and drafted from a partial read).
 BASE_TOOLS="$BASE_TOOLS,Bash(base64:*)"
 # The run-audit wrapper. skill-health documents ./scripts/skill-runs as a primary
 # data source (so did several since-retired skills), but no tier granted it, so every documented call was denied. That was
-# the trigger for ISS-001 on aeon-compute: skill-health, unable to reach its own
+# the trigger for ISS-001 on a compute instance: skill-health, unable to reach its own
 # data source, burned turns working around the denial and hit the 30m GH Actions
 # job timeout on two consecutive runs. Safe in the base tier: the script only
 # does `gh api` GET reads + jq + date (no repo/network mutation), and its inner
@@ -110,6 +110,12 @@ WRITE_TOOLS="$WRITE_TOOLS,Bash(./scripts/feature-open-pr.sh:*)"
 # pr-review asks GitHub whether it already reviewed a PR at its head commit, with
 # the same receipt count the dev-loop gate uses, before posting another review.
 WRITE_TOOLS="$WRITE_TOOLS,Bash(./scripts/dev-loop-review.sh:*)"
+# install-skill (the dashboard "Install" button's backend) must run the repo's own
+# hardened installer and the catalog regenerators its SKILL.md names. Without these
+# the claude harness denies the installer's first call (`--dry-run`) and the install
+# can never complete in Actions. Scoped to these exact repo scripts, not a general runner.
+WRITE_TOOLS="$WRITE_TOOLS,Bash(bin/install-skill-pack:*),Bash(./bin/install-skill-pack:*)"
+WRITE_TOOLS="$WRITE_TOOLS,Bash(bin/generate-skills-json:*),Bash(bin/generate-packs-json:*)"
 # Foundry bare-names + the key-safe runner for deploy-uni-hook. Foundry is staged by
 # scripts/stage-deploy-uni-hook.sh (the sandbox denies in-run installs); the skill then
 # builds/simulates/broadcasts by bare name. `./hook-deploy.sh` hides the deployer key
@@ -130,10 +136,10 @@ WRITE_TOOLS="$WRITE_TOOLS,Bash(solc-select:*),Bash(crytic-compile:*),Bash(echidn
 # not a permission one, so no Bash(cargo-audit)/Bash(pocket-ic) grant is required.
 
 resolve_mode() {
-  # var (the runtime selector, e.g. SKILL_VAR from aeon.yml/mcp-server) is
+  # var (the runtime selector, e.g. SKILL_VAR from diel-cloud.yml/mcp-server) is
   # optional and checked first: vuln-scanner's shadow/compare evaluation
   # forces read-only regardless of the skill's own mode: frontmatter. This is
-  # the one place that check lives - every dispatch surface (aeon.yml via
+  # the one place that check lives - every dispatch surface (diel-cloud.yml via
   # resolve-riva-capabilities.sh, apps/mcp-server/src/skill-executor.ts) must
   # call in here rather than keep its own copy of the selector pattern.
   local skill="$1" var="${2:-}"
@@ -144,7 +150,7 @@ resolve_mode() {
   # `mode:` frontmatter scalar via the shared _fm reader (strips inline comment,
   # quotes, and surrounding ws); absent file/field -> "" -> the write default.
   local m
-  m=$(_fm "$skill" mode)
+  m=$(_fm "$skill" mode | tr '[:upper:]' '[:lower:]')
   case "$m" in
     read-only|readonly|read_only) echo "read-only" ;;
     write|"")                     echo "write" ;;
@@ -155,8 +161,14 @@ resolve_mode() {
 is_shadow_selector() {
   local skill="$1" var="${2:-}"
   [ "$skill" = "vuln-scanner" ] || return 1
+  # Fail closed on padding: trim surrounding whitespace (space, tab, CR, LF)
+  # first, and treat a selector word followed by whitespace as that selector.
+  # A model still reads " shadow", "shadow\r\n" or "shadow x" as a shadow run,
+  # so those must get the read-only tier too, not fall through to write.
+  var="${var#"${var%%[![:space:]]*}"}"
+  var="${var%"${var##*[![:space:]]}"}"
   case "$var" in
-    shadow|shadow:*|compare|compare:*) return 0 ;;
+    shadow|shadow:*|shadow[[:space:]]*|compare|compare:*|compare[[:space:]]*) return 0 ;;
     *) return 1 ;;
   esac
 }
@@ -165,7 +177,7 @@ is_shadow_selector() {
 write_tools() { echo "$BASE_TOOLS,$WRITE_TOOLS"; }
 
 # --- Standing notes for a read-only run --------------------------------------
-# Several read-only skills (aeon-doctor, github-trending's long slate, and every
+# Several read-only skills (diel-cloud-doctor, github-trending's long slate, and every
 # skill whose SKILL.md says `./notify -f <file>`) tell the model to write the
 # notify body to a scratch file first. On the claude harness that cannot work:
 # this tier has no Write tool and Claude Code refuses shell redirection into a
@@ -174,7 +186,7 @@ write_tools() { echo "$BASE_TOOLS,$WRITE_TOOLS"; }
 # keeps the tier exactly as narrow as it is: ./notify reads its body from stdin
 # (`-f -`), and a quoted heredoc into ./notify is a single Bash(./notify:*) call,
 # which the allowlist above already permits. This note tells the model so up
-# front, because the skills themselves still say "scratch file". aeon.yml (and
+# front, because the skills themselves still say "scratch file". diel-cloud.yml (and
 # scripts/dry-run.sh) pass it as --append-system-prompt on read-only runs.
 read_only_run_notes() {
   cat <<'NOTES'
@@ -252,7 +264,7 @@ NOTES
 #   * grok's own `--sandbox read-only` is silently ignored on grok 0.2.101 (writes
 #     still land) and nest-conflicts with the wrapper sandbox.
 #
-# So read-only on grok - as on all nine harnesses - is enforced by the dispatcher's
+# So read-only on grok - as on all ten harnesses - is enforced by the dispatcher's
 # OS sandbox (harness-adapter/lib/sandbox.sh: bwrap / sandbox-exec write-locks the
 # workspace) plus the workflow's post-run revert. Nothing about that is expressible
 # in this file, which is why the mapping is gone instead of rewritten.
@@ -269,7 +281,7 @@ NOTES
 #   verify: true            # was --check; grok 1.x removed it (adapter ignores, with a notice)
 #
 # Output is `export GROK_X=...` lines for exactly the fields present, so unset
-# fields fall through to the adapter's defaults. aeon.yml's grok branch evals this.
+# fields fall through to the adapter's defaults. diel-cloud.yml's grok branch evals this.
 # (This note used to reserve GROK_JSON_SCHEMA for the scorer. The scorer never
 # set it and now goes schema-less deliberately, so the knob is gone.)
 # read one frontmatter scalar (first '---' block), stripping inline # comment,
@@ -278,9 +290,10 @@ _fm() {
   local skill="$1" key="$2" f="skills/$1/SKILL.md"
   [ -f "$f" ] || return 0
   awk -v k="$key" '
+    { sub(/\r$/,"") }
     /^---$/{n++; next}
     n!=1{next}
-    /^[^ \t]/{inmeta=0}
+    /^[^ \t#]/{inmeta=0}
     /^metadata:/{inmeta=1}
     # legacy top-level scalar, or the Agent Skills spec form nested under metadata:
     $0 ~ "^"k":" || (inmeta && $0 ~ "^[ \t]+"k":") {

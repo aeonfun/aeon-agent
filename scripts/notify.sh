@@ -1,10 +1,10 @@
 #!/usr/bin/env bash
-# Aeon notify — committed source of truth for the ./notify command.
+# Diel Cloud notify — committed source of truth for the ./notify command.
 # The workflow copies this to ./notify before each run (was a heredoc inline).
 #
 # Phase 2 (#912): this is now a QUEUE-WRITER ONLY. It never reads a channel token
 # and never touches the wire. A skill call writes ONE structured payload to
-# $AEON_PENDING_DIR/notify-queue/<TS>.json; the post-run "Send pending notifications"
+# $DIELCLOUD_PENDING_DIR/notify-queue/<TS>.json; the post-run "Send pending notifications"
 # workflow step owns the tokens and does the actual send via scripts/notify-deliver.sh.
 # Moving delivery post-run keeps TELEGRAM_*/DISCORD_*/SLACK_*/BUZZ_*/NOTIFY_EMAIL_*
 # out of the process env the skill runs in — a skill can ask for a message but can
@@ -148,9 +148,9 @@ fi
 # --- staging area for notify's queue ----------------------------------------
 # MUST live outside the workspace. A read-only skill runs under an OS sandbox that
 # mounts the repo read-only, so a queue inside the workspace cannot be written. The
-# workflow exports AEON_PENDING_DIR; the fallbacks keep local runs + other entry
+# workflow exports DIELCLOUD_PENDING_DIR (legacy AEON_PENDING_DIR is still read); the fallbacks keep local runs + other entry
 # points working.
-PENDING_DIR="${AEON_PENDING_DIR:-${RUNNER_TEMP:-${TMPDIR:-/tmp}}/aeon-pending}"
+PENDING_DIR="${DIELCLOUD_PENDING_DIR:-${AEON_PENDING_DIR:-${RUNNER_TEMP:-${TMPDIR:-/tmp}}/diel-cloud-pending}}"
 mkdir -p "$PENDING_DIR" 2>/dev/null || true
 
 # Dedup within this run — same rendered message never queued twice
@@ -179,9 +179,11 @@ fi
 
 # --- Telegram reply_markup (computed in-run; needs the messages.yml state probe) ---
 # GLOBAL quick-action buttons: every skill notification gets a "Run again" +
-# "Schedule weekly" row, keyed to $SKILL_NAME so a tap re-runs it (callback
+# "Schedule weekly" + "Details" row, keyed to $SKILL_NAME so a tap re-runs it (callback
 # run:<skill>) or schedules it weekly (schedule:<skill>:weekly, handled in
-# scripts/telegram-route.sh). Skipped when there's no skill context, when the name is
+# scripts/telegram-route.sh). "Details" (details:<skill>) shows the skill's full
+# latest output; in instant mode the Worker sends it as an ephemeral reply only
+# the tapper sees, so a long report never floods a shared chat. Skipped when there's no skill context, when the name is
 # too long for callback_data's 64-byte budget, or on a force_reply prompt (Telegram
 # forbids inline buttons + force_reply on one message — the deliberate ask wins).
 #
@@ -194,14 +196,15 @@ fi
 #   • active                                  -> attach (inbound is live)
 #   • disabled_manually / disabled_inactivity -> suppress (operator turned it off)
 #   • unknown / unreachable                   -> attach (fail open)
-# Overrides: TELEGRAM_FORCE_BUTTONS=1 forces attach; AEON_MESSAGES_WF_STATE=<state>
+# Overrides: TELEGRAM_FORCE_BUTTONS=1 forces attach; DIELCLOUD_MESSAGES_WF_STATE=<state>
+# (legacy AEON_MESSAGES_WF_STATE)
 # skips the API call (operator override + test hook). The reply_markup is written into
 # the queue payload; notify-deliver.sh attaches it to the last Telegram chunk.
 INBOUND_OK=true
 if [ "${TELEGRAM_FORCE_BUTTONS:-}" != "1" ]; then
-  MSG_WF_STATE="${AEON_MESSAGES_WF_STATE:-}"
+  MSG_WF_STATE="${DIELCLOUD_MESSAGES_WF_STATE:-${AEON_MESSAGES_WF_STATE:-}}"
   if [ -z "$MSG_WF_STATE" ]; then
-    WF_STATE_CACHE="${TMPDIR:-/tmp}/.aeon-messages-wf-state-${GITHUB_RUN_ID:-$$}"
+    WF_STATE_CACHE="${TMPDIR:-/tmp}/.diel-cloud-messages-wf-state-${GITHUB_RUN_ID:-$$}"
     if [ -f "$WF_STATE_CACHE" ]; then
       MSG_WF_STATE=$(cat "$WF_STATE_CACHE" 2>/dev/null || echo "")
     elif [ -n "${GITHUB_REPOSITORY:-}" ]; then
@@ -227,7 +230,8 @@ GLOBAL_ROW=""
 if [ "$INBOUND_OK" = true ] && [ -n "${SKILL_NAME:-}" ] && [ -z "$FORCE_REPLY" ] && [ "${#SKILL_NAME}" -le 48 ]; then
   GLOBAL_ROW=$(jq -n --arg s "$SKILL_NAME" \
     '[{text:"🔁 Run again",       callback_data:("run:"+$s)},
-      {text:"📅 Schedule weekly", callback_data:("schedule:"+$s+":weekly")}]')
+      {text:"📅 Schedule weekly", callback_data:("schedule:"+$s+":weekly")},
+      {text:"📄 Details",         callback_data:("details:"+$s)}]')
 fi
 
 REPLY_MARKUP="null"

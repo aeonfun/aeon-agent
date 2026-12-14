@@ -1,18 +1,18 @@
 #!/usr/bin/env bash
 # resolve-harness — decide WHICH harness runs, on WHICH provider, with WHICH model.
 #
-# Extracted from aeon.yml's "Resolve harness" step so every surface that launches
+# Extracted from diel-cloud.yml's "Resolve harness" step so every surface that launches
 # an agent resolves identically. It is the companion of scripts/install-harness.sh
 # (which stages the CLI these outputs describe) and of harness-adapter/run-harness
 # (which consumes MODEL_ARG). Splitting the decision from the workflow is what lets
-# messages.yml support all nine harnesses instead of only claude/grok — a gap that
+# messages.yml support all ten harnesses instead of only claude/grok — a gap that
 # existed purely because this ~100 lines lived inside one workflow step.
 #
 # Usage:
 #   bash scripts/resolve-harness.sh [skill-name]     -> KEY=VALUE lines on stdout
 #
 # The skill name is OPTIONAL: it selects the per-skill `harness:`/`model:`
-# overrides from aeon.yml. Omit it for surfaces that aren't a per-skill run
+# overrides from the config. Omit it for surfaces that aren't a per-skill run
 # (inbound messages), and the repo-global keys decide — which is what those
 # surfaces want, and the reason the same script serves both.
 #
@@ -29,31 +29,37 @@
 #
 # Outputs (stdout, one KEY=VALUE per line — append to $GITHUB_OUTPUT/$GITHUB_ENV,
 # or `eval` after review):
-#   HARNESS        claude | grok | codex | pi | vibe | kimi | fx | cursor | hermes
+#   HARNESS        claude | grok | codex | pi | vibe | kimi | fx | cursor | hermes | droid
 #   AUTH_MODE      native-oauth | native-key | openrouter | gateway (claude only:
-#                  a key from aeon.yml's gateway: block, see below) | none
+#                  a key from the config's gateway: block, see below) | none
 #                  (cursor with no CURSOR_API_KEY: it has no fallback)
+#                  (droid with no FACTORY_API_KEY: same — no fallback)
 #   HARNESS_MODEL  the model label for logs/records ("(native:…)" on native auth)
 #   MODEL_ARG      what to pass as `run-harness --model`, or empty for "the
 #                  harness's own staged config decides" (always empty on claude:
-#                  aeon.yml passes claude its own model id)
+#                  diel-cloud.yml passes claude its own model id)
 #
-# Reads ./aeon.yml from the current directory. Prints diagnostics to stderr.
+# Reads the config from the current directory through the Diel Cloud name
+# resolver (scripts/lib/names.sh: DIELCLOUD_CONFIG, else aeon.yml while it
+# exists, else diel-cloud.yml). Prints diagnostics to stderr.
 set -euo pipefail
 
 SKILL_NAME="${1:-}"
+HERE_RH="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+# shellcheck source=scripts/lib/names.sh
+. "$HERE_RH/lib/names.sh"
+CFG=$(dielcloud_config_path .)
 
 # `|| true` on every grep: a repo with no top-level `harness:` key, or a skill
-# absent from aeon.yml's skills map, makes grep exit 1 — and under `set -e` that
+# absent from the config's skills map, makes grep exit 1 — and under `set -e` that
 # kills the caller with NO message, leaving a red step and nothing to go on. An
 # empty result already means "not configured", which the defaults below handle.
-CONFIG_HARNESS=$(grep -E '^harness:' aeon.yml | sed 's/^harness: *//' | tr -d ' ' || true)
+CONFIG_HARNESS=$(grep -E '^harness:' "$CFG" 2>/dev/null | sed 's/^harness: *//' | tr -d ' ' || true)
 # Per-skill keys come from the WHOLE entry (single-line or block shape), via the
-# same reader aeon.yml uses for model:. A header-line grep missed a block entry's
+# same reader diel-cloud.yml uses for model:. A header-line grep missed a block entry's
 # harness:/model: on a later line, so the skill silently ran on the defaults.
-HERE_RH="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 SKILL_ENTRY=""
-[ -n "$SKILL_NAME" ] && SKILL_ENTRY=$(bash "$HERE_RH/skill_entry.sh" "$SKILL_NAME" || true)
+[ -n "$SKILL_NAME" ] && SKILL_ENTRY=$(bash "$HERE_RH/skill_entry.sh" "$SKILL_NAME" "$CFG" || true)
 SKILL_HARNESS=$(printf '%s\n' "$SKILL_ENTRY" | sed -n 's/.*harness: *"\([^"]*\)".*/\1/p' | head -1)
 
 if [ -n "${INPUT_HARNESS:-}" ] && [ "$INPUT_HARNESS" != "(config default)" ]; then
@@ -74,7 +80,7 @@ fi
 #   agy      — its print mode runs tools outside $PWD, so it reports success
 #              having written nothing to the workspace.
 case "$HARNESS" in
-  claude|grok|codex|pi|vibe|kimi|fx|cursor|hermes) ;;
+  claude|grok|codex|pi|vibe|kimi|fx|cursor|hermes|droid) ;;
   *) echo "::warning::unknown harness '$HARNESS' — falling back to claude" >&2
      HARNESS="claude" ;;
 esac
@@ -97,6 +103,10 @@ case "$HARNESS" in
   # CURSOR_API_KEY), so with no key it is labelled `none` rather than a fallback
   # that does not exist. Label only: the run still stops at the install step.
   cursor) if [ -n "${CURSOR_API_KEY:-}" ]; then AUTH_MODE="native-key"; else AUTH_MODE="none"; fi ;;
+  # droid has no OpenRouter path either (install-harness.sh fails closed without
+  # FACTORY_API_KEY), so with no key it is labelled `none` rather than a fallback
+  # that does not exist. Label only: the run still stops at the install step.
+  droid) if [ -n "${FACTORY_API_KEY:-}" ]; then AUTH_MODE="native-key"; else AUTH_MODE="none"; fi ;;
   vibe)  if [ -n "${MISTRAL_API_KEY:-}" ]; then AUTH_MODE="native-key"; fi ;;
   pi)    if [ -n "${ANTHROPIC_API_KEY:-}" ] || [ -n "${ANTHROPIC_OAUTH_TOKEN:-}" ] || [ -n "${OPENAI_API_KEY:-}" ]; then AUTH_MODE="native-key"; fi ;;
   # fx has no OpenRouter path at all (confirmed: no mention anywhere in its
@@ -109,13 +119,13 @@ case "$HARNESS" in
   # running on a shared key like the other six do.
   fx)    if [ -n "${AI_GATEWAY_API_KEY:-}" ] || [ -n "${VERCEL_OIDC_TOKEN:-}" ]; then AUTH_MODE="native-key"; fi ;;
   # claude never takes the OpenRouter-CLI path above: its run starts on whatever
-  # scripts/llm-gateway.sh picks (aeon.yml's Run step, messages.yml's reply). Mirror
+  # scripts/llm-gateway.sh picks (diel-cloud.yml's Run step, messages.yml's reply). Mirror
   # that pick from the same inputs so the log line names the auth that really runs.
   # A pinned gateway.provider wins; `auto` takes the first present secret in the
   # gateway's default order: the Claude subscription, then the Anthropic API key,
   # then a gateway key. Label only; this changes nothing about the run.
   claude)
-    GW_PROVIDER=$(grep -A1 '^gateway:' aeon.yml | grep 'provider:' | sed 's/.*provider:[[:space:]]*//' | sed "s/[\"' ]//g" || true)
+    GW_PROVIDER=$(grep -A1 '^gateway:' "$CFG" 2>/dev/null | grep 'provider:' | sed 's/.*provider:[[:space:]]*//' | sed "s/[\"' ]//g" || true)
     GW_PROVIDER="${GW_PROVIDER:-auto}"
     if [ "$GW_PROVIDER" = "auto" ]; then
       if [ -n "${CLAUDE_CODE_OAUTH_TOKEN:-}" ]; then
@@ -133,12 +143,12 @@ esac
 
 # The harness model (HM), in priority order:
 #   1. vars.HARNESS_MODEL         — a repo-wide override, handy for CI.
-#   2. the model chosen in the dashboard (which writes `model:` into aeon.yml) or
+#   2. the model chosen in the dashboard (which writes `model:` into the config) or
 #      a per-skill/dispatch model — WHEN it's an OpenRouter id. This is what makes
 #      the dashboard's model picker actually control what runs: modelsForHarness()
 #      offers OpenRouter ids for these harnesses.
 #   3. a per-harness cheap default.
-# aeon-native ids (claude-*/grok-*) mean nothing to an OpenRouter CLI, so they're
+# Diel Cloud native ids (claude-*/grok-*) mean nothing to an OpenRouter CLI, so they're
 # treated as "unset" and fall through to the default — a repo that never touched
 # the model picker (still `model: claude-sonnet-5-5`) still gets a working default
 # instead of a dead id.
@@ -148,11 +158,11 @@ esac
 # (measured on a real runner the model emits a shell tool call with a duplicated
 # `cmd` field, codex's strict parser rejects it, and codex, which has no
 # --max-turns, spins to the 900s guard); the same skill passes on gpt-5-mini.
-CONFIG_MODEL=$(grep -E '^model:' aeon.yml | sed 's/^model: *//' | tr -d ' ' || true)
+CONFIG_MODEL=$(grep -E '^model:' "$CFG" 2>/dev/null | sed 's/^model: *//' | tr -d ' ' || true)
 SKILL_MODEL=$(printf '%s\n' "$SKILL_ENTRY" | sed -n 's/.*model: *"\([^"]*\)".*/\1/p' | head -1)
 
 # First usable pick wins: dispatch input, then the skill's own model, then the
-# config model. A claude-*/grok-* id is aeon-native (a per-skill opus pin, or the
+# config model. A claude-*/grok-* id is Diel Cloud native (a per-skill opus pin, or the
 # untouched config default) and means nothing to these harnesses, so it is
 # SKIPPED and the next level applies: a heartbeat pinned to claude-opus-5-5 on a
 # codex instance runs the dashboard's codex pick, not the account default.
@@ -182,12 +192,13 @@ case "$HARNESS" in
   # bypass the Nous Portal subscription, so let Hermes use its configured default.
   hermes) DEFAULT_HM="default" ;;
   cursor) DEFAULT_HM="auto" ;;                         # Cursor's router (CURSOR_MODELS[0])
+  droid) DEFAULT_HM="default" ;;                        # Droid's own default (claude-opus-5-5; DROID_MODELS[0])
   *)     DEFAULT_HM="openai/gpt-5-mini" ;;              # generic fallback: only claude/grok hit it (and don't consume it)
 esac
 HM="${HARNESS_MODEL:-${REQ_MODEL:-$DEFAULT_HM}}"
 
 # The --model run-harness should pass, or empty for "the harness's own staged
-# config decides". aeon's model ids are always claude-*/grok-*, which mean nothing
+# config decides". Diel Cloud's model ids are always claude-*/grok-*, which mean nothing
 # to an OpenRouter-backed CLI, so they are NOT forwarded: passing one leaves the
 # harness on its default while every downstream record (token-usage.csv, the
 # signed run manifest) names a model that never ran.
@@ -208,7 +219,7 @@ else
   # the account default. If the account refuses the id, adapters/codex.sh
   # retries once on the account default and warns.
   case "$HARNESS" in
-    cursor|hermes) MODEL_ARG="$HM" ;;
+    cursor|hermes|droid) MODEL_ARG="$HM" ;;
     codex)
       PICK="${HARNESS_MODEL:-$REQ_MODEL}"
       case "$PICK" in
@@ -219,8 +230,8 @@ else
   esac
 fi
 
-# claude runs aeon's own model id (INPUT_MODEL > per-skill > aeon.yml model: >
-# claude-sonnet-5-5, the same precedence as aeon.yml's Run step), not the
+# claude runs Diel Cloud's own model id (INPUT_MODEL > per-skill > config model: >
+# claude-sonnet-5-5, the same precedence as diel-cloud.yml's Run step), not the
 # OpenRouter default above, and it is not driven by MODEL_ARG. Say so.
 if [ "$HARNESS" = "claude" ]; then
   if [ -n "${INPUT_MODEL:-}" ] && [ "$INPUT_MODEL" != "(config default)" ]; then

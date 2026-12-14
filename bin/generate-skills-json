@@ -12,13 +12,22 @@ set -eo pipefail
 # required secrets, and install command.
 #
 # The catalog describes the *skill* (from skills/<slug>/SKILL.md + git), never
-# per-deployment operator config. Schedules live in aeon.yml — the source of
+# per-deployment operator config. Schedules live in diel-cloud.yml — the source of
 # truth the dashboard reads live — and are deliberately NOT mirrored here, so
 # editing a schedule (or an upstream sync) can't make this manifest go stale.
 
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"
 SKILLS_DIR="$ROOT/skills"
 OUTPUT="$ROOT/catalog/skills.json"
+
+# Rename bridge: an old skill dir kept as a byte copy of its renamed skill (an
+# old key in scripts/lib/skill-aliases.json whose skills/<new>/SKILL.md exists,
+# e.g. skills/aeon-update) is not a catalog skill of its own. Skip it.
+# shellcheck source=scripts/lib/names.sh
+. "$ROOT/scripts/lib/names.sh"
+is_alias_stub() {
+  [[ "$(dielcloud_skill_name "$1" "$ROOT")" != "$1" ]]
+}
 
 PRETTY=false
 if [[ "${1:-}" == "--pretty" ]]; then
@@ -110,6 +119,7 @@ for skill_dir in "$SKILLS_DIR"/*/; do
   [[ -f "$skill_file" ]] || continue
 
   slug=$(basename "$skill_dir")
+  is_alias_stub "$slug" && continue
 
   # Parse frontmatter. Display fields prefer the `metadata:` block (Agent Skills
   # spec form) and fall back to the legacy top-level scalar. For a migrated skill

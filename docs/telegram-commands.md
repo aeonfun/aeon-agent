@@ -1,6 +1,6 @@
 # Telegram commands, buttons & deep links
 
-Beyond plain-text chat, Aeon's Telegram integration supports slash commands,
+Beyond plain-text chat, Diel Cloud's Telegram integration supports slash commands,
 inline buttons, a `/` autocomplete menu, deep links, and stateless follow-up
 questions. Everything works on **both** delivery paths:
 
@@ -11,7 +11,7 @@ The shared router **[`scripts/telegram-route.sh`](../scripts/telegram-route.sh)*
 single source of truth for turning an inbound update into an action — no LLM in the
 loop for commands, buttons, or replies.
 
-> Prereq: `TELEGRAM_BOT_TOKEN` + `TELEGRAM_CHAT_ID` are set. Aeon is scoped to that
+> Prereq: `TELEGRAM_BOT_TOKEN` + `TELEGRAM_CHAT_ID` are set. Diel Cloud is scoped to that
 > single chat. In a **1:1 DM** that's enough — the chat id *is* your user id, so only
 > you can command the bot. In a **group/public chat** the chat id is shared by every
 > member, so also set **`TELEGRAM_ALLOWED_USER_ID`** to your numeric user id (from
@@ -30,7 +30,7 @@ populates and the message-field menu button points at it. Registration is automa
 2. **Re-sync after toggling skills** — the dashboard's **Re-register commands** button
    (Credentials → Telegram) POSTs to `/api/telegram/commands`, which re-runs the same
    workflow. It reuses the stored token server-side — nothing to paste.
-3. It also re-runs automatically on any push to `aeon.yml`, and can be run by hand from
+3. It also re-runs automatically on any push to `diel-cloud.yml`, and can be run by hand from
    the Actions tab → **Setup Telegram Commands** → **Run workflow**
    (`.github/workflows/setup-commands.yml`).
 
@@ -51,15 +51,38 @@ Telegram caps the list at 100 commands; the setup workflow truncates + warns bey
 
 ### Global quick actions (automatic — no skill wiring)
 
-Every skill notification automatically carries two quick-action buttons — **🔁 Run
-again** and **📅 Schedule weekly** — keyed to the running skill (`$SKILL_NAME`).
+Every skill notification automatically carries three quick-action buttons — **🔁 Run
+again**, **📅 Schedule weekly** and **📄 Details** — keyed to the running skill (`$SKILL_NAME`).
 This is a global `notify` feature, not per-skill: `scripts/notify.sh` appends the
 row to any Telegram send. Tapping **Run again** re-dispatches the skill
-(`run:<skill>`); **Schedule weekly** enables it and sets a weekly cron in `aeon.yml`
-(`schedule:<skill>:weekly`), which the caller (the Messages workflow) commits. The
+(`run:<skill>`); **Schedule weekly** enables it and sets a weekly cron in `diel-cloud.yml`
+(`schedule:<skill>:weekly`), which the caller (the Messages workflow) commits.
+**Details** (`details:<skill>`) shows the skill's full latest output
+(`output/.chains/<skill>.md`). The
 row is skipped when there is no skill context, when the skill name is too long to
 fit the 64-byte `callback_data` budget, or on a force-reply prompt (Telegram forbids
 inline buttons and `force_reply` on the same message).
+
+### Private replies and the run panel (instant mode, Bot API 10.4)
+
+Telegram only accepts these within **15 seconds** of a tap, so the
+[instant-mode Worker](telegram-instant.md) answers them itself. The 5-minute poller
+falls back as noted.
+
+- **Ephemeral replies.** After a tap, the Worker answers with a message only the
+  tapper sees: "Queued a new run of /skill", "Muted", and so on. In a group, a
+  non-owner who taps a button is told privately that only the owner can use it,
+  instead of nothing happening. Poller mode: no ack, as before.
+- **📄 Details.** The Worker reads the skill's latest output from the repo and shows
+  it to the tapper only (cut at ~3600 characters, with a link to the full file), so
+  a long report never floods a shared chat. Poller mode: posted to the chat.
+- **`/panel`.** Sends an HTML widget listing the latest run of up to 10 skills
+  (ok, failed, running), with **Run** per skill and **Refresh**. Telegram shows
+  widgets in private chats only, so `/panel` sent in the owner's group opens the panel in
+  the owner's DM with the bot (set `TELEGRAM_ALLOWED_USER_ID`, and start the bot once).
+  Taps inside the widget reach the Worker as `widget_query` updates. If you passed
+  `allowed_updates` to `setWebhook`, add `widget_query` to it. Poller mode: `/panel`
+  replies with a pointer to instant mode.
 
 ### Buttons follow the inbound workflow
 
@@ -74,7 +97,7 @@ effort, cached once per run) and suppresses only when it is **definitively disab
 determined, buttons attach as normal (fail open). Re-enable the workflow and buttons come
 back on the next run.
 
-- **Force it either way:** `TELEGRAM_FORCE_BUTTONS=1` always attaches; `AEON_MESSAGES_WF_STATE=<state>`
+- **Force it either way:** `TELEGRAM_FORCE_BUTTONS=1` always attaches; `DIELCLOUD_MESSAGES_WF_STATE=<state>`
   overrides the lookup (skips the API call — handy for local/offline runs or to hard-pin the behaviour).
 - **Private-repo note:** the workflow-state lookup needs a token with `actions:read`
   (`GH_TOKEN`/`GITHUB_TOKEN`/`GH_GLOBAL`, already present in the run). Public forks resolve it unauthenticated.
@@ -197,7 +220,7 @@ owner user.
 - **Offset.** The poller now requests `allowed_updates=["message","callback_query"]`
   and advances the offset past both, so button presses don't reprocess every tick.
 - **Command drift.** `setMyCommands` shows whatever you last pushed. The setup
-  workflow re-runs on any `aeon.yml` push; or trigger it by hand after toggling skills.
+  workflow re-runs on any `diel-cloud.yml` push; or trigger it by hand after toggling skills.
 - **Callback data length.** 64 bytes is hard. Keep args short (tickers, PR numbers,
   ISO/second durations); if you need more, store the payload in a small file and put a
   short reference key in `callback_data`.

@@ -1,16 +1,16 @@
 /**
- * syncPush (`aeon sync`, POST /api/sync) must push like commitAndPush: to
+ * syncPush (`diel-cloud sync`, POST /api/sync) must push like commitAndPush: to
  * `origin` by name (never whatever the branch tracks), and refuse, without
- * committing, when origin is the Aeon template. Same real-git fixture shape as
+ * committing, when origin is the Diel Cloud template. Same real-git fixture shape as
  * github-push.test.ts: a bare "instance" (origin), a bare "template"
  * (upstream) and a working clone whose main still tracks upstream.
  */
-import { describe, it, before, after } from "node:test";
+import { describe, it, beforeEach, after } from "node:test";
 import { strict as assert } from "node:assert";
 import { execFileSync } from "node:child_process";
 import { rmSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
-// Must stay above ./sync: it pins AEON_REPO_ROOT before lib/gh loads.
+// Must stay above ./sync: it pins DIELCLOUD_REPO_ROOT before lib/gh loads.
 import { base, work } from "./github-push.fixture";
 import { syncPush } from "./sync";
 
@@ -19,14 +19,20 @@ const git = (cwd: string, ...args: string[]) =>
     .toString()
     .trim();
 
-before(() => {
+// A fresh fixture per test, so no test leans on the remotes, commits or dirty
+// tree an earlier one left behind (they must pass in any order). `base` and
+// `work` stay the same paths because DIELCLOUD_REPO_ROOT is pinned to `work`.
+beforeEach(() => {
+  for (const d of ["instance.git", "template.git", "work", "other"]) {
+    rmSync(join(base, d), { recursive: true, force: true });
+  }
   for (const r of ["instance.git", "template.git"]) git(base, "init", "-q", "--bare", "-b", "main", r);
   git(base, "init", "-q", "-b", "main", "work");
   git(work, "config", "user.email", "test@example.com");
   git(work, "config", "user.name", "test");
   git(work, "config", "commit.gpgsign", "false");
-  writeFileSync(join(work, "aeon.yml"), "model: a\n");
-  git(work, "add", "aeon.yml");
+  writeFileSync(join(work, "diel-cloud.yml"), "model: a\n");
+  git(work, "add", "diel-cloud.yml");
   git(work, "commit", "-q", "-m", "init");
   git(work, "remote", "add", "origin", join(base, "instance.git"));
   git(work, "remote", "add", "upstream", join(base, "template.git"));
@@ -40,7 +46,7 @@ after(() => rmSync(base, { recursive: true, force: true }));
 
 describe("syncPush", () => {
   it("pushes to origin even when the branch tracks the template", () => {
-    writeFileSync(join(work, "aeon.yml"), "model: b\n");
+    writeFileSync(join(work, "diel-cloud.yml"), "model: b\n");
     const res = syncPush();
     assert.deepEqual(res, { ok: true, message: "Pushed to GitHub" });
     const head = git(work, "rev-parse", "HEAD");
@@ -58,7 +64,7 @@ describe("syncPush", () => {
     git(other, "add", "memory.md");
     git(other, "commit", "-q", "-m", "bot");
     git(other, "push", "-q", "origin", "main");
-    writeFileSync(join(work, "aeon.yml"), "model: c\n");
+    writeFileSync(join(work, "diel-cloud.yml"), "model: c\n");
     assert.equal(syncPush().ok, true);
     assert.equal(git(base, "--git-dir=instance.git", "rev-parse", "main"), git(work, "rev-parse", "HEAD"));
     assert.equal(git(base, "--git-dir=instance.git", "log", "-1", "--format=%s", "main~1"), "bot");
@@ -67,17 +73,19 @@ describe("syncPush", () => {
   it("refuses without committing when origin is the template", () => {
     git(work, "remote", "set-url", "origin", "https://github.com/aeonfun/aeon.git");
     const before = git(work, "rev-parse", "HEAD");
-    writeFileSync(join(work, "aeon.yml"), "model: d\n");
+    writeFileSync(join(work, "diel-cloud.yml"), "model: d\n");
     const res = syncPush();
     assert.equal(res.ok, false);
     assert.match(res.ok ? "" : res.error, /template/);
     assert.equal(git(work, "rev-parse", "HEAD"), before);
     assert.notEqual(git(work, "status", "--porcelain"), "");
-    git(work, "remote", "set-url", "origin", join(base, "instance.git"));
   });
 
   it("refuses when there is no origin remote at all", () => {
     git(work, "remote", "remove", "origin");
+    // A change to push, or syncPush returns "Already in sync" before it ever
+    // looks at the remote.
+    writeFileSync(join(work, "diel-cloud.yml"), "model: e\n");
     const res = syncPush();
     assert.equal(res.ok, false);
     assert.match(res.ok ? "" : res.error, /no origin remote/);

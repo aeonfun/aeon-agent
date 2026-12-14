@@ -25,6 +25,18 @@ export interface McpCatalogEntry {
   oauth?: boolean
   oauthScopes?: string[]
   oauthClientId?: string
+  // For OAuth servers that grant no refresh token by design (a fixed-length
+  // session): shown after Connect in place of the generic "no refresh token"
+  // warning, so the operator knows how long the session lasts and when to
+  // reconnect. The run uses the captured access token until it expires.
+  oauthSession?: string
+  // Tools of this server that no skill run may call (names without the
+  // mcp__<slug>__ prefix), e.g. a state-changing write on a server the skills
+  // only read. Blocked at run time, not just by the skill prompt: the workflows
+  // turn each into run-harness --disallowed-tools via scripts/mcp-denied-tools.sh,
+  // which reads the same lists keyed by URL from catalog/mcp-denied-tools.json
+  // (mcp-catalog.test.ts keeps the two equal).
+  deniedTools?: string[]
 }
 
 export const MCP_CATALOG: McpCatalogEntry[] = [
@@ -32,7 +44,7 @@ export const MCP_CATALOG: McpCatalogEntry[] = [
     slug: 'base',
     name: 'Base',
     url: 'https://mcp.base.org',
-    logo: 'https://pbs.twimg.com/profile_images/2060695832840556549/R0s33fMN_400x400.jpg',
+    logo: 'https://avatars.githubusercontent.com/u/16627100?s=200&v=4',
     description: 'Base Account access - wallet, portfolio, swaps, signing, x402 payments, and batched contract calls.',
     // Base is its own OAuth authorization server: no Protected Resource Metadata,
     // but full AS metadata (+ DCR) at https://mcp.base.org/.well-known/oauth-authorization-server.
@@ -96,7 +108,7 @@ export const MCP_CATALOG: McpCatalogEntry[] = [
     url: 'https://wallet-mcp.fd.xyz',
     logo: 'https://fd.xyz/apple-icon.png',
     description:
-      'Non-custodial MCP wallet for AI agents: hold and send across EVM, Solana, Bitcoin and Sui, swap tokens, earn DeFi yield, and make x402 payments — all within server-enforced spending caps, with keys that never leave a secure enclave (the agent never holds them).',
+      'Non-custodial MCP wallet for AI agents: hold and send across EVM, Solana, Bitcoin and Sui, swap tokens, earn DeFi yield, and make x402 payments, all within server-enforced spending caps, with keys that never leave a secure enclave (the agent never holds them).',
     // Standard OAuth. PRM (RFC 9728) at wallet-mcp.fd.xyz/.well-known/oauth-protected-resource
     // names AS https://oauth.fd.xyz (RFC 8414: authorization_code + refresh_token grants,
     // PKCE S256, DCR registration_endpoint, public client via auth "none"). offline_access
@@ -171,6 +183,45 @@ export const MCP_CATALOG: McpCatalogEntry[] = [
     // GH_SECRETS_PAT persistence matters - see docs/mcp-oauth.md.
     oauth: true,
     oauthScopes: ['flovia:use', 'offline_access'],
+  },
+  {
+    slug: 'icp',
+    name: 'Internet Computer',
+    url: 'https://mcp.internetcomputer.org/mcp',
+    logo: 'https://internetcomputer.org/apple-touch-icon.png',
+    description:
+      'Internet Computer (ICP) MCP by DFINITY - open an IC app, read its canister interfaces and docs, and run query calls as your Internet Identity. Reaches apps that opted in with a /.well-known/ic-architecture manifest. Sign in once with Internet Identity; sessions last up to 30 days.',
+    // Standard OAuth, probed live 2026-11-18: PRM at /.well-known/oauth-protected-
+    // resource/mcp names AS https://mcp.internetcomputer.org/mcp (self-issuing; AS
+    // metadata at the origin well-known): authorization_code only, PKCE S256, DCR
+    // registration_endpoint /mcp/oauth/register, public client via auth method
+    // "none", no scopes_supported (none requested). No refresh_token grant by
+    // design: the operator signs in with Internet Identity and picks the session
+    // length (up to 30 days, per DFINITY) and access level ("Questions only" for
+    // read-only skills) on the consent screen. storeSecrets() keeps the access
+    // token as MCP_ICP_TOKEN and writes no MCP_ICP_OAUTH, so mcp-oauth-refresh.sh
+    // skips it and runs use the token until the session ends; then reconnect.
+    // Companion skill: icp-mcp. See docs/icp/README.md.
+    oauth: true,
+    // canister_update_call changes state on chain as the operator's Internet
+    // Identity: blocked in every run, whatever access level was picked at sign-in.
+    deniedTools: ['canister_update_call'],
+    oauthSession:
+      'Internet Computer sessions have no refresh token: this one lasts as long as you chose at sign-in (up to 30 days). Reconnect here when it expires.',
+  },
+  {
+    slug: 'ironflow',
+    name: 'Ironflow',
+    url: 'https://mcp.ironflow.sh/data',
+    logo: 'https://ironflow.sh/apple-touch-icon.png',
+    description:
+      'Ironflow - Hyperliquid market data from its own nodes: trades, funding, liquidations, open interest, a live liquidation map, wallet PnL and trader rankings, plus read-only SQL over every fill. Native perps, HIP-3, HIP-4 and spot. 42 read-only tools, no API key needed. Tool calls and their arguments are logged and kept for 90 days.',
+    // Public streamable HTTP, no auth (probed live 2026-11-25: initialize returns
+    // serverInfo "ironflow" with no session id, tools/list returns 42 tools, all
+    // readOnlyHint). /data is the read-only toolset of https://mcp.ironflow.sh/mcp,
+    // so the alert-writing tools are not exposed and no deniedTools entry is
+    // needed. Keyless limits: 30 requests a minute, 100 credits a day, 24 hours of
+    // history; an operator who wants more adds a free key as an Authorization header.
   },
 ]
 

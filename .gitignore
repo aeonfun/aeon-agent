@@ -7,10 +7,12 @@
 .env.*.local
 
 # Claude Code local state — ignored, EXCEPT the shipped operator skill
-# (`.claude/skills/aeon/` gives every fork the `/aeon` setup skill; see docs/aeon-setup.md)
+# (`.claude/skills/diel-cloud/` gives every fork the `/diel-cloud` setup skill; see docs/setup.md).
+# The old `.claude/skills/aeon/` stays un-ignored so a fork that has not synced yet keeps it.
 .claude/*
 !.claude/skills/
 .claude/skills/*
+!.claude/skills/diel-cloud/
 !.claude/skills/aeon/
 
 # Working scratch dirs some skills stage during a run, then clean up:
@@ -20,14 +22,14 @@
 # ...and the FILE form. The trailing slash above matches directories only, so the
 # json-render staging file (.pending-<skill>.md) was tracked and committed; a later
 # read-only run that could not overwrite it had the previous run's digest published
-# as its own. It now lives outside the repo ($AEON_PENDING_DIR); this is the guard
+# as its own. It now lives outside the repo ($DIELCLOUD_PENDING_DIR); this is the guard
 # against it coming back.
 .pending-*.md
 apps/dashboard/outputs/.pending-*.md
 
 # Audit log staged into the workspace only to be uploaded as a run artifact
 # (scripts/audit.sh). The authoritative copy lives outside the repo in
-# $AEON_PENDING_DIR; this staged copy must never be committed.
+# $DIELCLOUD_PENDING_DIR; this staged copy must never be committed.
 /audit-artifact/
 # Dry-run gate verdicts (scripts/dry-run.sh) are ephemeral run artifacts, not source.
 output/.dry-run/
@@ -38,8 +40,11 @@ output/.dry-run/
 /hook-deploy.sh
 /chains.tsv
 
-# Skill provenance lock (per-repo, not committed)
-/skills.lock
+# skills.lock (community-skill provenance) is committed on purpose: install-skill and
+# search-skill stage it in their PRs, generate-packs-json reads it (CI regenerates
+# packs.json from the checkout), and diel-cloud-update treats it as operator-owned.
+# Registry write lock sidecar: filing-registry serializes read-modify-write on $REGISTRY.lock (memory/filing-registry.json.lock)
+memory/*.lock
 
 # Scratch / temp files
 /tmp_*
@@ -64,40 +69,16 @@ skills/remotion/project/props.json
 # eyebrow local snapshot cache (content-addressed; not committed)
 .eyebrow/
 
-# Run-scratch that leaked via mis-anchored ignores (fleet-hardening 2026-08-25):
-# staged LLM payloads (xai grok x_search), intermediate skill working dirs, and
-# stray root tweet-digest outputs. Root-anchored so they never re-commit. The
-# committed dashboard run-history under apps/dashboard/outputs/ is intentional and
-# is NOT ignored here.
-/.aeon-tmp/
-/.sw-tmp/
-/.scratch/
-/.docs-sync-work/
-/output/.changelog-work/
-/xai-td*.json
-/.pending-xai-td*.json
-/digest-*.md
-/output-tweet-digest-*.md
-# Notify bodies and digests a run left at the root (cleanup 2026-11-05).
-/notify-*.md
-/*-notify.md
-/tweet-digest-*.md
-
-# Run scratch cleanup 2026-10-21: skills stage payloads, parsers and notify bodies
-# repo-locally (the sandbox blocks reads of /tmp) and the run's `git add -A` then
-# commits them. All root-anchored. output/.chains/ (chain artifacts) and
+# Run scratch: the sandbox blocks reads of /tmp, so skills stage payloads, parsers
+# and notify bodies repo-locally, and the run's `git add -A` then commits them
+# (aeon-agent#274 removed 340 such files). All root-anchored so real files deeper
+# in the tree are never caught. output/.chains/ (chain artifacts) and
 # output/.attest/ (attestation snapshots) are real run output and stay tracked.
 /.aeon-update-*
+/.diel-cloud-update-*
 /.tmp*
-/.sw*
 /.xai*
-/.tw-*
-/.gt_*
-/.gt-*
-/.ds-*
-/.trades-*
 /.notify*
-/.token-report-*
 /output/.*
 !/output/.chains/
 !/output/.attest/
@@ -105,12 +86,6 @@ skills/remotion/project/props.json
 !/output/articles/.gitkeep
 /output/*notify*.md
 /output/xai-*.json
-/output/ds.json
-/output/ohlcv.json
-/output/pools.json
-/output/tok.json
-/output/trades.json
-/output/tw-token.json
 
 # Scratch that lands in output/ under plain names: raw API dumps a skill re-fetched
 # into the workspace (tw-*.json twitterapi.io timelines, tr-*.json token-report

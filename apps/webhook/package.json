@@ -1,14 +1,14 @@
 {
-  "name": "aeon-telegram-webhook",
+  "name": "diel-cloud-telegram-webhook",
   "version": "1.0.0",
   "license": "MIT",
   "private": true,
-  "description": "Cloudflare Worker that relays Telegram messages to an Aeon fork via GitHub repository_dispatch for ~1s response time.",
+  "description": "Cloudflare Worker that relays Telegram messages to a Diel Cloud fork via GitHub repository_dispatch for ~1s response time.",
   "scripts": {
     "dev": "wrangler dev",
     "deploy": "wrangler deploy",
     "lint": "eslint .",
-    "test": "node test/replay-guard.test.mjs && node test/otel-redact.test.mjs"
+    "test": "node test/replay-guard.test.mjs && node test/otel-redact.test.mjs && node test/ephemeral-widget.test.mjs"
   },
   "cloudflare": {
     "bindings": {
@@ -22,7 +22,7 @@
         "description": "Random string you choose (any secure value). Pass the SAME value to setWebhook as secret_token — the Worker rejects every update with 403 until it's set."
       },
       "GITHUB_REPO": {
-        "description": "owner/repo of YOUR Aeon fork (where the GitHub Actions run) — not this worker repo."
+        "description": "owner/repo of YOUR Diel Cloud fork (where the GitHub Actions run) — not this worker repo."
       },
       "GITHUB_TOKEN": {
         "description": "GitHub PAT — fine-grained with Contents: read/write + Actions: read/write on your fork, or a classic token with repo scope."
@@ -32,7 +32,7 @@
   "devDependencies": {
     "eslint": "^9.39.5",
     "globals": "^15.15.0",
-    "wrangler": "4.155.0"
+    "wrangler": "4.173.1"
   },
   "dependencies": {
     "@microlabs/otel-cf-workers": "^1.0.0-rc.52",
@@ -42,6 +42,6 @@
     "undici": "^7.29.0",
     "@opentelemetry/core": ">=2.8.0",
     "sharp": "^0.35.4",
-    "minimatch": "^11.0.8"
+    "minimatch": "^11.0.10"
   }
 }

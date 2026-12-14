@@ -93,7 +93,7 @@ export interface SaveResult {
   ok: true
   secret: string
   label: string
-  // Set when a login capture switched aeon.yml's harness to its owner.
+  // Set when a login capture switched diel-cloud.yml's harness to its owner.
   harness?: string
   synced?: boolean
 }
@@ -148,6 +148,7 @@ export const FOUND_ENV_KEYS = [
   'MOONSHOT_API_KEY',
   'CURSOR_API_KEY',
   'AI_GATEWAY_API_KEY',
+  'FACTORY_API_KEY',
 ]
 
 export interface FoundItem {

@@ -14,7 +14,7 @@ metadata:
     - sends_notifications
 ---
 
-> **${var}** — the video brief: what the video should be about. Examples: `"explain what Uniswap v4 hooks are"`, `"recap this week's aeon ships"`, `"a 20s teaser for the $aeon token"`. Optional trailing flags:
+> **${var}** — the video brief: what the video should be about. Examples: `"explain what Uniswap v4 hooks are"`, `"recap this week's Diel Cloud ships"`, `"a 20s teaser for the $aeon token"`. Optional trailing flags:
 > - `--orientation landscape|portrait|square` (default `landscape` 1920×1080; `portrait` 1080×1920 for Shorts/Reels; `square` 1080×1080)
 > - `--theme dark|light` (default `dark`)
 > - `--accent #hex` (brand/highlight color, default `#7c5cff`)
@@ -130,7 +130,7 @@ It prints REPO (e.g. `your-org/your-instance`). Then URL = `https://github.com/<
 Append a metadata line to `memory/state/remotion-renders.jsonl`:
 
 ```json
-{"date":"${today}","brief":"<trimmed>","orientation":"landscape","scenes":3,"seconds":9.5,"path":"output/remotion/…​.mp4","url":"https://github.com/…","bytes":1740000}
+{"date":"${today}","brief":"<trimmed>","orientation":"landscape","scenes":3,"seconds":9.5,"path":"output/remotion/….mp4","url":"https://github.com/…","bytes":1740000}
 ```
 
 Copy the storyboard for reference: write the same JSON you wrote to `skills/remotion/project/props.json` to `memory/state/remotion-last-storyboard.json` with the Write tool (`cp` is not an allowed command). (The working `props.json` under the project is gitignored; the committed record + the MP4 under `output/remotion/` are what persist.)

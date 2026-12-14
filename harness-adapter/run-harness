@@ -1,13 +1,14 @@
 #!/usr/bin/env bash
-# run-harness — one Claude Code-shaped contract, nine coding-agent harnesses.
+# run-harness — one Claude Code-shaped contract, ten coding-agent harnesses.
 #
-#   usage: run-harness <claude|grok|codex|fx|pi|vibe|kimi|cursor|hermes> [options] < prompt.txt
+#   usage: run-harness <claude|grok|codex|fx|pi|vibe|kimi|cursor|hermes|droid> [options] < prompt.txt
 #
 #   options (mirroring Claude Code's headless flags):
 #     --model <id>                  model id (per-harness mapping; wrong-family ids fall to defaults)
 #     --allowed-tools "<list>"      Claude --allowedTools grammar, e.g. "Read,Grep,Bash(git:*)"
 #     --mode read-only|write        capability tier (derived from --allowed-tools if omitted; default write)
 #     --mcp-config <file>           Claude-style .mcp.json (${VAR}s expanded from env; translated per harness)
+#     --disallowed-tools "<list>"   MCP tools to block (mcp__<srv>__<tool>, comma-joined); others drop that server
 #     --max-turns <n>               agentic-turn cap where supported (claude/grok); others rely on --timeout
 #     --json-schema '<schema>'      structured output (native on claude/grok/codex; prompt+validate+retry on pi/vibe/kimi)
 #     --append-system-prompt <txt>  extra standing instructions
@@ -20,13 +21,13 @@
 #     cache_read_input_tokens, cache_creation_input_tokens}, [session_id], [total_cost_usd]}
 #   diagnostics on stderr; exit 0 ok / 3 abnormal-stop-with-no-output / other non-zero errors.
 #
-# Pattern generalized from aeonfun/aeon's scripts/run-grok.sh.
+# Pattern generalized from aeonfun/diel-cloud's scripts/run-grok.sh.
 set -uo pipefail
 
 HERE="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 
 usage() {
-  sed -n '2,22p' "${BASH_SOURCE[0]}" | sed 's/^# \{0,1\}//' >&2
+  sed -n '2,23p' "${BASH_SOURCE[0]}" | sed 's/^# \{0,1\}//' >&2
   exit 2
 }
 
@@ -34,7 +35,7 @@ usage() {
 HARNESS="$1"; shift
 [ -f "$HERE/adapters/$HARNESS.sh" ] || { echo "unknown harness '$HARNESS'" >&2; usage; }
 
-MODEL="" MODE="" ALLOWED="" MCP="" MAXT="" SCHEMA="" APPEND=""
+MODEL="" MODE="" ALLOWED="" DENIED="" MCP="" MAXT="" SCHEMA="" APPEND=""
 TIMEOUT=600 SANDBOX=auto COMPAT=auto NOTOOLS=
 while [ $# -gt 0 ]; do
   case "$1" in
@@ -42,6 +43,7 @@ while [ $# -gt 0 ]; do
     --mode)                 MODE="$2"; shift 2 ;;
     --allowed-tools | --allowedTools) ALLOWED="$2"; shift 2 ;;
     --mcp-config)           MCP="$2"; shift 2 ;;
+    --disallowed-tools | --disallowedTools) DENIED="$2"; shift 2 ;;
     --max-turns)            MAXT="$2"; shift 2 ;;
     --json-schema)          SCHEMA="$2"; shift 2 ;;
     --append-system-prompt) APPEND="$2"; shift 2 ;;
@@ -83,6 +85,25 @@ if [ -n "$MCP" ]; then
   MCP="$RH_TMPDIR/mcp.json"
 fi
 
+# --disallowed-tools: MCP tools no run may call (a write tool on a server that is
+# otherwise read, e.g. the ICP server's canister_update_call). claude blocks each
+# tool natively (--disallowedTools beats the mcp__<srv> allow). No other harness
+# has a per-tool deny we can trust (grok aborts the turn on a deny rule), so for
+# them the whole server is dropped from this run's MCP config: fail closed, never
+# "the prompt says not to". RH_MCP_DROPPED tells adapters that read the project
+# .mcp.json natively (grok) to start no MCP servers at all.
+RH_MCP_DROPPED=""
+if [ -n "$DENIED" ] && [ "$HARNESS" != "claude" ] && [ -n "$MCP" ]; then
+  DROP=$(printf '%s' "$DENIED" | tr ',' '\n' | sed -nE 's/^mcp__(.+)__[^_].*$/\1/p' | sort -u | tr '\n' ' ')
+  if [ -n "$DROP" ]; then
+    # shellcheck disable=SC2086 # DROP is a space-joined list of server names
+    jq --args 'reduce $ARGS.positional[] as $s (.; del(.mcpServers[$s]))' $DROP < "$MCP" > "$RH_TMPDIR/mcp.filtered.json" \
+      && mv "$RH_TMPDIR/mcp.filtered.json" "$MCP"
+    RH_MCP_DROPPED="${DROP% }"
+    echo "warning: $HARNESS has no per-tool deny; MCP server(s) with blocked tools dropped this run: $RH_MCP_DROPPED" >&2
+  fi
+fi
+
 # pre-expand CLAUDE.md @imports for harnesses that load it verbatim (all but claude)
 if [ "$HARNESS" != "claude" ]; then
   . "$HERE/lib/imports.sh"
@@ -98,7 +119,7 @@ if [ "$COMPAT" = "auto" ] && [ "$HARNESS" != "claude" ]; then
   # Read-only mode write-locks the WORKSPACE only — lib/sandbox.sh binds
   # everything else rw, so $TMPDIR and $HOME stay writable by design. Agents were
   # never told that, so an agent that reaches for a scratch file hits a denial
-  # inside the workspace and abandons the task. Measured on a real aeon runner:
+  # inside the workspace and abandons the task. Measured on a real Diel Cloud runner:
   # opencode ended two github-trending runs on "Let me use a Python script to
   # parse the trending page directly:" and produced no report, while /tmp was
   # writable the whole time. Mode-conditional because in write mode the workspace
@@ -114,6 +135,7 @@ export RH_PROMPT_FILE="$RH_TMPDIR/prompt.txt"
 export RH_TMPDIR RH_LIB="$HERE/lib"
 export RH_HARNESS="$HARNESS"
 export RH_MODEL="$MODEL" RH_MODE="$MODE" RH_ALLOWED_TOOLS="$ALLOWED"
+export RH_DISALLOWED_TOOLS="$DENIED" RH_MCP_DROPPED
 export RH_MCP_CONFIG="$MCP" RH_MAX_TURNS="$MAXT" RH_JSON_SCHEMA="$SCHEMA"
 export RH_APPEND_SYSTEM_PROMPT="$APPEND" RH_COMPAT_RULES="$COMPAT_RULES"
 export RH_TIMEOUT="$TIMEOUT" RH_NO_TOOLS="$NOTOOLS"
@@ -143,7 +165,7 @@ fi
 # rely on the wrapper for read-only.
 if [ "$MODE" = "read-only" ] && [ "$SANDBOX" = "auto" ]; then
   case "$HARNESS" in
-    claude | grok | codex | fx | pi | vibe | kimi | cursor | hermes)
+    claude | grok | codex | fx | pi | vibe | kimi | cursor | hermes | droid)
       . "$HERE/lib/sandbox.sh"
       SB=()
       if PREFIX=$(sandbox_prefix "$RH_TMPDIR" "$MCP"); then
@@ -179,7 +201,7 @@ fi
 if validate_envelope < "$OUT"; then
   cat "$OUT"
   # ensure exactly one trailing newline (if, not &&: a guard-style && here would
-  # become the script's exit status — the same pitfall aeon.yml warns about)
+  # become the script's exit status — the same pitfall diel-cloud.yml warns about)
   if [ -n "$(tail -c 1 "$OUT")" ]; then echo; fi
   # Emit a harness span (non-claude only; no-op unless OTLP telemetry is on).
   rh_emit_harness_span "$OUT" "$RH_SPAN_START" "$RH_SPAN_END"

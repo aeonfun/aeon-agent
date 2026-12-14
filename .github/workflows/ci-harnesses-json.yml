@@ -1,6 +1,6 @@
 name: ci-harnesses-json
 
-# harness-adapter/harnesses.json is the capability manifest for the nine adapters -
+# harness-adapter/harnesses.json is the capability manifest for the ten adapters -
 # the local analog of a UHP GET /v1/harnesses discovery response. It is generated
 # from each adapters/<h>.sh rh-meta block by
 # harness-adapter/bin/generate-harnesses-json. This workflow fails any PR that
@@ -40,8 +40,8 @@ concurrency:
 
 jobs:
   check:
-    timeout-minutes: 5
-    # A ~10s check: GitHub's runner on purpose, not AEON_RUNNER (free on public
+    timeout-minutes: 2
+    # A ~10s check: GitHub's runner on purpose, not DIELCLOUD_RUNNER (free on public
     # repos, starts faster, a bigger runner does not help).
     runs-on: ubuntu-24.04
     steps:

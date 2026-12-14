@@ -1,18 +1,18 @@
 <p align="center">
-  <img src="assets/aeon.jpg" alt="Aeon" width="80" />
+  <img src="assets/diel-cloud.jpg" alt="Diel Cloud" width="80" />
 </p>
 
 <h1 align="center">Ecosystem</h1>
 
 <p align="center">
-  Projects, agents, and products building on top of Aeon.
+  Projects, agents, and products building on top of Diel Cloud.
 </p>
 
 ---
 
-## Building on Aeon
+## Building on Diel Cloud
 
-These are the projects we know of that run Aeon, extend it, or integrate with the framework. The list is curated from operator self-disclosures and public mentions - it isn't exhaustive, and not every fork is listed here. For a leaderboard of active forks see [`SHOWCASE.md`](SHOWCASE.md); for installable skill collections see the [Listed packs](community-skill-packs.md#listed-packs) table in the community skill packs guide.
+These are the projects we know of that run Diel Cloud, extend it, or integrate with the framework. The list is curated from operator self-disclosures and public mentions - it isn't exhaustive, and not every fork is listed here. For a leaderboard of active forks see [`SHOWCASE.md`](SHOWCASE.md); for installable skill collections see the [Listed packs](community-skill-packs.md#listed-packs) table in the community skill packs guide.
 
 | Logo | Project | Links |
 |------|---------|-------|
@@ -29,7 +29,7 @@ These are the projects we know of that run Aeon, extend it, or integrate with th
 | <img src="https://pbs.twimg.com/profile_images/2021187758547664896/7tdqvR2z_400x400.jpg" width="36" height="36" alt="Baseline logo"> | Baseline | [@BaselineMarkets](https://x.com/BaselineMarkets) |
 | <img src="https://pbs.twimg.com/profile_images/2026627252511977474/r8GGxl52_400x400.jpg" width="36" height="36" alt="Bean logo"> | Bean | [@minebean_](https://x.com/minebean_) |
 | <img src="https://pbs.twimg.com/profile_images/2047719472455438336/CFrEyoNZ_400x400.jpg" width="36" height="36" alt="Blue Agent logo"> | Blue Agent | [@blueagent_](https://x.com/blueagent_) |
-| <img src="https://bontravail.xyz/brand/mark-1024.png" width="36" height="36" alt="bon travail logo"> | bon travail | [bontravail.xyz](https://bontravail.xyz) · bon travail Pack: Aeon agents find bugs, check fixes and pay humans |
+| <img src="https://bontravail.xyz/brand/mark-1024.png" width="36" height="36" alt="bon travail logo"> | bon travail | [bontravail.xyz](https://bontravail.xyz) · bon travail Pack: Diel Cloud agents find bugs, check fixes and pay humans |
 | <img src="https://pbs.twimg.com/profile_images/2108292590949015552/NI-eCzIH_400x400.jpg" width="36" height="36" alt="Capacitr logo"> | Capacitr | [@capacitr_xyz](https://x.com/capacitr_xyz) |
 | <img src="https://avatars.githubusercontent.com/u/7568424?v=4" width="36" height="36" alt="Careful Finance logo"> | Careful Finance | [GitHub](https://github.com/UIZorrot/careful-finance-aeon-skill-pack) |
 | <img src="https://pbs.twimg.com/profile_images/2062754968852221952/QcEP9JKW_400x400.jpg" width="36" height="36" alt="Charon logo"> | Charon | [@Charon_AI](https://x.com/Charon_AI) |
@@ -50,7 +50,7 @@ These are the projects we know of that run Aeon, extend it, or integrate with th
 | <img src="https://pbs.twimg.com/profile_images/2050846114472202240/fOvJsybI_400x400.jpg" width="36" height="36" alt="Hivra logo"> | Hivra | [@HivraOS](https://x.com/HivraOS) |
 | <img src="https://pbs.twimg.com/profile_images/2060061798691221509/dGZFzJ5e_400x400.jpg" width="36" height="36" alt="Hound Flow logo"> | Hound Flow | [@HoundFlow_](https://x.com/HoundFlow_) |
 | <img src="https://pbs.twimg.com/profile_images/2093311513289506816/BlgiDbJl.jpg" width="36" height="36" alt="Hunch logo"> | Hunch | [@playhunchxyz](https://x.com/playhunchxyz) |
-| <img src="https://pbs.twimg.com/profile_images/2105290406191562752/eKhfuut2_400x400.jpg" width="36" height="36" alt="Hypedexer logo"> | Hypedexer | [@hypedexer](https://x.com/hypedexer) · [hypedexer.com](https://hypedexer.com) · MCP and SDK shipped by its Aeon instance |
+| <img src="https://pbs.twimg.com/profile_images/2105290406191562752/eKhfuut2_400x400.jpg" width="36" height="36" alt="Hypedexer logo"> | Hypedexer | [@hypedexer](https://x.com/hypedexer) · [hypedexer.com](https://hypedexer.com) · MCP and SDK shipped by its Diel Cloud instance |
 | <img src="https://pbs.twimg.com/profile_images/2075082156968382464/7ZXyyV8J_400x400.jpg" width="36" height="36" alt="Kairune logo"> | Kairune | [@usekairune](https://x.com/usekairune) · [kairune.online](https://kairune.online) |
 | <img src="https://pbs.twimg.com/profile_images/2065880577148882944/eljgIBzJ_400x400.jpg" width="36" height="36" alt="Lens logo"> | Lens | [@lnsx_io](https://x.com/lnsx_io) |
 | <img src="https://pbs.twimg.com/profile_images/2101998801850368000/KbN0fPRQ_400x400.png" width="36" height="36" alt="Levanto logo"> | Levanto | [@levantolabs](https://x.com/levantolabs) · [levanto.ai](https://levanto.ai) |
@@ -65,10 +65,10 @@ These are the projects we know of that run Aeon, extend it, or integrate with th
 | <img src="https://pbs.twimg.com/profile_images/2059382579107659778/pkh1HmwK_400x400.jpg" width="36" height="36" alt="Noctel logo"> | Noctel | [@noctelxbt](https://x.com/noctelxbt) · [noctel.xyz](https://www.noctel.xyz) |
 | <img src="https://pbs.twimg.com/profile_images/1927451957339250688/ylQmRDb7_400x400.jpg" width="36" height="36" alt="NoesisPraxis logo"> | NoesisPraxis | [@NunoElvis](https://x.com/NunoElvis) · [GitHub](https://github.com/enuno/noesis-aeon) |
 | <img src="https://pbs.twimg.com/profile_images/2067718393411579904/PzuiIBSz_400x400.jpg" width="36" height="36" alt="NÜMETAL logo"> | NÜMETAL | [@numetalxyz](https://x.com/numetalxyz) |
-| <img src="https://pbs.twimg.com/profile_images/2004910939959967744/wr7-zpVh_400x400.jpg" width="36" height="36" alt="PancakeSwap logo"> | PancakeSwap | [@PancakeSwap](https://x.com/PancakeSwap) |
+| <img src="https://pbs.twimg.com/profile_images/2004910939959967744/wr7-zpVh_400x400.jpg" width="36" height="36" alt="PancakeSwap logo"> | PancakeSwap | [@PancakeFi](https://x.com/PancakeFi) |
 | <img src="https://pbs.twimg.com/profile_images/2068043308362850304/X4pfVdrF_400x400.jpg" width="36" height="36" alt="PhantomOperator logo"> | PhantomOperator | [@KEKBONDS](https://x.com/KEKBONDS) · [GitHub](https://github.com/normancomics/phantomoperator-aeon-pack) |
 | <img src="https://pbs.twimg.com/profile_images/2074837243529998336/8STlbW_i_400x400.jpg" width="36" height="36" alt="Phylax logo"> | Phylax | [@usephylax](https://x.com/usephylax) |
-| <img src="https://pbs.twimg.com/profile_images/2085736512088383488/y8Vq8P0-_400x400.jpg" width="36" height="36" alt="Programmable logo"> | Programmable | [@ProgrammableHQ](https://x.com/ProgrammableHQ) · [programmable.market](https://programmable.market) |
+| <img src="https://pbs.twimg.com/profile_images/2085736512088383488/y8Vq8P0-_400x400.jpg" width="36" height="36" alt="Programmable logo"> | Programmable | [@ProgrammableHQ](https://x.com/ProgrammableHQ) |
 | <img src="https://pbs.twimg.com/profile_images/2109640031090671616/azxj9YqK_400x400.jpg" width="36" height="36" alt="Repoken logo"> | Repoken | [@launchrepoken](https://x.com/launchrepoken) · [repoken.fun](https://repoken.fun) |
 | <img src="https://pbs.twimg.com/profile_images/1993360165958303745/OQQCQNha_400x400.png" width="36" height="36" alt="Reppo logo"> | Reppo | [@reppo](https://x.com/reppo) · [reppo.xyz](https://reppo.xyz) |
 | <img src="https://pbs.twimg.com/profile_images/2020159691557335040/bSUQk1F2_400x400.jpg" width="36" height="36" alt="ResearchSwarm logo"> | ResearchSwarm | [@ResearchSwarmAI](https://x.com/ResearchSwarmAI) |
@@ -76,10 +76,10 @@ These are the projects we know of that run Aeon, extend it, or integrate with th
 | <img src="https://pbs.twimg.com/profile_images/2070604629688070144/xNwUGHgX_400x400.jpg" width="36" height="36" alt="RootAi logo"> | RootAi | [@root_edge](https://x.com/root_edge) |
 | <img src="https://pbs.twimg.com/profile_images/2056693584452300802/i6yxFLgW_400x400.jpg" width="36" height="36" alt="SAM logo"> | SAM | [@prmrsamm](https://x.com/prmrsamm) |
 | <img src="https://pbs.twimg.com/profile_images/2111042951262633984/obme2RWP_400x400.jpg" width="36" height="36" alt="Sentinel logo"> | Sentinel | [@sentinelhood](https://x.com/sentinelhood) · [sentinelhood.com](https://sentinelhood.com) |
-| <img src="https://pbs.twimg.com/profile_images/2056009745040121856/SkTibyEJ_400x400.jpg" width="36" height="36" alt="Sentysis logo"> | Sentysis | [@Sentysislabs](https://x.com/Sentysislabs) |
+| <img src="https://pbs.twimg.com/profile_images/2056009745040121856/SkTibyEJ_400x400.jpg" width="36" height="36" alt="Sentysis logo"> | Sentysis | [@Sentysisdotcom](https://x.com/Sentysisdotcom) |
 | <img src="https://pbs.twimg.com/profile_images/2064718491668889600/S23rFUM6_400x400.jpg" width="36" height="36" alt="Simmer logo"> | Simmer | [@simmer_markets](https://x.com/simmer_markets) |
 | <img src="https://pbs.twimg.com/profile_images/2056536399864827904/sJpI8LLl_400x400.jpg" width="36" height="36" alt="Skim logo"> | Skim | [@skim402](https://x.com/skim402) · [skim402.com](https://skim402.com) |
-| <img src="https://www.tryskopos.xyz/apple-touch-icon.png" width="36" height="36" alt="skopos logo"> | skopos | [@tryskopos](https://x.com/tryskopos) · [tryskopos.xyz](https://www.tryskopos.xyz) · market reads from a self-hosted Aeon fork |
+| <img src="https://www.tryskopos.xyz/apple-touch-icon.png" width="36" height="36" alt="skopos logo"> | skopos | [@tryskopos](https://x.com/tryskopos) · [tryskopos.xyz](https://www.tryskopos.xyz) · market reads from a self-hosted Diel Cloud fork |
 | <img src="https://pbs.twimg.com/profile_images/2074036017712320512/zeatSErP_400x400.jpg" width="36" height="36" alt="Solvr logo"> | Solvr | [@solvrbot](https://x.com/solvrbot) |
 | <img src="https://sparkleware.fun/logo.png" width="36" height="36" alt="Sparkleware logo"> | Sparkleware | [@sparklewarefun](https://x.com/sparklewarefun) |
 | <img src="https://pbs.twimg.com/profile_images/2090466306067775488/JR83uOWW_400x400.png" width="36" height="36" alt="Spoolis logo"> | Spoolis | [@SpoolisHQ](https://x.com/SpoolisHQ) · [spoolis.com](https://spoolis.com) |
@@ -87,7 +87,7 @@ These are the projects we know of that run Aeon, extend it, or integrate with th
 | <img src="https://pbs.twimg.com/profile_images/2081554686981939200/WqnWbHND_400x400.jpg" width="36" height="36" alt="TaskMarket logo"> | TaskMarket | [@daydreamsagents](https://x.com/daydreamsagents) · [taskmarket.dev](https://taskmarket.dev) |
 | <img src="https://pbs.twimg.com/profile_images/2104918307602386945/W9_F9jVJ_400x400.jpg" width="36" height="36" alt="Twigpine logo"> | Twigpine | [@twigpine](https://x.com/twigpine) · [twigpine.com](https://twigpine.com) |
 | <img src="https://pbs.twimg.com/profile_images/2074906385809055744/kb4KBHsY_400x400.jpg" width="36" height="36" alt="UsePod logo"> | UsePod | [@UsePodAI](https://x.com/UsePodAI) · [usepod.ai](https://usepod.ai) |
-| <img src="https://pbs.twimg.com/profile_images/2105160126327820288/J4ZyaGPV_400x400.jpg" width="36" height="36" alt="Vape logo"> | Vape | [@VapeOnchain](https://x.com/VapeOnchain) · [vapescan](https://vapescan-app.hf.space) |
+| <img src="https://pbs.twimg.com/profile_images/2105160126327820288/J4ZyaGPV_400x400.jpg" width="36" height="36" alt="Vape logo"> | Vape | [@VapeOnchain](https://x.com/VapeOnchain) |
 | <img src="https://pbs.twimg.com/profile_images/2045582133826142208/NCXRNpY5_400x400.jpg" width="36" height="36" alt="Venice Kernel logo"> | Venice Kernel | [@VeniceKernel](https://x.com/VeniceKernel) |
 | <img src="https://avatars.githubusercontent.com/u/207377232?v=4" width="36" height="36" alt="Verdikta logo"> | Verdikta | [verdikta.org](https://verdikta.org) · [GitHub](https://github.com/verdikta/aeon-skill-pack-verdikta) |
 | <img src="https://pbs.twimg.com/profile_images/2056369895009357824/RE6XcseT_400x400.jpg" width="36" height="36" alt="Wake logo"> | Wake | [@WakeOnBase](https://x.com/WakeOnBase) |
@@ -97,7 +97,7 @@ These are the projects we know of that run Aeon, extend it, or integrate with th
 
 ## Add your project
 
-Building on top of Aeon? Open a PR adding a row to the table above. Each row has three columns — **Logo**, **Project**, and **Links** — so a new entry looks like:
+Building on top of Diel Cloud? Open a PR adding a row to the table above. Each row has three columns — **Logo**, **Project**, and **Links** — so a new entry looks like:
 
 ```markdown
 | <img src="https://pbs.twimg.com/profile_images/.../yourlogo_400x400.jpg" width="36" height="36" alt="YourProject logo"> | YourProject | [@yourhandle](https://x.com/yourhandle) · [yoursite.xyz](https://yoursite.xyz) |
@@ -105,9 +105,9 @@ Building on top of Aeon? Open a PR adding a row to the table above. Each row has
 
 Guidelines:
 
-- Project should publicly identify as built on / using / extending Aeon.
+- Project should publicly identify as built on / using / extending Diel Cloud.
 - One row per project. Keep rows alphabetized by project name.
 - **Logo / PFP** — add a square logo in the first column via an `<img>` tag sized `width="36" height="36"` so the column stays tidy, with an `alt` like `"YourProject logo"`. Point `src` at a directly-hosted square image — your X avatar works well (open your profile picture and use its `..._400x400.jpg`/`.png` URL). Leave the cell empty (`|  |`) if you don't have one yet.
 - Provide at least an X handle or a public link. A short website link is welcome alongside the X handle.
-- Forks that are mainly running stock skills belong on [`SHOWCASE.md`](SHOWCASE.md), not here. This page is for products and agents *built with* Aeon.
+- Forks that are mainly running stock skills belong on [`SHOWCASE.md`](SHOWCASE.md), not here. This page is for products and agents *built with* Diel Cloud.
 - If your project also ships an installable skill pack, list the pack in the [Listed packs](community-skill-packs.md#listed-packs) table as well.

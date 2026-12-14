@@ -1,11 +1,11 @@
 import { execFileSync } from 'child_process'
-import { REPO_ROOT } from './gh'
+import { REPO_ROOT, runnerWorkflow } from './gh'
 import { normLinks, sanitizeModel } from './dispatch'
 
 // Dispatch logic for the strategy-builder and soul-builder skills. Dedicated to
 // each (rather than the generic run route) because their briefs carry URLs and a
 // free-text goal, which the generic var-sanitizer would mangle. Shared by the
-// /api/strategy/build + /api/soul/build routes and `aeon strategy/soul build`.
+// /api/strategy/build + /api/soul/build routes and `diel-cloud strategy/soul build`.
 
 const REPO_RE = /^[\w.-]+\/[\w.-]+$/
 const HANDLE_RE = /^[A-Za-z0-9_]{1,30}$/
@@ -25,9 +25,16 @@ function normRepo(raw: unknown): string {
 
 function normGoal(raw: unknown): string {
   if (typeof raw !== 'string') return ''
-  return raw
-    .replace(/[\r\n\t]+/g, ' ')
-    .replace(/\s*\|\s*/g, ' / ')
+  // `|` becomes ' / ' with the whitespace around it dropped. Done by split
+  // rather than /\s*\|\s*/g, which is quadratic on long runs of spaces.
+  const parts = raw.replace(/[\r\n\t]+/g, ' ').split('|')
+  return parts
+    .map((p, i) => {
+      let s = i > 0 ? p.trimStart() : p
+      if (i < parts.length - 1) s = s.trimEnd()
+      return s
+    })
+    .join(' / ')
     .replace(/\s{2,}/g, ' ')
     .trim()
     .slice(0, 600)
@@ -35,11 +42,15 @@ function normGoal(raw: unknown): string {
 
 function normHandle(raw: unknown): string {
   if (typeof raw !== 'string') return ''
-  const h = raw
+  let h = raw
     .trim()
     .replace(/^@/, '')
     .replace(/^https?:\/\/(x|twitter)\.com\//i, '')
-    .replace(/\/.*$/, '')
+  // Drop everything from the first `/` (a profile URL's trailing path). A line
+  // break anywhere already fails HANDLE_RE, so reject it before cutting.
+  if (/[\n\r\u2028\u2029]/.test(h)) return ''
+  const slash = h.indexOf('/')
+  if (slash !== -1) h = h.slice(0, slash)
   return HANDLE_RE.test(h) ? h : ''
 }
 
@@ -69,7 +80,7 @@ export function buildStrategy(
   if (goal) parts.push(`goal=${goal}`)
   const composedVar = parts.join(' | ')
 
-  const args = ['workflow', 'run', 'aeon.yml', '-f', 'skill=strategy-builder', '-f', `var=${composedVar}`]
+  const args = ['workflow', 'run', runnerWorkflow(), '-f', 'skill=strategy-builder', '-f', `var=${composedVar}`]
   if (model) args.push('-f', `model=${model}`)
 
   if (opts.dispatch) execFileSync('gh', args, { stdio: 'pipe', cwd: REPO_ROOT })
@@ -101,7 +112,7 @@ export function buildSoul(
   if (links.length) parts.push(`links=${links.join(',')}`)
   const composedVar = parts.join(' | ')
 
-  const args = ['workflow', 'run', 'aeon.yml', '-f', 'skill=soul-builder', '-f', `var=${composedVar}`]
+  const args = ['workflow', 'run', runnerWorkflow(), '-f', 'skill=soul-builder', '-f', `var=${composedVar}`]
   if (model) args.push('-f', `model=${model}`)
 
   if (opts.dispatch) execFileSync('gh', args, { stdio: 'pipe', cwd: REPO_ROOT })

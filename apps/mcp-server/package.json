@@ -1,12 +1,12 @@
 {
-  "name": "aeon-mcp",
+  "name": "diel-cloud-mcp",
   "version": "1.0.0",
   "license": "MIT",
-  "description": "MCP server that exposes all Aeon skills as Claude tools",
+  "description": "MCP server that exposes all Diel Cloud skills as Claude tools",
   "type": "module",
   "main": "dist/index.js",
   "bin": {
-    "aeon-mcp": "dist/index.js"
+    "diel-cloud-mcp": "dist/index.js"
   },
   "scripts": {
     "build": "tsc",
@@ -16,16 +16,16 @@
     "test": "tsc && node --test test/*.test.mjs"
   },
   "dependencies": {
-    "@modelcontextprotocol/sdk": "^1.32.0",
+    "@modelcontextprotocol/sdk": "^1.32.2",
     "@opentelemetry/api": "^1.9.1",
-    "@opentelemetry/exporter-trace-otlp-proto": "^0.222.0",
-    "@opentelemetry/resources": "^2.11.0",
-    "@opentelemetry/sdk-trace-base": "^2.11.0",
-    "@opentelemetry/sdk-trace-node": "^2.11.0",
-    "@opentelemetry/semantic-conventions": "^1.43.0"
+    "@opentelemetry/exporter-trace-otlp-proto": "^0.223.2",
+    "@opentelemetry/resources": "^2.12.1",
+    "@opentelemetry/sdk-trace-base": "^2.12.0",
+    "@opentelemetry/sdk-trace-node": "^2.12.0",
+    "@opentelemetry/semantic-conventions": "^1.45.0"
   },
   "devDependencies": {
-    "@types/node": "^26.6.3",
+    "@types/node": "^26.6.12",
     "typescript": "^7.0.2"
   },
   "engines": {

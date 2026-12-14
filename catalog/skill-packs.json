@@ -1,6 +1,6 @@
 {
   "version": "1.0",
-  "updated": "2026-11-08",
+  "updated": "2026-12-11",
   "description": "Machine-readable registry of community skill packs installable via bin/install-skill-pack. Mirrors the human-readable table in README.md.",
   "packs": [
     {
@@ -153,7 +153,7 @@
     {
       "repo": "Svector-anu/epoch",
       "name": "Epoch Pack",
-      "description": "Your unattended software engineer, running inside your Aeon instance: spec, build, review, prove and a merge-ready verdict, each pinned to one commit. Opens pull requests; you merge.",
+      "description": "Your unattended software engineer, running inside your Diel Cloud instance: spec, build, review, prove and a merge-ready verdict, each pinned to one commit. Opens pull requests; you merge.",
       "author": "Svector-anu",
       "license": "MIT",
       "homepage": "https://github.com/Svector-anu/epoch",
@@ -263,7 +263,7 @@
       "repo": "vaubandev/vauban",
       "path": "aeon",
       "name": "Vauban Pack",
-      "description": "Read-only view of a Vauban vault on Robinhood Chain (4663): the sheet in force, remaining caps, what is held at the gate, and what changed since the last run. Never signs.",
+      "description": "Read-only view of a Vauban vault on Robinhood Chain (4663): the sheet in force, remaining caps, what is held at the gate, what changed since the last run, how it would rule on a call before it is sent, and which settings do not do what they look like. Never signs.",
       "author": "vaubandev",
       "license": "MIT",
       "homepage": "https://vauban.works",
@@ -284,7 +284,7 @@
       "description": "Finds instructions hidden from the operator in installed skills, soul and strategy files: Unicode TAG smuggling, zero-width splits, look-alike letters, hidden HTML, base64. Keyless, read-only, no network.",
       "author": "yusasecurity",
       "license": "MIT",
-      "homepage": "https://yusa-two.vercel.app",
+      "homepage": "https://yusasecurity.xyz",
       "category": "dev",
       "trust_level": "community",
       "skills": [
@@ -293,6 +293,131 @@
       "secrets_required": [],
       "capabilities": [
         "read_only",
+        "sends_notifications"
+      ]
+    },
+    {
+      "repo": "bowmark-ai/skill",
+      "path": "aeon",
+      "name": "Bowmark Pack",
+      "description": "Scheduled reads of live websites through Bowmark: watch any page and get told what changed",
+      "author": "bowmark-ai",
+      "license": "MIT",
+      "homepage": "https://www.bowmark.ai",
+      "category": "basics",
+      "trust_level": "community",
+      "skills": [
+        "bowmark-page-watch"
+      ],
+      "secrets_required": [
+        "BOWMARK_API_KEY"
+      ],
+      "capabilities": [
+        "external_api",
+        "sends_notifications"
+      ]
+    },
+    {
+      "repo": "normancomics/phantomoperator-aeon-pack",
+      "name": "PhantomOperator Aeon Skill Pack",
+      "description": "Authorized privacy and public-exposure checks through PhantomOperator, with documented Base x402 spend limits.",
+      "author": "normancomics",
+      "license": "MIT",
+      "homepage": "https://freysaai.freysa.dev",
+      "category": "security",
+      "trust_level": "community",
+      "skills": [
+        "phantomoperator"
+      ],
+      "secrets_required": [
+        "AEON_X402_WALLET_PRIVATE_KEY",
+        "PHANTOMOPERATOR_PERSON_LOOKUP_ALLOWLIST"
+      ],
+      "capabilities": [
+        "external_api",
+        "writes_external_host",
+        "onchain_writes"
+      ]
+    },
+    {
+      "repo": "specstream/search-web-skill",
+      "path": "aeon",
+      "name": "SpecStream Pack",
+      "description": "Live web search through the SpecStream Search API: a short answer with the page it was read from, then ranked sources",
+      "author": "specstream",
+      "license": "MIT",
+      "homepage": "https://specstream.ai",
+      "category": "research",
+      "trust_level": "community",
+      "skills": [
+        "specstream-web-search"
+      ],
+      "secrets_required": [
+        "SPECSTREAM_API_KEY"
+      ],
+      "capabilities": [
+        "read_only",
+        "external_api",
+        "sends_notifications"
+      ]
+    },
+    {
+      "repo": "danbuildss/orric-aeon",
+      "name": "Orric, by Breakra",
+      "description": "API-contract checks for Aeon: watch OpenAPI specs, keep one PR comment on spec changes in your own repos, and flag breaking changes shipped as patch/minor releases. Verdicts come from Breakra's deterministic, open-source engine (local npx, no API key).",
+      "author": "danbuildss",
+      "license": "MIT",
+      "homepage": "https://breakra.dev",
+      "category": "dev",
+      "trust_level": "community",
+      "skills": [
+        "orric-watch",
+        "orric-pr-check",
+        "orric-release-check"
+      ],
+      "secrets_required": [],
+      "capabilities": [
+        "read_only",
+        "external_api",
+        "writes_external_host",
+        "sends_notifications"
+      ]
+    },
+    {
+      "repo": "yogev-nimble/aeon-skill-pack-webrouter",
+      "name": "WebRouter Pack",
+      "description": "Keyless web search and page reads through WebRouter, an open-source router over many search and extraction backends: a short sourced digest, falling back to WebSearch when WebRouter returns nothing. No API key.",
+      "author": "yogev-nimble",
+      "license": "Apache-2.0",
+      "homepage": "https://docs.webrouter.net/",
+      "category": "research",
+      "trust_level": "community",
+      "skills": [
+        "webrouter-search"
+      ],
+      "secrets_required": [],
+      "capabilities": [
+        "external_api",
+        "sends_notifications"
+      ]
+    },
+    {
+      "repo": "enclaus/aeon-skills",
+      "name": "Enclaus Pack",
+      "description": "Exploit checks on live Robinhood Chain (4663) contracts: a free, keyless check by address that returns exploit-found, none-found or could-not-check with its limits, and a sealed proof-of-exploit task draft (run on a pinned fork of the real state, paid only if the exploit works) that a human posts and funds. Read-only, never signs.",
+      "author": "enclaus",
+      "license": "MIT",
+      "homepage": "https://enclaus.dev",
+      "category": "crypto",
+      "trust_level": "community",
+      "skills": [
+        "enclaus-check",
+        "enclaus-prove"
+      ],
+      "secrets_required": [],
+      "capabilities": [
+        "read_only",
+        "external_api",
         "sends_notifications"
       ]
     }

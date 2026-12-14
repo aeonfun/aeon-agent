@@ -26,7 +26,7 @@ Produce two artifacts:
 1. **Digest** — a themed, human-readable recap of everything that shipped + traction (the article).
 2. **Shiplog post** — a tight, bulleted, ready-to-post version in the operator's voice, every project @-tagged (the notification).
 
-This is **cadence-agnostic**: the window is always "since the last run" (`memory/state/shiplog-last.json`), so the `aeon.yml` schedule alone decides whether this is a daily, weekly, or on-demand recap. One skill, any frequency.
+This is **cadence-agnostic**: the window is always "since the last run" (`memory/state/shiplog-last.json`), so the `diel-cloud.yml` schedule alone decides whether this is a daily, weekly, or on-demand recap. One skill, any frequency.
 
 Read `STRATEGY.md`, `memory/MEMORY.md`, and the last 7 days of `memory/logs/` for context. Read `soul/SOUL.md` + `soul/STYLE.md` before writing any output — the shiplog post must sound like the operator, not a changelog bot. **If `soul/` is empty, use a clear, direct, neutral voice** (drop the signature flourishes below).
 
@@ -159,14 +159,14 @@ Each source is one call: build the body with `jq -n` (values written into the fi
 
 *Operator posts* (`SRC=operator`):
 ```bash
-jq -n '{model:"grok-4.6", input:[{role:"user", content:"Search X for posts by @<OPERATOR_HANDLE> between <SINCE_DATE> and <TODAY>. Return each post with full text, date, type (original|reply|RT - an RT text starts with \"RT @\"), exact engagement counts (likes, retweets, replies; 0 if unknown), and the direct link https://x.com/<OPERATOR_HANDLE>/status/ID. Return chronological."}], tools:[{type:"x_search"}]}' \
+jq -n '{model:"grok-4.7", input:[{role:"user", content:"Search X for posts by @<OPERATOR_HANDLE> between <SINCE_DATE> and <TODAY>. Return each post with full text, date, type (original|reply|RT - an RT text starts with \"RT @\"), exact engagement counts (likes, retweets, replies; 0 if unknown), and the direct link https://x.com/<OPERATOR_HANDLE>/status/ID. Return chronological."}], tools:[{type:"x_search"}]}' \
   | ./secretcurl -s -o /tmp/xai-shiplog-operator.json -w '%{http_code}' --max-time 150 -X POST "https://api.x.ai/v1/responses" \
   -H "Content-Type: application/json" -H "Authorization: Bearer {XAI_API_KEY}" --data-binary @-
 ```
 
 *Product/project accounts* (`SRC=projects`):
 ```bash
-jq -n '{model:"grok-4.6", input:[{role:"user", content:"Search X for posts between <SINCE_DATE> and <TODAY> from these accounts: <PRODUCT_HANDLES>. Focus on launches, announcements, and any brag about a security fix merged into another project. For each: @handle, full text, date, exact engagement counts (likes, retweets, replies; 0 if unknown), and the direct link https://x.com/handle/status/ID. Skip retweets of others."}], tools:[{type:"x_search"}]}' \
+jq -n '{model:"grok-4.7", input:[{role:"user", content:"Search X for posts between <SINCE_DATE> and <TODAY> from these accounts: <PRODUCT_HANDLES>. Focus on launches, announcements, and any brag about a security fix merged into another project. For each: @handle, full text, date, exact engagement counts (likes, retweets, replies; 0 if unknown), and the direct link https://x.com/handle/status/ID. Skip retweets of others."}], tools:[{type:"x_search"}]}' \
   | ./secretcurl -s -o /tmp/xai-shiplog-projects.json -w '%{http_code}' --max-time 150 -X POST "https://api.x.ai/v1/responses" \
   -H "Content-Type: application/json" -H "Authorization: Bearer {XAI_API_KEY}" --data-binary @-
 ```
@@ -195,7 +195,7 @@ From the **operator** text, separate **original posts** from **RTs** (RT text st
   ```
   On `HTTP=200` with parsed rows, mark `x_source=twitterapi` and capture `.author.followers` when present for the flex ("featured by @X (Nk)"; follower counts are best-effort on search results). **Path B (fallback): xAI Grok `x_search`** - only on a real Path A failure (`http-<code>` / `empty` / `timeout` / `key-unset`), the same curl shape as Step 3 Path B, into its own tmp file:
   ```bash
-  jq -n '{model:"grok-4.6", input:[{role:"user", content:"Search X between <SINCE_DATE> and <TODAY> for posts from these recap/scout accounts: <ECOSYSTEM_SCOUTS> that mention any of these products: <PRODUCT_HANDLES>. Return each mention with @handle, follower_count, full text, date, and the direct link https://x.com/handle/status/ID - recaps, rankings, partner shares."}], tools:[{type:"x_search"}]}' \
+  jq -n '{model:"grok-4.7", input:[{role:"user", content:"Search X between <SINCE_DATE> and <TODAY> for posts from these recap/scout accounts: <ECOSYSTEM_SCOUTS> that mention any of these products: <PRODUCT_HANDLES>. Return each mention with @handle, follower_count, full text, date, and the direct link https://x.com/handle/status/ID - recaps, rankings, partner shares."}], tools:[{type:"x_search"}]}' \
     | ./secretcurl -s -o /tmp/xai-shiplog-ecosystem.json -w '%{http_code}' --max-time 150 -X POST "https://api.x.ai/v1/responses" \
     -H "Content-Type: application/json" -H "Authorization: Bearer {XAI_API_KEY}" --data-binary @-
   ```

@@ -1,0 +1,13 @@
+{
+  "baseline_sha": "711e77f8947f15682f4726dd635792acaa6058f2",
+  "upstream": "aeonfun/diel-cloud",
+  "last_run": "2026-12-14",
+  "last_pr": null,
+  "applied": {
+    "note": "full rsync-style migration to canon 711e77f (manual, 2026-12-14)"
+  },
+  "pending_conflicts": [],
+  "keep_local": [
+    "CHANGELOG.md"
+  ]
+}

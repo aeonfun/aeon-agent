@@ -58,7 +58,9 @@ ROOT_DIR="$(cd "$(dirname "$0")/.." && pwd)"
 SKILLS_DIR="$ROOT_DIR/skills"
 SKILLS_JSON="$ROOT_DIR/catalog/skills.json"
 SKILLS_LOCK="$ROOT_DIR/skills.lock"
-AEON_YML="$ROOT_DIR/aeon.yml"
+# shellcheck source=scripts/lib/names.sh
+. "$ROOT_DIR/scripts/lib/names.sh"
+CONFIG_YML="$(DIELCLOUD_NAMES_QUIET=1 dielcloud_config_path "$ROOT_DIR")"
 SCANNER="$ROOT_DIR/scripts/skill-scan.sh"
 TRUSTED_FILE="$ROOT_DIR/skills/security/trusted-sources.txt"
 REGISTRY_FILE="$ROOT_DIR/catalog/skill-packs.json"
@@ -277,8 +279,7 @@ while [[ $# -gt 0 ]]; do
   esac
 done
 
-REPO="${REPO#https://github.com/}"
-REPO="${REPO%.git}"
+REPO=$(skill_normalize_repo "$REPO")
 
 if [[ "$REPO" != */* ]]; then
   echo "Repo must be in owner/repo format, got: $REPO" >&2
@@ -556,6 +557,7 @@ fi
 echo ""
 
 INSTALLED=0
+INSTALLED_SLUGS=()
 SKIPPED=0
 FAILED=0
 
@@ -563,12 +565,12 @@ FAILED=0
 # Returns: 0 = clean or accepted, 1 = blocked.
 scan_and_prompt() {
   local skill="$1"
-  local skill_md="$2"
+  local skill_dir="$2"
   if [[ "$TRUSTED_SOURCE" == "true" ]] || [[ ! -x "$SCANNER" ]]; then
     return 0
   fi
   local scan_output
-  if scan_output=$("$SCANNER" "$skill_md" 2>&1); then
+  if scan_output=$("$SCANNER" "$skill_dir" 2>&1); then
     echo "  ✓ security scan passed: $skill"
     return 0
   fi
@@ -674,7 +676,7 @@ update_skills_json() {
   local desc="$2"
   local category="$3"
   # NB: schedule is intentionally not written here — it's per-deployment config
-  # that lives in aeon.yml, not in the canonical catalog (matches generate-skills-json).
+  # that lives in diel-cloud.yml (or a legacy aeon.yml), not in the canonical catalog (matches generate-skills-json).
   [[ ! -f "$SKILLS_JSON" ]] && return 0
   local sha7="unknown"
   if [[ -f "$SKILLS_LOCK" ]]; then
@@ -701,10 +703,10 @@ update_skills_json() {
   echo "    -> skills.json updated"
 }
 
-add_to_aeon_yml() {
+add_to_config() {
   local slug="$1" schedule="$2" default_enabled="$3" enabled_val="false"
   [[ "$default_enabled" == "true" ]] && enabled_val="true"
-  skill_add_to_aeon_yml "$AEON_YML" "$slug" "$enabled_val" "$schedule"
+  skill_add_to_config "$CONFIG_YML" "$slug" "$enabled_val" "$schedule"
 }
 
 for i in "${!SLUGS[@]}"; do
@@ -727,7 +729,20 @@ for i in "${!SLUGS[@]}"; do
     desc=$(skill_fm "$src_dir/SKILL.md" description)
   fi
 
-  if ! scan_and_prompt "$slug" "$src_dir/SKILL.md"; then
+  # Before the scan and before anything is removed: a reserved slug, or a slug
+  # that matches a skill from somewhere else, is refused whatever the scan says.
+  if skill_slug_reserved "$slug"; then
+    skill_slug_reserved_msg "$slug"
+    FAILED=$((FAILED + 1))
+    continue
+  fi
+  if ! skill_may_replace "$SKILLS_DIR" "$SKILLS_LOCK" "$slug" "$REPO"; then
+    skill_replace_refused "$slug" "$REPO"
+    FAILED=$((FAILED + 1))
+    continue
+  fi
+
+  if ! scan_and_prompt "$slug" "$src_dir"; then
     echo "  ✗ blocked: $slug"
     FAILED=$((FAILED + 1))
     continue
@@ -764,8 +779,9 @@ for i in "${!SLUGS[@]}"; do
   INSTALLED=$((INSTALLED + 1))
 
   record_provenance "$slug" "$rel_path"
+  INSTALLED_SLUGS+=("$slug")
   update_skills_json "$slug" "$desc" "$category"
-  add_to_aeon_yml "$slug" "$schedule" "$default_enabled"
+  add_to_config "$slug" "$schedule" "$default_enabled"
 done
 
 echo ""
@@ -794,9 +810,30 @@ if [[ "$DRY_RUN" == "false" ]] && [[ $INSTALLED -gt 0 ]]; then
       && echo "  catalog: packs.json regenerated (installed pack)" \
       || echo "  warning: packs.json regen failed — run bin/generate-packs-json"
   fi
+  # Community skills arrive without a glyph, and bin/generate-skill-icons --check
+  # (CI + the skill-integration test) fails on any catalog skill missing one. Give
+  # each newly installed slug a neutral "package" glyph (never overwriting an
+  # existing one) and rebuild the icon assets. Best-effort, like the regens above.
+  ICONS_JSON="$ROOT_DIR/catalog/skill-icons.json"
+  if [[ -f "$ICONS_JSON" ]] && [[ ${#INSTALLED_SLUGS[@]} -gt 0 ]]; then
+    PKG_GLYPH="<path d='M21 8l-9-5-9 5 9 5 9-5z'/><path d='M3 8v8l9 5 9-5V8'/><path d='M12 13v8'/>"
+    tmp_icons=$(mktemp)
+    if jq --arg g "$PKG_GLYPH" '.icons |= (reduce $ARGS.positional[] as $s (.; if has($s) then . else .[$s] = $g end))' \
+        "$ICONS_JSON" --args "${INSTALLED_SLUGS[@]}" > "$tmp_icons"; then
+      mv "$tmp_icons" "$ICONS_JSON"
+      if [[ -x "$ROOT_DIR/bin/generate-skill-icons" ]] && command -v node >/dev/null 2>&1; then
+        "$ROOT_DIR/bin/generate-skill-icons" >/dev/null 2>&1 \
+          && echo "  catalog: skill icons updated" \
+          || echo "  warning: icon regen failed — run bin/generate-skill-icons"
+      fi
+    else
+      rm -f "$tmp_icons"
+      echo "  warning: could not add icons — add glyphs to catalog/skill-icons.json"
+    fi
+  fi
 
   echo ""
-  echo "Enable skills in aeon.yml to schedule them, or run manually:"
+  echo "Enable skills in $(basename "$CONFIG_YML") to schedule them, or run manually:"
   echo "  Read skills/<name>/SKILL.md and execute its steps."
   echo ""
   echo "Provenance recorded in skills.lock under pack: $PACK_LABEL"

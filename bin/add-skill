@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-# add-skill — Install skills from GitHub repos into this Aeon project
+# add-skill — Install skills from GitHub repos into this Diel Cloud project
 #
 # Usage:
 #   bin/add-skill <github-repo> [skill-name]          Install a specific skill from a repo
@@ -16,7 +16,9 @@ set -euo pipefail
 
 ROOT_DIR="$(cd "$(dirname "$0")/.." && pwd)"
 SKILLS_DIR="$ROOT_DIR/skills"
-AEON_YML="$ROOT_DIR/aeon.yml"
+# shellcheck source=scripts/lib/names.sh
+. "$ROOT_DIR/scripts/lib/names.sh"
+CONFIG_YML="$(DIELCLOUD_NAMES_QUIET=1 dielcloud_config_path "$ROOT_DIR")"
 # shellcheck source=scripts/lib/skill-install.sh
 . "$ROOT_DIR/scripts/lib/skill-install.sh"
 TMP_DIR=$(mktemp -d)
@@ -75,8 +77,7 @@ while [[ $# -gt 0 ]]; do
 done
 
 # Normalize repo format
-REPO="${REPO#https://github.com/}"
-REPO="${REPO%.git}"
+REPO=$(skill_normalize_repo "$REPO")
 
 echo "Fetching skill index from $REPO ($BRANCH)..."
 
@@ -187,10 +188,23 @@ for skill in "${SKILL_NAMES[@]}"; do
     continue
   fi
 
+  # Before the scan and before anything is removed: a reserved name, or a name
+  # that matches a skill from somewhere else, is refused whatever the scan says.
+  if skill_slug_reserved "$skill"; then
+    skill_slug_reserved_msg "$skill"
+    FAILED=$((FAILED + 1))
+    continue
+  fi
+  if ! skill_may_replace "$SKILLS_DIR" "$ROOT_DIR/skills.lock" "$skill" "$REPO"; then
+    skill_replace_refused "$skill" "$REPO"
+    FAILED=$((FAILED + 1))
+    continue
+  fi
+
   # Run security scan on untrusted sources
   if [[ "$TRUSTED_SOURCE" == "false" ]] && [[ -x "$SCANNER" ]]; then
     echo "  scanning: $skill ..."
-    if ! "$SCANNER" "$src/SKILL.md" 2>/dev/null; then
+    if ! "$SCANNER" "$src" 2>/dev/null; then
       if [[ "$FORCE_INSTALL" == "true" ]]; then
         echo "  ⚠ SECURITY ISSUES DETECTED — installing anyway (--force)"
         skill_log_force_install "$ROOT_DIR/memory/logs/security.log" "$skill" "$REPO"
@@ -232,14 +246,14 @@ for skill in "${SKILL_NAMES[@]}"; do
   skill_lock_upsert "$ROOT_DIR/skills.lock" "$NEW_ENTRY"
   echo "    -> provenance recorded in skills.lock (sha: ${COMMIT_SHA:0:7})"
 
-  # Add to aeon.yml (disabled by default) if not already present
-  skill_add_to_aeon_yml "$AEON_YML" "$skill" false "0 12 * * *"
+  # Add to the config (diel-cloud.yml, or a legacy aeon.yml; disabled by default) if not already present
+  skill_add_to_config "$CONFIG_YML" "$skill" false "0 12 * * *"
 done
 
 echo ""
 echo "Done: $INSTALLED installed, $FAILED not found"
 if [[ $INSTALLED -gt 0 ]]; then
   echo ""
-  echo "Enable skills in aeon.yml to schedule them, or run manually:"
+  echo "Enable skills in $(basename "$CONFIG_YML") to schedule them, or run manually:"
   echo "  Read skills/<name>/SKILL.md and execute its steps."
 fi

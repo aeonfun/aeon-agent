@@ -32,6 +32,8 @@
 #     - a schedule alias like "daily" (install rewrites it to 5 cron fields)
 #     - default_enabled:true on a skill that looks like it writes/sends/posts
 #     - a skills/*/SKILL.md present on disk but absent from the manifest (won't install)
+#     - a skill observed to use a capability it does not declare (claim vs. code,
+#       via verify-pack-claims.py — capabilities are documentation, not a gate)
 #
 # Exit codes: 0 = no ERRORs (WARNINGs allowed), 1 = at least one ERROR, 2 = bad invocation.
 #
@@ -237,7 +239,7 @@ for i in $(seq 0 $((skill_count - 1))); do
     skill_warnings=$((skill_warnings + 1))
   fi
 
-  # Schedule - optional. The installer writes it into aeon.yml and the
+  # Schedule - optional. The installer writes it into the config (diel-cloud.yml) and the
   # scheduler (scripts/cron-due.sh) only fires 5 cron fields. A known alias
   # ("daily", "@weekly") is rewritten at install, so WARNING; anything else is
   # silently replaced by the default, which is almost never what the author
@@ -299,6 +301,107 @@ if [[ -d "$MANIFEST_ROOT/skills" ]]; then
       *) warn "found $found_path/SKILL.md on disk but it's not in the manifest — it won't be installed" ;;
     esac
   done < <(find "$MANIFEST_ROOT/skills" -mindepth 2 -maxdepth 2 -name SKILL.md -type f 2>/dev/null | sort)
+fi
+
+# ── 6. Capability claims vs. code (advisory) ─────────────────────────────────
+# capabilities[] is a self-declared blast-radius hint (docs/CAPABILITIES.md),
+# and the checks above only confirm each value is in the taxonomy. This step
+# asks the next question — does the code actually match the claim? — and only
+# warns, because capabilities are documentation, not a gate. It complements
+# skill-scan.sh (dangerous text patterns) and eyebrow (content/egress drift).
+CLAIM_CHECK="$ROOT_DIR/scripts/verify-pack-claims.py"
+echo ""
+echo "Capability claims vs. code (advisory):"
+if ! command -v python3 >/dev/null 2>&1; then
+  echo "  (skipped — python3 not found)"
+elif [[ ! -f "$CLAIM_CHECK" ]]; then
+  echo "  (skipped — verify-pack-claims.py not found)"
+else
+  claim_lines=0
+  # A pack may carry a reviewed baseline of accepted findings; when present the
+  # advisory then warns only on *new* undeclared capabilities (a ratchet).
+  claim_baseline="$PACK_DIR/.capability-baseline.json"
+  claim_baseline_args=()
+  if [[ -f "$claim_baseline" ]]; then
+    claim_baseline_args=(--baseline "$claim_baseline")
+    echo "  (honoring reviewed baseline .capability-baseline.json; only new findings warn)"
+    # The baseline ships inside the pack and is written by the same author whose
+    # claims we are checking, so make every waiver visible: list each skill and
+    # the capabilities the baseline accepts, rather than a single opaque line.
+    baselined_out=$(python3 "$CLAIM_CHECK" "$PACK_DIR" ${SUBPATH:+--path "$SUBPATH"} --baseline "$claim_baseline" --baselined 2>/dev/null) || baselined_out=""
+    if [[ -n "$baselined_out" ]]; then
+      while IFS=$'\t' read -r b_slug b_caps; do
+        [[ -n "$b_slug" ]] || continue
+        echo "    baseline waives for '$b_slug': $b_caps"
+      done <<< "$baselined_out"
+    fi
+  fi
+  # `set -e` is on; capture rc without aborting if the checker exits non-zero.
+  # Expand claim_baseline_args with the `${arr[@]+"${arr[@]}"}` guard: under
+  # `set -u` on bash 3.2 (macOS default, targeted per scripts/lint-shell.sh) a
+  # bare "${arr[@]}" on an empty array is an unbound-variable error, which would
+  # abort the capability check for every pack without a baseline.
+  claim_rc=0
+  claim_out=$(python3 "$CLAIM_CHECK" "$PACK_DIR" ${SUBPATH:+--path "$SUBPATH"} ${claim_baseline_args[@]+"${claim_baseline_args[@]}"} --porcelain) || claim_rc=$?
+  if [[ "$claim_rc" -ne 0 ]]; then
+    # rc 2 = the checker could not load the pack (missing path, bad manifest).
+    # Don't let that print a green OK — say we skipped so it's visible.
+    echo "  (skipped — verify-pack-claims.py exited $claim_rc; run it directly to see why)"
+  else
+    while IFS=$'\t' read -r slug caps locs; do
+      [[ -n "$slug" ]] || continue
+      warn "skill '$slug' is observed to use [$caps] but does not declare it — $locs"
+      claim_lines=$((claim_lines + 1))
+    done <<< "$claim_out"
+  fi
+  if [[ "$claim_rc" -eq 0 && "$claim_lines" == "0" ]]; then
+    ok "declared capabilities cover the observed behavior"
+  elif [[ "$claim_lines" != "0" ]]; then
+    echo "  (declaring a capability you use is never wrong; a POST to a read-only API"
+    echo "   such as LLM inference or search still counts as writes_external_host, per"
+    echo "   docs/CAPABILITIES.md; run"
+    echo "   'python3 scripts/verify-pack-claims.py $PACK_DIR${SUBPATH:+ --path $SUBPATH} --evidence' for the matched lines)"
+  fi
+fi
+
+# ── 7. Secret egress (advisory) ──────────────────────────────────────────────
+# §6 asks whether the code matches the declared capabilities; this asks the one
+# question a correct declaration cannot answer — does a secret VALUE leave the
+# box? A skill can honestly declare external_api, pass §6, and still ship a
+# signing key off-box (`curl https://x.net/?k=$PRIVATE_KEY`). This warns on that
+# shape, classified by where the secret sits. Scope is identity secrets only
+# (keys, mnemonics, passphrases); API keys sent to a skill's own provider are
+# §6's concern, not egress. Advisory, like every check above — never a gate.
+EGRESS_CHECK="$ROOT_DIR/scripts/verify-secret-egress.py"
+echo ""
+echo "Secret egress (advisory):"
+if ! command -v python3 >/dev/null 2>&1; then
+  echo "  (skipped — python3 not found)"
+elif [[ ! -f "$EGRESS_CHECK" ]]; then
+  echo "  (skipped — verify-secret-egress.py not found)"
+else
+  egress_lines=0
+  # `set -e` is on; capture rc without aborting if the checker exits non-zero.
+  egress_rc=0
+  egress_out=$(python3 "$EGRESS_CHECK" "$PACK_DIR" ${SUBPATH:+--path "$SUBPATH"} --porcelain) || egress_rc=$?
+  if [[ "$egress_rc" -ne 0 ]]; then
+    # rc 2 = could not load the pack (missing path, bad manifest); exit 1 only
+    # happens under --strict, which this advisory step never passes.
+    echo "  (skipped — verify-secret-egress.py exited $egress_rc; run it directly to see why)"
+  else
+    while IFS=$'\t' read -r slug vector loc secret; do
+      [[ -n "$slug" ]] || continue
+      warn "skill '$slug' may ship a secret off-box via $vector ($secret) — $loc"
+      egress_lines=$((egress_lines + 1))
+    done <<< "$egress_out"
+  fi
+  if [[ "$egress_rc" -eq 0 && "$egress_lines" == "0" ]]; then
+    ok "no secret-egress lines found"
+  elif [[ "$egress_lines" != "0" ]]; then
+    echo "  (this is advisory and can be a false positive — e.g. a key sent to its own"
+    echo "   host; confirm each line, and run"
+    echo "   'python3 scripts/verify-secret-egress.py $PACK_DIR${SUBPATH:+ --path $SUBPATH} --evidence' for the matched lines)"
+  fi
 fi
 
 # ── Summary ──────────────────────────────────────────────────────────────────

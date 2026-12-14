@@ -3,7 +3,7 @@
  * Compare attributable skill-health quality with token usage by harness.
  *
  * This is deliberately recommend-only: it reads memory files and prints a
- * comparison. It never edits aeon.yml, memory, or any other repository file.
+ * comparison. It never edits the config (diel-cloud.yml), memory, or any other repository file.
  *
  * token-usage.csv predates harness tagging and is keyed by model, so rows are
  * attributed conservatively: exact model names from the skill's tagged health
@@ -18,7 +18,7 @@ const ROOT = process.cwd();
 const HEALTH_DIR = join(ROOT, 'memory', 'skill-health');
 const TOKEN_FILE = join(ROOT, 'memory', 'token-usage.csv');
 // Harness allowlist mirrors scripts/resolve-harness.sh; keep in sync.
-const HARNESSES = new Set(['claude', 'grok', 'codex', 'pi', 'vibe', 'kimi', 'fx', 'cursor', 'hermes']);
+const HARNESSES = new Set(['claude', 'grok', 'codex', 'pi', 'vibe', 'kimi', 'fx', 'cursor', 'hermes', 'droid']);
 
 function usage() {
   console.error(`usage: node scripts/skill-health-routing.mjs <skill-name>`);
@@ -94,7 +94,8 @@ function knownHarnessForModel(model, modelHints) {
   if (exact?.size > 1) return null;
 
   // `<harness>-default` is emitted by the adapter when a harness runs on its
-  // native default model (aeon.yml: EFFECTIVE_MODEL="${RH_MODEL_ARG:-$HARNESS-default}").
+  // native default model (diel-cloud.yml: MODEL_REQUESTED="${RH_MODEL_ARG:-$HARNESS-default}",
+  // kept by scripts/effective-model.sh when the harness reports no model).
   // Validate the captured name against the resolve-harness.sh allowlist so a row is
   // never attributed to a non-harness. Do not broaden without a matching workflow
   // invariant and a test.
@@ -102,7 +103,8 @@ function knownHarnessForModel(model, modelHints) {
   if (nativeDefault && HARNESSES.has(nativeDefault[1])) return nativeDefault[1];
 
   // Family aliases follow what each harness actually writes as its model
-  // (EFFECTIVE_MODEL = resolve-harness.sh's MODEL_ARG): codex forwards a bare
+  // (scripts/effective-model.sh: the model the run reported, else
+  // resolve-harness.sh's MODEL_ARG): codex forwards a bare
   // OpenRouter id (openai/...), pi prefixes it with openrouter/, cursor forwards
   // its own bare ids (`auto`, its default router, or older gpt-5.1 rows), and
   // hermes forwards `default` (its configured provider). vibe/kimi never forward an id (they write `<harness>-default`),
@@ -210,7 +212,7 @@ function printComparison(skill, scoreGroups, tokenData) {
   if (tokenData.invalid.length) console.log(`  invalid token rows: ${tokenData.invalid.length} (excluded)`);
 
   if (eligible.length < 2) {
-    console.log('recommendation: none — insufficient real multi-harness history; keep collecting tagged runs. aeon.yml was not changed.');
+    console.log('recommendation: none — insufficient real multi-harness history; keep collecting tagged runs. the config was not changed.');
     return;
   }
   const leader = eligible[0];
@@ -223,7 +225,7 @@ function printComparison(skill, scoreGroups, tokenData) {
   const leaderCache = leaderRows.length ? sum(leaderRows, 'cacheRead') / leaderRows.length : null;
   const runnerCache = runnerRows.length ? sum(runnerRows, 'cacheRead') / runnerRows.length : null;
   const delta = (a, b) => a === null || b === null ? 'unavailable' : `${integer(a - b)} tokens/run`;
-  console.log(`recommendation: review ${leader.harness} vs ${runnerUp.harness} — quality delta +${qualityDelta.toFixed(2)} for ${leader.harness}; input delta ${delta(leaderInput, runnerInput)}, cache_read delta ${delta(leaderCache, runnerCache)}. Human approval required; aeon.yml was not changed.`);
+  console.log(`recommendation: review ${leader.harness} vs ${runnerUp.harness} — quality delta +${qualityDelta.toFixed(2)} for ${leader.harness}; input delta ${delta(leaderInput, runnerInput)}, cache_read delta ${delta(leaderCache, runnerCache)}. Human approval required; the config was not changed.`);
 }
 
 const skill = process.argv[2];
