@@ -13,7 +13,7 @@
 # The referer is aeon's site URL. A fork can set its own via
 # OPENROUTER_SITE_URL / OPENROUTER_APP_TITLE / OPENROUTER_APP_CATEGORIES.
 OR_ATTR_REFERER="${OPENROUTER_SITE_URL:-https://www.aeon.fun}"
-OR_ATTR_TITLE="${OPENROUTER_APP_TITLE:-Aeon}"
+OR_ATTR_TITLE="${OPENROUTER_APP_TITLE:-Diel Cloud}"
 OR_ATTR_CATEGORIES="${OPENROUTER_APP_CATEGORIES:-personal-agent,cloud-agent}"
 
 # or_attr_pairs -> one "Name<TAB>Value" line per header. X-Title is the legacy

@@ -53,7 +53,7 @@ ran on, so a repo with **no** Claude credentials still gets every run scored.
 ### OpenRouter app attribution
 
 Every OpenRouter request aeon makes carries app attribution headers, so usage is credited to Aeon's
-OpenRouter app: `HTTP-Referer: https://www.aeon.fun`, `X-OpenRouter-Title: Aeon` (plus the legacy
+OpenRouter app: `HTTP-Referer: https://www.aeon.fun`, `X-OpenRouter-Title: Diel Cloud` (plus the legacy
 `X-Title`) and `X-OpenRouter-Categories: personal-agent,cloud-agent`. One helper
 (`harness-adapter/lib/openrouter-attribution.sh`) sets them for claude (via `gateway: openrouter`),
 codex, kimi, vibe, pi and hermes; cursor, fx and grok have no OpenRouter path. A fork can set its own
