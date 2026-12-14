@@ -33,11 +33,11 @@ case "${1:-} ${2:-}" in
     slug="$3"
     exists "$slug" && { echo "fake-gh: $slug already exists" >&2; exit 1; }
     # Like GitHub's "Use this template": the template's files in ONE fresh root
-    # commit, sharing no history with aeonfun/aeon.
+    # commit, sharing no history with aeonfun/diel-cloud.
     new="$(bare "$slug")"
     mkdir -p "$(dirname "$new")"
     git init -q --bare -b main "$new"
-    git --git-dir="$new" fetch -q "$(bare aeonfun/aeon)" "main:refs/tmp/template"
+    git --git-dir="$new" fetch -q "$(bare aeonfun/diel-cloud)" "main:refs/tmp/template"
     tree="$(git --git-dir="$new" rev-parse 'refs/tmp/template^{tree}')"
     root="$(git --git-dir="$new" commit-tree "$tree" -m "Initial commit")"
     git --git-dir="$new" update-ref refs/heads/main "$root"

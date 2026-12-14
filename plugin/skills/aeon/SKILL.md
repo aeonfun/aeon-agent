@@ -29,7 +29,7 @@ Pick the mode they're asking for:
    gh repo view --json nameWithOwner -q .nameWithOwner
    ```
 
-   If that prints `aeonfun/aeon` and they aren't working on upstream itself, stop and run `gh repo set-default <owner>/<repo>`. `gh` prefers an `upstream` remote over `origin` when no default is pinned, and every Aeon write (`auth`, `secrets set`, `skills run`, config pushes) is a `gh -R <resolved>` call - so it will cheerfully put their API keys on the upstream repo and dispatch runs there. It looks like success: no error, a real run id, and the skill just never fires on their instance.
+   If that prints `aeonfun/diel-cloud` and they aren't working on upstream itself, stop and run `gh repo set-default <owner>/<repo>`. `gh` prefers an `upstream` remote over `origin` when no default is pinned, and every Aeon write (`auth`, `secrets set`, `skills run`, config pushes) is a `gh -R <resolved>` call - so it will cheerfully put their API keys on the upstream repo and dispatch runs there. It looks like success: no error, a real run id, and the skill just never fires on their instance.
 3. `gh auth status` - everything routes through `gh`. If it fails, tell them to run `gh auth login` and stop.
 4. Use the `./aeon` CLI for all config writes. It preserves comments in `aeon.yml` and validates. Never hand-edit the YAML - with one exception: the CLI cannot *create* an entry for a brand-new skill (see Mode 4 step 4).
 
@@ -59,13 +59,13 @@ Goal: one real notification in their phone, fast. Do not configure a schedule fi
 1. **Run `./aeon init`.** Ask public or private first (public: Actions minutes are free; private: `--private`, minutes bill against the account quota, 2,000/mo on Free). Then, from a clone of the template:
 
    ```bash
-   git clone https://github.com/aeonfun/aeon && cd aeon
+   git clone https://github.com/aeonfun/diel-cloud && cd aeon
    ./aeon init                 # add --private, --name <repo>, --harness <h> as needed
    ```
 
-   It is idempotent and prints a check or a fix per step: signs in to GitHub with the `workflow` scope, creates `<owner>/<name>` from the template (a template copy starts with Actions on; Aeon Connect forks public instances and turns Actions on itself), points this folder at it (`aeonfun/aeon` stays as the `upstream` remote), runs `gh repo set-default`, enables Actions and lets them open PRs (the default token permission is left as is), offers to store the gh token as `GH_GLOBAL` (only if it has `repo` + `workflow`), connects a model from the credential manifest, and links Telegram with a `/start` deep link. Re-run it any time; `bin/onboard` is the read-only check. `--dry-run` shows every step without changing anything.
+   It is idempotent and prints a check or a fix per step: signs in to GitHub with the `workflow` scope, creates `<owner>/<name>` from the template (a template copy starts with Actions on; Aeon Connect forks public instances and turns Actions on itself), points this folder at it (`aeonfun/diel-cloud` stays as the `upstream` remote), runs `gh repo set-default`, enables Actions and lets them open PRs (the default token permission is left as is), offers to store the gh token as `GH_GLOBAL` (only if it has `repo` + `workflow`), connects a model from the credential manifest, and links Telegram with a `/start` deep link. Re-run it any time; `bin/onboard` is the read-only check. `--dry-run` shows every step without changing anything.
 
-   **If they set things up by hand, pin the default repo before any other command.** With an `upstream` remote and no default pinned, **`gh` prefers `upstream` over `origin`**, so secrets and runs silently land on `aeonfun/aeon`. Fix and verify:
+   **If they set things up by hand, pin the default repo before any other command.** With an `upstream` remote and no default pinned, **`gh` prefers `upstream` over `origin`**, so secrets and runs silently land on `aeonfun/diel-cloud`. Fix and verify:
 
    ```bash
    gh repo set-default <owner>/<repo>
@@ -151,7 +151,7 @@ Skills with `schedule: workflow_dispatch` are on-demand only - they never fire o
 
 Three more, if the above are clean:
 
-- **It ran against the wrong repo.** The giveaway is a command that reported success with a run id, but `./aeon runs ls` on their instance shows nothing. `gh` prefers `upstream` over `origin` when no default is pinned, so an unpinned checkout sends every write to `aeonfun/aeon`.
+- **It ran against the wrong repo.** The giveaway is a command that reported success with a run id, but `./aeon runs ls` on their instance shows nothing. `gh` prefers `upstream` over `origin` when no default is pinned, so an unpinned checkout sends every write to `aeonfun/diel-cloud`.
 
   ```bash
   gh repo view --json nameWithOwner -q .nameWithOwner   # if this isn't their repo:
@@ -161,7 +161,7 @@ Three more, if the above are clean:
   Then **clean up what landed upstream** - re-running against the right repo does not undo it. Any key set while mispointed is now a secret on someone else's repo:
 
   ```bash
-  gh secret list -R aeonfun/aeon      # timestamps matching the misfire = theirs
+  gh secret list -R aeonfun/diel-cloud      # timestamps matching the misfire = theirs
   ```
 
   **Rotate it at the provider first, always** - it sat on a repo whose collaborators can land a workflow that reads it. Then re-set it on their instance with `./aeon secrets set NAME --stdin`.
@@ -283,7 +283,7 @@ Otherwise edit `skills/<name>/SKILL.md`:
 1. **Read the whole body first.** These files run long (200-750 lines) and carry judgment rules, exit taxonomies, and scoring rubrics that a targeted edit can silently contradict.
 2. **Don't strip the survival machinery.** Whatever else changes, the skill must keep: the `./notify` path, the silent-on-no-signal exit, the `memory/logs/${today}.md` append under `### <skill-name>`, and any already-reported dedup. Edits that "tighten" a skill often delete these. The `### <skill-name>` heading is parsed by the health loop and the dedup rule reads the last 3 days of logs - breaking either makes the skill re-report until it gets muted. Conventions in `references/skill-anatomy.md`.
 3. **Update frontmatter if the behaviour moved.** A new data source that needs a key → add it to `requires:`. Now writes files or opens PRs → `mode: write`. Changed `description:`, `name:`, `category:` or `requires:` → regenerate **both** catalogs (`bin/generate-skills-json && bin/generate-packs-json`) and commit both; `skills.json` carries those fields and feeds `packs.json`. See `references/ci.md`.
-4. **Warn if it's an upstream skill.** Anything shipped in `aeonfun/aeon` will conflict on the next `git merge upstream/main`. Fine, but say so - the two-repo convention is to keep local edits deliberate and few.
+4. **Warn if it's an upstream skill.** Anything shipped in `aeonfun/diel-cloud` will conflict on the next `git merge upstream/main`. Fine, but say so - the two-repo convention is to keep local edits deliberate and few.
 5. **Run it once** (`./aeon skills run <name>`) and read the output before leaving.
 
 Automated alternative: the in-repo `autoresearch` skill evolves a target skill by generating four scored variations and shipping the winner as a PR. Reach for it when the ask is "make this better" rather than a specific change.

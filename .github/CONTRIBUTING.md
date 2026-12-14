@@ -14,7 +14,7 @@ Most contributions fall into one of three buckets, each with its own checklist b
 
 ## Before you start
 
-- **Fork to contribute.** PRs come from a fork (`gh repo fork aeonfun/aeon --clone`).
+- **Fork to contribute.** PRs come from a fork (`gh repo fork aeonfun/diel-cloud --clone`).
   Just want to run an agent? Use [Aeon Connect](https://www.aeon.fun/connect)
   (browser) or `./aeon init` (terminal) instead; open PRs back here for changes
   that benefit everyone.

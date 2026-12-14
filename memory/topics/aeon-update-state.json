@@ -1,6 +1,6 @@
 {
   "baseline_sha": "5981e1caa880e9bc186e1bf9f27c095b3ba9ef22",
-  "upstream": "aeonfun/aeon",
+  "upstream": "aeonfun/diel-cloud",
   "last_run": "2026-11-09",
   "last_pr": "https://github.com/aeonfun/aeon-agent/pull/303",
   "applied": {

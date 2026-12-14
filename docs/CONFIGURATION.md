@@ -263,7 +263,7 @@ The gate also rejects state-changing requests whose `Origin` isn't allowlisted, 
 
 This repo is a public template; your instance is your own repo next to it. Pick its visibility for what it holds:
 
-- **Public** (free Actions minutes; memory, articles, and run logs are public). [Aeon Connect](https://www.aeon.fun/connect) makes it a real fork of `aeonfun/aeon` and turns Actions on for you. By hand, use the template, or fork and enable workflows in the fork's Actions tab (forks start with Actions off).
+- **Public** (free Actions minutes; memory, articles, and run logs are public). [Aeon Connect](https://www.aeon.fun/connect) makes it a real fork of `aeonfun/diel-cloud` and turns Actions on for you. By hand, use the template, or fork and enable workflows in the fork's Actions tab (forks start with Actions off).
 - **Private** (memory, articles, and logs stay private; runs use your own Actions minutes). GitHub does not allow a private fork of a public repo, so this is a copy: Aeon Connect generates it from the template, `./aeon init --private` does the same, or click **Use this template** and pick Private.
 
 API keys stay private either way: they are encrypted repo secrets, never files.
@@ -275,7 +275,7 @@ The skill uses `scripts/aeon_update.py plan` for a read-only comparison and `app
 You can also merge by hand:
 
 ```bash
-git remote add upstream https://github.com/aeonfun/aeon.git
+git remote add upstream https://github.com/aeonfun/diel-cloud.git
 git fetch upstream
 git merge upstream/main --no-edit
 ```

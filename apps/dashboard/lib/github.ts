@@ -52,17 +52,17 @@ export function withFileLock<T>(path: string, fn: () => Promise<T>): Promise<T> 
   return run
 }
 
-// Is this git remote URL the shared Aeon template (aeonfun/aeon, or the
-// aaronjmars/aeon redirect) rather than an operator's instance?
+// Is this git remote URL the shared Aeon template (aeonfun/diel-cloud, its old
+// name aeonfun/aeon, or the aaronjmars/aeon redirect) rather than an operator's instance?
 export function isTemplateRemote(url: string): boolean {
-  return /github\.com[:/]+(aeonfun|aaronjmars)\/aeon(\.git)?\/?$/i.test(url.trim())
+  return /github\.com[:/]+(aeonfun\/(aeon|diel-cloud)|aaronjmars\/aeon)(\.git)?\/?$/i.test(url.trim())
 }
 
 type Git = (...args: string[]) => string
 
 // Where a local push may go: `origin` by name, never to whatever the branch
 // happens to track (a half-converted clone of the template can still track
-// aeonfun/aeon), and never to the template itself. Returns the reason to
+// aeonfun/diel-cloud), and never to the template itself. Returns the reason to
 // refuse, or null when origin is the operator's instance. Shared by
 // commitAndPush and `aeon sync` (lib/sync.ts).
 export function originRefusal(git: Git): string | null {

@@ -128,9 +128,9 @@ fi
 case "$(printf '%s' "$REPO_SLUG" | tr '[:upper:]' '[:lower:]')" in
   "")
     emit fail "instance repo" "no GitHub remote (origin)" \
-      "./aeon init  (creates your repo from the aeonfun/aeon template and points this folder at it), or set up in the browser: https://www.aeon.fun/connect"
+      "./aeon init  (creates your repo from the aeonfun/diel-cloud template and points this folder at it), or set up in the browser: https://www.aeon.fun/connect"
     ;;
-  aeonfun/aeon|aaronjmars/aeon)
+  aeonfun/aeon|aeonfun/diel-cloud|aaronjmars/aeon)
     emit fail "instance repo" "origin is $REPO_SLUG, the shared template - not your own instance" \
       "./aeon init  (creates your repo from the template; secrets and runs then land on yours), or set up in the browser: https://www.aeon.fun/connect"
     ;;
@@ -156,7 +156,7 @@ for wf in aeon.yml messages.yml chain-runner.yml; do
     emit pass "workflow .github/workflows/$wf" "present" ""
   else
     emit fail "workflow .github/workflows/$wf" "missing" \
-      "Re-sync from upstream: git remote add upstream https://github.com/aeonfun/aeon.git && git fetch upstream && git checkout upstream/main -- .github/workflows/$wf"
+      "Re-sync from upstream: git remote add upstream https://github.com/aeonfun/diel-cloud.git && git fetch upstream && git checkout upstream/main -- .github/workflows/$wf"
   fi
 done
 
@@ -401,7 +401,7 @@ if [[ "$REMOTE" == "true" ]]; then
     exit 1
   fi
   case "$(printf '%s' "$REPO_SLUG" | tr '[:upper:]' '[:lower:]')" in
-    aeonfun/aeon|aaronjmars/aeon)
+    aeonfun/aeon|aeonfun/diel-cloud|aaronjmars/aeon)
       echo "Refusing to dispatch on $REPO_SLUG, the shared template. Run ./aeon init first (or set up in the browser: https://www.aeon.fun/connect)." >&2
       exit 1 ;;
   esac

@@ -76,8 +76,8 @@ export function requireGh(): void {
 
 // The upstream template, never an operator's instance. A secret or push aimed
 // here means `gh repo set-default` was never run on a fresh clone, so the write
-// would land on (or 403 against) aeonfun/aeon instead of the operator's repo.
-export const UPSTREAM_REPOS = new Set(['aeonfun/aeon', 'aaronjmars/aeon'])
+// would land on (or 403 against) aeonfun/diel-cloud instead of the operator's repo.
+export const UPSTREAM_REPOS = new Set(['aeonfun/diel-cloud', 'aeonfun/aeon', 'aaronjmars/aeon'])
 export const isUpstreamRepo = (slug: string) => UPSTREAM_REPOS.has(slug.toLowerCase())
 
 // Guard for commands that write secrets: refuse when gh resolves to upstream.

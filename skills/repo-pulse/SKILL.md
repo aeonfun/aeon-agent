@@ -166,7 +166,7 @@ github.com/lee/opendia — Sam Lee · 📍 Singapore · 🏢 @bigco · 41 repos 
 New releases:
 v1.2.3 | v1.2.4
 
-**aeonfun/aeon** — STEADY (avg4w ≈ 7.7)
+**aeonfun/diel-cloud** - STEADY (avg4w ≈ 7.7)
 Notable new stargazers (enriched 4 of 4):
 github.com/pat — 📍 London · 130 followers
   "Indie hacker."

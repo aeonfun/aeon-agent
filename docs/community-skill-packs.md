@@ -17,7 +17,7 @@ This page documents the **install protocol** — the `skills-pack.json` manifest
 bin/install-skill-pack --list
 ```
 
-Prints every pack declared in `catalog/skill-packs.json` — repo, skill count, trust badge, one-line description. Trusted-source packs are marked with `*` (security scan skipped, format check still runs). The script reads the local `catalog/skill-packs.json` when present and falls back to fetching the file from `https://raw.githubusercontent.com/aeonfun/aeon/main/catalog/skill-packs.json` when it isn't.
+Prints every pack declared in `catalog/skill-packs.json` - repo, skill count, trust badge, one-line description. Trusted-source packs are marked with `*` (security scan skipped, format check still runs). The script reads the local `catalog/skill-packs.json` when present and falls back to fetching the file from `https://raw.githubusercontent.com/aeonfun/diel-cloud/main/catalog/skill-packs.json` when it isn't.
 
 ## One-command install
 
@@ -178,7 +178,7 @@ The operator is always the trust boundary. The install script does not auto-trus
 4. `skills-pack.json` declares every skill the pack intends to install. Skills present in `skills/` but missing from the manifest are not installed.
 5. Optional but encouraged: a `README.md` that names each skill, explains scheduling assumptions, and lists any required environment variables.
 6. Run `./scripts/validate-pack.sh /path/to/your-pack-dir` (from an Aeon checkout) to pre-flight the pack locally — it runs the same structural invariants `install-skill-pack` enforces (valid `skills-pack.json`, clean slugs, no `..` in paths, present per-skill `SKILL.md`, locked-taxonomy capabilities) and exits non-zero on any blocking error. Add `--path <subdir>` if `skills-pack.json` is nested.
-7. Open a PR against `aeonfun/aeon` that does **two** things in one diff: adds a row to the [Listed packs](#listed-packs) table at the bottom of this file, AND adds a matching entry to `catalog/skill-packs.json` (the machine-readable registry - see schema below).
+7. Open a PR against `aeonfun/diel-cloud` that does **two** things in one diff: adds a row to the [Listed packs](#listed-packs) table at the bottom of this file, AND adds a matching entry to `catalog/skill-packs.json` (the machine-readable registry - see schema below).
 
 ---
 

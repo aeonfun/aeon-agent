@@ -41,6 +41,8 @@ after(() => rmSync(base, { recursive: true, force: true }));
 describe("isTemplateRemote", () => {
   it("matches the template and its redirect, in any URL form", () => {
     assert.equal(isTemplateRemote("https://github.com/aeonfun/aeon.git"), true);
+    assert.equal(isTemplateRemote("https://github.com/aeonfun/diel-cloud.git"), true);
+    assert.equal(isTemplateRemote("git@github.com:aeonfun/diel-cloud"), true);
     assert.equal(isTemplateRemote("git@github.com:aeonfun/aeon.git"), true);
     assert.equal(isTemplateRemote("https://github.com/AaronJMars/aeon"), true);
     assert.equal(isTemplateRemote("https://github.com/someone/aeon.git"), false);

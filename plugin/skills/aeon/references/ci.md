@@ -1,4 +1,4 @@
-# CI gates in `aeonfun/aeon`
+# CI gates in `aeonfun/diel-cloud`
 
 Fifteen `ci-*.yml` workflows. Fourteen are **path-filtered** and fire on `pull_request`, `push` to `main`, and `workflow_dispatch`; the fifteenth, `ci-gate`, runs on every pull request.
 

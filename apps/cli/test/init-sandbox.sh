@@ -43,10 +43,10 @@ printf 'model: claude-sonnet-5-5\ngateway: { provider: auto }\nskills:\n  heartb
 printf '#!/usr/bin/env bash\necho "child-init $*" > "%s/child-args"\n' "$T" > "$T/tpl/aeon"
 chmod +x "$T/tpl/aeon"
 git -C "$T/tpl" init -q && git -C "$T/tpl" add -A && git -C "$T/tpl" commit -q -m template
-git clone -q --bare "$T/tpl" "$GH/aeonfun/aeon.git"
+git clone -q --bare "$T/tpl" "$GH/aeonfun/diel-cloud.git"
 
-clone_template() {  # clone_template <dir>: a fresh `git clone` of aeonfun/aeon
-  git clone -q https://github.com/aeonfun/aeon "$1"
+clone_template() {  # clone_template <dir>: a fresh `git clone` of aeonfun/diel-cloud
+  git clone -q https://github.com/aeonfun/diel-cloud "$1"
 }
 init() {  # init <dir> [args...]: run the real CLI against <dir>, no TTY
   local dir="$1"; shift
@@ -61,7 +61,7 @@ init "$W" --yes; rc=$?
 [ "$rc" = 0 ] && pass "fresh run exits 0" || { bad "fresh run exited $rc"; cat "$T/out"; }
 [ -d "$GH/tester/aeon.git" ] && pass "instance tester/aeon created from the template" || bad "instance not created"
 case "$(url "$W" origin)" in *github.com/tester/aeon.git) pass "origin is the instance" ;; *) bad "origin is $(url "$W" origin)" ;; esac
-case "$(url "$W" upstream)" in *github.com/aeonfun/aeon*) pass "upstream is the template" ;; *) bad "upstream is $(url "$W" upstream)" ;; esac
+case "$(url "$W" upstream)" in *github.com/aeonfun/diel-cloud*) pass "upstream is the template" ;; *) bad "upstream is $(url "$W" upstream)" ;; esac
 [ "$(u "$W")" = "origin/main" ] && pass "main tracks origin/main" || bad "main tracks $(u "$W")"
 git -C "$W" remote | grep -qx aeon-instance && bad "temporary remote left behind" || pass "no temporary remote left"
 [ "$(cat "$FAKE_GH_STATE/default")" = "tester/aeon" ] && pass "gh default repo is the instance" || bad "gh default is $(cat "$FAKE_GH_STATE/default")"
@@ -93,13 +93,13 @@ init "$W" --yes --harness codex; rc=$?
 grep -q "OpenAI Codex CLI is connected (OPENROUTER_API_KEY)" "$T/out" && pass "codex seen as connected" || bad "codex not seen as connected"
 git --git-dir="$GH/tester/aeon.git" show main:aeon.yml | grep -q '^harness: codex' \
   && pass "aeon.yml harness: codex pushed to the instance" || bad "harness switch not pushed to origin"
-git --git-dir="$GH/aeonfun/aeon.git" show main:aeon.yml | grep -q '^harness:' && bad "template was pushed to" || pass "template untouched"
+git --git-dir="$GH/aeonfun/diel-cloud.git" show main:aeon.yml | grep -q '^harness:' && bad "template was pushed to" || pass "template untouched"
 
 # --- 5. resume an interrupted switch-over ------------------------------------------
 # State after a crash mid-adopt: the instance was fetched under the temporary
 # remote and checked out, origin was renamed to upstream, nothing else.
 W="$T/w5"; clone_template "$W"
-"$HERE/fake-gh" repo create tester/aeon5 --template aeonfun/aeon --public >/dev/null
+"$HERE/fake-gh" repo create tester/aeon5 --template aeonfun/diel-cloud --public >/dev/null
 git -C "$W" remote add aeon-instance https://github.com/tester/aeon5.git
 git -C "$W" fetch -q aeon-instance
 git -C "$W" checkout -q -B main aeon-instance/main
@@ -115,7 +115,7 @@ init "$W" --name aeon6; rc=$?
 [ "$rc" != 0 ] && pass "no --yes without a terminal stops" || bad "ran without confirmation"
 [ -d "$GH/tester/aeon6.git" ] && bad "repo created without confirmation" || pass "no repo created"
 grep -q "pass --yes" "$T/out" && pass "says to pass --yes" || bad "missing --yes hint"
-case "$(url "$W" origin)" in *aeonfun/aeon*) pass "folder left untouched" ;; *) bad "folder changed: $(url "$W" origin)" ;; esac
+case "$(url "$W" origin)" in *aeonfun/diel-cloud*) pass "folder left untouched" ;; *) bad "folder changed: $(url "$W" origin)" ;; esac
 
 # --- 7. a dirty folder is refused BEFORE the repo is created ---------------------
 W="$T/w7"; clone_template "$W"
@@ -142,8 +142,8 @@ init "$W" --yes --name aeon10 --dir "$T/d10/notadir"; rc=$?
 # --- 9. a hand-wired folder still on the template's history is switched over -----
 # Template copies start a FRESH history (fake-gh does the same), so pointing the
 # branch at origin is not enough: it must move to the instance's commits.
-"$HERE/fake-gh" repo create tester/aeon11 --template aeonfun/aeon --public >/dev/null
-git --git-dir="$GH/tester/aeon11.git" merge-base main "$(git --git-dir="$GH/aeonfun/aeon.git" rev-parse main)" >/dev/null 2>&1 \
+"$HERE/fake-gh" repo create tester/aeon11 --template aeonfun/diel-cloud --public >/dev/null
+git --git-dir="$GH/tester/aeon11.git" merge-base main "$(git --git-dir="$GH/aeonfun/diel-cloud.git" rev-parse main)" >/dev/null 2>&1 \
   && bad "fake template copy shares history with the template" || pass "template copies have fresh history"
 W="$T/w11"; clone_template "$W"
 git -C "$W" remote rename origin upstream

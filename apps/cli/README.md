@@ -24,7 +24,7 @@ The shortest way to run it is the **repo-root `./aeon`**: bare `./aeon` launches
 the web dashboard, and `./aeon <command> …` runs this CLI.
 
 Setting up a new instance? `./aeon init` does it end to end from a clone of
-`aeonfun/aeon`: creates your repo from the template, points this folder and `gh`
+`aeonfun/diel-cloud`: creates your repo from the template, points this folder and `gh`
 at it, enables Actions, stores `GH_GLOBAL`, connects a model (from the credential
 manifest in `harness-adapter/harnesses.json`) and links Telegram. Every step checks
 first, so it is safe to re-run; `./aeon init --dry-run` shows what it would do.
