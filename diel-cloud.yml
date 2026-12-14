@@ -301,7 +301,8 @@ harness: claude
 # + secret ANTHROPIC_API_KEY. Example: https://api.deepseek.com/anthropic
 # Bankr docs: https://docs.bankr.bot/llm-gateway/overview
 gateway:
-  provider: openrouter # pinned 2026-12-14: test runs on the operator's OpenRouter key
+  # Pinned 2026-12-14: test runs on the operator's OpenRouter key.
+  provider: openrouter
 
 # Output channels
 channels:
