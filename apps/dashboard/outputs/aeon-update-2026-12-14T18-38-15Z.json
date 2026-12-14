@@ -1,0 +1,115 @@
+{
+  "root": "card",
+  "state": {},
+  "elements": {
+    "card": {
+      "type": "Card",
+      "props": {
+        "title": "aeon-update",
+        "description": "2026-12-14"
+      },
+      "children": [
+        "alert_push",
+        "sep1",
+        "text_ahead",
+        "grid_stats",
+        "text_files",
+        "alert_rename",
+        "sep2",
+        "text_fix"
+      ]
+    },
+    "alert_push": {
+      "type": "Alert",
+      "props": {
+        "title": "Sync prepared but NOT delivered",
+        "message": "Push of aeon-update/sync-b793479 rejected, the token lacks the `workflows` permission (sync touches .github/workflows/*).",
+        "type": "error"
+      },
+      "children": []
+    },
+    "sep1": {
+      "type": "Separator",
+      "props": {
+        "orientation": "horizontal"
+      },
+      "children": []
+    },
+    "text_ahead": {
+      "type": "Text",
+      "props": {
+        "text": "Upstream aeonfun/aeon is 86 commits ahead (5981e1c..b793479).",
+        "variant": "body"
+      },
+      "children": []
+    },
+    "grid_stats": {
+      "type": "Grid",
+      "props": {
+        "columns": 3,
+        "gap": "md"
+      },
+      "children": [
+        "stat_commits",
+        "stat_clean",
+        "stat_review"
+      ]
+    },
+    "stat_commits": {
+      "type": "Stat",
+      "props": {
+        "label": "Commits ahead",
+        "value": "86"
+      },
+      "children": []
+    },
+    "stat_clean": {
+      "type": "Stat",
+      "props": {
+        "label": "Files apply cleanly",
+        "value": "668"
+      },
+      "children": []
+    },
+    "stat_review": {
+      "type": "Stat",
+      "props": {
+        "label": "Need manual review",
+        "value": "46"
+      },
+      "children": []
+    },
+    "text_files": {
+      "type": "Text",
+      "props": {
+        "text": "668 files apply cleanly, 46 need manual review.",
+        "variant": "body"
+      },
+      "children": []
+    },
+    "alert_rename": {
+      "type": "Alert",
+      "props": {
+        "title": "Rename wave included",
+        "message": "Upstream includes an aeon → diel-cloud rename wave, so review before merging.",
+        "type": "warning"
+      },
+      "children": []
+    },
+    "sep2": {
+      "type": "Separator",
+      "props": {
+        "orientation": "horizontal"
+      },
+      "children": []
+    },
+    "text_fix": {
+      "type": "Text",
+      "props": {
+        "text": "Fix: grant workflows permission to the token, then re-run.",
+        "variant": "lead"
+      },
+      "children": []
+    }
+  }
+}
