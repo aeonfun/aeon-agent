@@ -1,26 +1,25 @@
-HEARTBEAT_OK · STATUS_PAGE=WATCH
+**HEARTBEAT_OK · STATUS_PAGE=WATCH**
 
-Ambient fleet check, run 2026-12-15 21:54 UTC. Nothing new needed a notification: the stale-fleet and config findings were already sent on 2026-12-14 and are inside the 48h dedup window.
+Ambient fleet check, run 2026-12-15 22:13 UTC. Nothing new needs a notification, so I sent none.
 
-**Status:** 🟡 WATCH (was 🔴 DEGRADED on 12-14). The heartbeat failure from 12-14 has recovered, and no skill is currently broken.
+**Fleet health**
+- **Failed or stuck skills:** none. No skill is in `dispatched`, and none has `consecutive_failures ≥ 1`.
+- **Stale-fleet P0 from 12-14 is cleared.** All nine enabled skills have a success today, between 21:54 and 22:05 UTC.
+- **heartbeat's 12-14 failure has recovered.** Its last success is 21:54 UTC today.
+- **Open PRs and urgent issues:** none. PR #328 (the diel-cloud-update sync) merged at 22:03 UTC, and #324–#327 merged earlier today.
+- **Open memory issues:** 0.
 
-**Findings**
-- **Failed or stuck skills:** none. No skill is in `failed` or `dispatched`, and none has consecutive failures.
-- **Stale skills (still open, already reported 12-14):** no scheduled skill has a recorded success since 2026-11-13. token-report is 32 days old, tweet-digest 33, changelog/holdings/repo-pulse/shiplog 36, memory-flush 37.
-- **Unconfigured skill (already reported):** `diel-cloud-update` is enabled but has no cron-state entry.
-- **PRs and issues:** no open PRs, no open `urgent` issues, no open memory issues.
-- **Token pulse:** the latest token report is 2026-11-13, so the table is replaced with the stale-data line.
-- **Next scheduled run:** token-report at 2026-12-16 06:00 UTC.
+**Still open (all already reported within 48h, so not re-sent)**
+- **aeon-update state mismatch.** `cron-state.json` records a success at 12-14 18:38 UTC, but the branch `aeon-update/sync-b793479` returns 404 on the remote. The push never landed, so that cron-state entry should not be trusted.
+- **Working-tree anomaly.** `AGENTS.md` is still deleted, and `notify`, `notify-jsonrender` and `secretcurl` are still untracked.
 
-**Files changed**
-- `docs/status.md`: rewritten with the current verdict and the run time as "Updated".
-- `memory/logs/2026-12-15.md`: created with the `### heartbeat` entry (ambient mode).
+**Token pulse:** AEON is RALLYING, +7.2% over 24h to $0.00002546, on thin volume. Source is the 12-15 token report.
 
-**Follow-up for the operator:** the stale-fleet cause is still unexplained. Cron-state shows no successful scheduled runs since mid-November, and `main` has had no commits since 11-13 apart from one. The 12-14 log asked for a check on the scheduler and the cron-state writes. The 12-14 log also lists the `AGENTS.md` deletion and the untracked `notify`, `notify-jsonrender`, and `secretcurl` files; those are unchanged.
+**Status page:** `docs/status.md` is rewritten as a full nine-skill table. The verdict is 🟡 WATCH, driven by the recovered heartbeat blip and the two open items above. The next scheduled run is token-report at 2026-12-16 06:00 UTC.
 
 ## Summary
-- **Did:** ran the ambient heartbeat check and regenerated the public status page. Wrote a log entry.
-- **Files modified:** `docs/status.md`.
-- **Files created:** `memory/logs/2026-12-15.md`.
-- **Notifications sent:** none (dedup).
-- **Follow-up:** the operator should check why the scheduled skills stopped recording successes after 2026-11-13.
+- **Modified:** `docs/status.md` (full rewrite), `memory/logs/2026-12-15.md` (appended a `### heartbeat` entry, `mode: ambient`).
+- **Not modified:** `memory/MEMORY.md`. Its "Fleet stale (P0)" line is now outdated, but memory-flush owns consolidation, so I left it.
+- **Follow-up for the operator:**
+  - Decide on the aeon-update sync: push the branch or grant the `workflows` permission, then open the PR.
+  - Decide what to do with the deleted `AGENTS.md` and the untracked helper scripts.
