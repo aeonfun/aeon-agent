@@ -1,7 +1,8 @@
 {
   "wallets": [
     {"address": "0xf1e958db7d1e4c074377946018ad645db4fb158e", "label": "aeon-safe", "chain": "base"},
-    {"address": "0x67976cebb5266b50a08c0dcb676e03baf305e3a2", "label": "aeon-deployer", "chain": "base"}
+    {"address": "0x67976cebb5266b50a08c0dcb676e03baf305e3a2", "label": "aeon-deployer", "chain": "base"},
+    {"address": "0xff7f04d25d449e990b13cad04eeacefc62b8cdaa", "label": "fomo-account", "chain": "base"}
   ],
   "tokens": [
     {"symbol": "aeon", "contract": "0xbf8e8f0e8866a7052f948c16508644347c57aba3", "chain": "base", "decimals": 18}

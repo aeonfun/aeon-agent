@@ -148,7 +148,7 @@ skills:
   # Product / ops (config: memory/products.md)
 
   # Self-maintenance / meta
-  memory-flush: { enabled: true, schedule: "0 18 * * 0" } # daily — promote important recent log entries into MEMORY.md
+  memory-flush: { enabled: false, schedule: "0 18 * * 0" } # daily — promote important recent log entries into MEMORY.md
 
   # Utilities / on-demand
 
@@ -179,7 +179,7 @@ skills:
   tweet-digest: { enabled: true, schedule: "0 17 * * *", var: "" } # daily 17:00 UTC - account-based digest of tracked X accounts (memory/topics/tracked-accounts.yml); sibling to fetch-tweets/tweet-roundup. Requires XAI_API_KEY.
 
   # --- Fallback (must be last) ---
-  heartbeat: { enabled: true, schedule: "0 19 * * *", var: "", model: "claude-haiku-5-5" } # ambient fleet-health check (default) — surfaces anything worth attention. var: empty=ambient check | <area>=ambient focused on that area | brief[:<area>]=priority brief (3 things to focus on, why now, what moved; folds in priority-brief)
+  heartbeat: { enabled: false, schedule: "0 19 * * *", var: "", model: "claude-haiku-5-5" } # ambient fleet-health check (default) — surfaces anything worth attention. var: empty=ambient check | <area>=ambient focused on that area | brief[:<area>]=priority brief (3 things to focus on, why now, what moved; folds in priority-brief)
 
 # Reactive triggers — event-driven skill dispatch based on cron-state.json conditions.
 # Skills with schedule: "reactive" are never cron-matched. Instead, the scheduler
