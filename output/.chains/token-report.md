@@ -1,23 +1,11 @@
-**$AEON is RALLYING:** the price is up 13.4% over 24h, but on thin volume at 0.83× the 7-day average. A 21:58Z run today had already sent the notification, so this re-run sent none.
+ℹ️ AEON: RALLYING
 
-| Metric | Now | Change |
-|---|---|---|
-| Price | $0.00002692 | +13.4% over 24h |
-| 7d trend | | +23.3% (~7d, from daily candles) |
-| 30d trend | | +65.4% (~30d, from daily candles) |
-| Liquidity | $399.4K | +13.0% vs the 11-13 report |
-| Volume (24h) | $32.0K | 0.83× 7-day average |
-| Buys / Sells | 97 / 85 | ratio 1.14, was 1.00 |
-| Whale trades (≥$1k) | 7 | 6 buys, 1 sell |
-| FDV | $2.69M | |
+*$AEON: RALLYING*
 
-The two sources agreed: DexScreener's price was within 0.6% of GeckoTerminal's.
+Price is up 14.0% over 24h, but on only 0.83x the 7-day average volume. 6 of 7 whale trades (≥$1k) were buys.
 
-- **Why not BREAKOUT:** that label needs 2.0× volume, so the volume figure rules it out.
-- **Skipped sections:** Social Pulse is out because only one non-shill tweet cleared the engagement bar (needs two). There is no treasury section because `memory/treasury-wallets.json` doesn't exist.
-- **Last full report:** the previous state line is from 11-13, 779 hours ago, so the "since last report" figures span about 32 days.
+Price $0.00002707 (+14.0% 24h) | Liq $400.5K (+4.1% since last report) | Vol $32.1K (0.83× 7d)
+Buys/Sells 98/85 (ratio 1.15) | Whales: 7
+7d +23.9% | 30d +66.3%
 
-## Summary
-- I overwrote `output/articles/token-report-2026-12-15.md` with the fresher figures.
-- I appended a re-run entry to `memory/logs/2026-12-15.md` with no new `TOKEN_REPORT_STATE` line, because one was already logged today.
-- Follow-up: repeated same-day runs are redundant. Today's scheduling produced three.
+Chart: https://www.geckoterminal.com/base/pools/0x4a9b9e13975d26f4e3e17c655593bb82145dd4452aedafb826d856b817c9cfd4

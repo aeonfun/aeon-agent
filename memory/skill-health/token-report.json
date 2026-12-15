@@ -1,17 +1,11 @@
 {
   "skill": "token-report",
-  "last_analyzed": "2026-12-15T22:14:43Z",
+  "last_analyzed": "2026-12-15T22:23:33Z",
   "quality_score": 4,
-  "assessment": "Substantive, well-sourced report with cited endpoints, fetch times, and internally consistent figures (the 13.4% 24h move matches the stated prior price), though the 779h baseline and redundant same-day re-run limit its usefulness.",
+  "assessment": "Substantive, internally consistent price/volume/liquidity report with timestamped API sources, explicit thresholds, and disclosed fallbacks; the figures recompute correctly (+14.0% price, 0.83× volume, 1.15 buy/sell ratio, +4.1% liquidity), though the raw API data itself could not be re-fetched here.",
   "flags": [],
-  "avg_score": 3,
+  "avg_score": 3.03,
   "history": [
-    {
-      "date": "2026-10-16",
-      "score": 3,
-      "ts": "2026-10-16T06:03:18Z",
-      "harness": "claude"
-    },
     {
       "date": "2026-10-17",
       "score": 3,
@@ -184,6 +178,12 @@
       "date": "2026-12-15",
       "score": 4,
       "ts": "2026-12-15T22:14:43Z",
+      "harness": "claude"
+    },
+    {
+      "date": "2026-12-15",
+      "score": 4,
+      "ts": "2026-12-15T22:23:33Z",
       "harness": "claude"
     }
   ]
