@@ -1,25 +1,24 @@
-**HEARTBEAT_OK · STATUS_PAGE=WATCH**
+ℹ️ Priority Brief - 2026-12-15
 
-Ambient fleet check, run 2026-12-15 22:13 UTC. Nothing new needs a notification, so I sent none.
+*Priority Brief - 2026-12-15*
 
-**Fleet health**
-- **Failed or stuck skills:** none. No skill is in `dispatched`, and none has `consecutive_failures ≥ 1`.
-- **Stale-fleet P0 from 12-14 is cleared.** All nine enabled skills have a success today, between 21:54 and 22:05 UTC.
-- **heartbeat's 12-14 failure has recovered.** Its last success is 21:54 UTC today.
-- **Open PRs and urgent issues:** none. PR #328 (the diel-cloud-update sync) merged at 22:03 UTC, and #324–#327 merged earlier today.
-- **Open memory issues:** 0.
+*Focus today*
+1. Land the aeon-update sync - why now: 46 conflicts, branch 404s, cron-state says success anyway
+2. Clear the working-tree anomaly - why now: AGENTS.md still deleted, next diel-cloud-update sync hits it
+3. Verify star/fork growth before the next public number - why now: Perficity starred and forked 3 repos 12-12
 
-**Still open (all already reported within 48h, so not re-sent)**
-- **aeon-update state mismatch.** `cron-state.json` records a success at 12-14 18:38 UTC, but the branch `aeon-update/sync-b793479` returns 404 on the remote. The push never landed, so that cron-state entry should not be trusted.
-- **Working-tree anomaly.** `AGENTS.md` is still deleted, and `notify`, `notify-jsonrender` and `secretcurl` are still untracked.
+*Since yesterday*
+- [moved]: fleet recovered. Every scheduled skill succeeded 12-15 after the 11-13 to 12-14 gap. Heartbeat back to WATCH.
+- [moved]: diel-cloud-update PR #328 merged 22:03 UTC. 54 files applied, qwen is the 11th harness.
+- [moved]: AEON 24h +7.2% at 21:58Z, +13.4% on the 22:13Z re-run. Rallying into a broad sell-off.
+- [moved]: diel-cloud at 807 stars, 341 forks, +18 stars since 11-09. v0.2.0 released.
+- [stuck]: aeon-update. Log says push rejected (token lacks `workflows`). `aeon-update/sync-b793479` returns 404 on the remote.
 
-**Token pulse:** AEON is RALLYING, +7.2% over 24h to $0.00002546, on thin volume. Source is the 12-15 token report.
+*Watch*
+- Crypto sell-off 12-15: BTC reportedly $44-45k, ETH ~$1,370-1,390, $735M liquidations. Sources disagree on levels ([FXStreet](https://www.fxstreet.com/cryptocurrencies/news/crypto-today-bitcoin-ethereum-xrp-decline-persist-amid-extreme-fear-market-sentiment-202612151005)). Implication for #3: one day of tape is not the story. Ship, then publish the numbers.
 
-**Status page:** `docs/status.md` is rewritten as a full nine-skill table. The verdict is 🟡 WATCH, driven by the recovered heartbeat blip and the two open items above. The next scheduled run is token-report at 2026-12-16 06:00 UTC.
+*Running today*
+- Nothing left. All scheduled runs finished 21:54-22:14 UTC.
+- Next: token-report 2026-12-16 06:00 UTC.
 
-## Summary
-- **Modified:** `docs/status.md` (full rewrite), `memory/logs/2026-12-15.md` (appended a `### heartbeat` entry, `mode: ambient`).
-- **Not modified:** `memory/MEMORY.md`. Its "Fleet stale (P0)" line is now outdated, but memory-flush owns consolidation, so I left it.
-- **Follow-up for the operator:**
-  - Decide on the aeon-update sync: push the branch or grant the `workflows` permission, then open the PR.
-  - Decide what to do with the deleted `AGENTS.md` and the untracked helper scripts.
+_email: skipped (no RESEND_API_KEY)_

@@ -1,0 +1,387 @@
+{
+  "root": "card",
+  "state": {},
+  "elements": {
+    "card": {
+      "type": "Card",
+      "props": {
+        "title": "ℹ️ Priority Brief - 2026-12-15"
+      },
+      "children": [
+        "h_focus",
+        "focus_stack",
+        "sep1",
+        "h_since",
+        "since_grid",
+        "since_stack",
+        "sep2",
+        "h_watch",
+        "watch_stack",
+        "sep3",
+        "h_running",
+        "running_stack",
+        "email_note"
+      ]
+    },
+    "h_focus": {
+      "type": "Heading",
+      "props": {
+        "text": "Focus today",
+        "level": "h3"
+      },
+      "children": []
+    },
+    "focus_stack": {
+      "type": "Stack",
+      "props": {
+        "direction": "vertical",
+        "gap": "sm"
+      },
+      "children": [
+        "focus1",
+        "focus2",
+        "focus3"
+      ]
+    },
+    "focus1": {
+      "type": "Text",
+      "props": {
+        "text": "1. Land the aeon-update sync - why now: 46 conflicts, branch 404s, cron-state says success anyway",
+        "variant": "body"
+      },
+      "children": []
+    },
+    "focus2": {
+      "type": "Text",
+      "props": {
+        "text": "2. Clear the working-tree anomaly - why now: AGENTS.md still deleted, next diel-cloud-update sync hits it",
+        "variant": "body"
+      },
+      "children": []
+    },
+    "focus3": {
+      "type": "Text",
+      "props": {
+        "text": "3. Verify star/fork growth before the next public number - why now: Perficity starred and forked 3 repos 12-12",
+        "variant": "body"
+      },
+      "children": []
+    },
+    "sep1": {
+      "type": "Separator",
+      "props": {
+        "orientation": "horizontal"
+      },
+      "children": []
+    },
+    "h_since": {
+      "type": "Heading",
+      "props": {
+        "text": "Since yesterday",
+        "level": "h3"
+      },
+      "children": []
+    },
+    "since_grid": {
+      "type": "Grid",
+      "props": {
+        "columns": 2,
+        "gap": "md"
+      },
+      "children": [
+        "stat_aeon24",
+        "stat_aeon_rerun",
+        "stat_stars",
+        "stat_forks"
+      ]
+    },
+    "stat_aeon24": {
+      "type": "Stat",
+      "props": {
+        "label": "AEON 24h",
+        "value": "+7.2%",
+        "delta": "21:58Z snapshot",
+        "trend": "up"
+      },
+      "children": []
+    },
+    "stat_aeon_rerun": {
+      "type": "Stat",
+      "props": {
+        "label": "AEON 24h re-run",
+        "value": "+13.4%",
+        "delta": "22:13Z re-run",
+        "trend": "up"
+      },
+      "children": []
+    },
+    "stat_stars": {
+      "type": "Stat",
+      "props": {
+        "label": "diel-cloud stars",
+        "value": "807",
+        "delta": "+18 since 11-09",
+        "trend": "up"
+      },
+      "children": []
+    },
+    "stat_forks": {
+      "type": "Stat",
+      "props": {
+        "label": "diel-cloud forks",
+        "value": "341"
+      },
+      "children": []
+    },
+    "since_stack": {
+      "type": "Stack",
+      "props": {
+        "direction": "vertical",
+        "gap": "sm"
+      },
+      "children": [
+        "row_s1",
+        "row_s2",
+        "row_s3",
+        "row_s4",
+        "row_s5"
+      ]
+    },
+    "row_s1": {
+      "type": "Stack",
+      "props": {
+        "direction": "horizontal",
+        "gap": "sm"
+      },
+      "children": [
+        "badge_s1",
+        "text_s1"
+      ]
+    },
+    "badge_s1": {
+      "type": "Badge",
+      "props": {
+        "text": "moved",
+        "variant": "secondary"
+      },
+      "children": []
+    },
+    "text_s1": {
+      "type": "Text",
+      "props": {
+        "text": "Fleet recovered. Every scheduled skill succeeded 12-15 after the 11-13 to 12-14 gap. Heartbeat back to WATCH.",
+        "variant": "body"
+      },
+      "children": []
+    },
+    "row_s2": {
+      "type": "Stack",
+      "props": {
+        "direction": "horizontal",
+        "gap": "sm"
+      },
+      "children": [
+        "badge_s2",
+        "text_s2"
+      ]
+    },
+    "badge_s2": {
+      "type": "Badge",
+      "props": {
+        "text": "moved",
+        "variant": "secondary"
+      },
+      "children": []
+    },
+    "text_s2": {
+      "type": "Text",
+      "props": {
+        "text": "diel-cloud-update PR #328 merged 22:03 UTC. 54 files applied, qwen is the 11th harness.",
+        "variant": "body"
+      },
+      "children": []
+    },
+    "row_s3": {
+      "type": "Stack",
+      "props": {
+        "direction": "horizontal",
+        "gap": "sm"
+      },
+      "children": [
+        "badge_s3",
+        "text_s3"
+      ]
+    },
+    "badge_s3": {
+      "type": "Badge",
+      "props": {
+        "text": "moved",
+        "variant": "secondary"
+      },
+      "children": []
+    },
+    "text_s3": {
+      "type": "Text",
+      "props": {
+        "text": "AEON 24h +7.2% at 21:58Z, +13.4% on the 22:13Z re-run. Rallying into a broad sell-off.",
+        "variant": "body"
+      },
+      "children": []
+    },
+    "row_s4": {
+      "type": "Stack",
+      "props": {
+        "direction": "horizontal",
+        "gap": "sm"
+      },
+      "children": [
+        "badge_s4",
+        "text_s4"
+      ]
+    },
+    "badge_s4": {
+      "type": "Badge",
+      "props": {
+        "text": "moved",
+        "variant": "secondary"
+      },
+      "children": []
+    },
+    "text_s4": {
+      "type": "Text",
+      "props": {
+        "text": "diel-cloud at 807 stars, 341 forks, +18 stars since 11-09. v0.2.0 released.",
+        "variant": "body"
+      },
+      "children": []
+    },
+    "row_s5": {
+      "type": "Stack",
+      "props": {
+        "direction": "horizontal",
+        "gap": "sm"
+      },
+      "children": [
+        "badge_s5",
+        "text_s5"
+      ]
+    },
+    "badge_s5": {
+      "type": "Badge",
+      "props": {
+        "text": "stuck",
+        "variant": "destructive"
+      },
+      "children": []
+    },
+    "text_s5": {
+      "type": "Text",
+      "props": {
+        "text": "aeon-update. Log says push rejected (token lacks `workflows`). `aeon-update/sync-b793479` returns 404 on the remote.",
+        "variant": "body"
+      },
+      "children": []
+    },
+    "sep2": {
+      "type": "Separator",
+      "props": {
+        "orientation": "horizontal"
+      },
+      "children": []
+    },
+    "h_watch": {
+      "type": "Heading",
+      "props": {
+        "text": "Watch",
+        "level": "h3"
+      },
+      "children": []
+    },
+    "watch_stack": {
+      "type": "Stack",
+      "props": {
+        "direction": "vertical",
+        "gap": "sm"
+      },
+      "children": [
+        "watch_text",
+        "watch_link",
+        "watch_impl"
+      ]
+    },
+    "watch_text": {
+      "type": "Text",
+      "props": {
+        "text": "Crypto sell-off 12-15: BTC reportedly $44-45k, ETH ~$1,370-1,390, $735M liquidations. Sources disagree on levels.",
+        "variant": "body"
+      },
+      "children": []
+    },
+    "watch_link": {
+      "type": "Link",
+      "props": {
+        "label": "Source: FXStreet",
+        "href": "https://www.fxstreet.com/cryptocurrencies/news/crypto-today-bitcoin-ethereum-xrp-decline-persist-amid-extreme-fear-market-sentiment-202612151005"
+      },
+      "children": []
+    },
+    "watch_impl": {
+      "type": "Text",
+      "props": {
+        "text": "Implication for #3: one day of tape is not the story. Ship, then publish the numbers.",
+        "variant": "body"
+      },
+      "children": []
+    },
+    "sep3": {
+      "type": "Separator",
+      "props": {
+        "orientation": "horizontal"
+      },
+      "children": []
+    },
+    "h_running": {
+      "type": "Heading",
+      "props": {
+        "text": "Running today",
+        "level": "h3"
+      },
+      "children": []
+    },
+    "running_stack": {
+      "type": "Stack",
+      "props": {
+        "direction": "vertical",
+        "gap": "sm"
+      },
+      "children": [
+        "running1",
+        "running2"
+      ]
+    },
+    "running1": {
+      "type": "Text",
+      "props": {
+        "text": "Nothing left. All scheduled runs finished 21:54-22:14 UTC.",
+        "variant": "body"
+      },
+      "children": []
+    },
+    "running2": {
+      "type": "Text",
+      "props": {
+        "text": "Next: token-report 2026-12-16 06:00 UTC.",
+        "variant": "body"
+      },
+      "children": []
+    },
+    "email_note": {
+      "type": "Text",
+      "props": {
+        "text": "email: skipped (no RESEND_API_KEY)",
+        "variant": "caption"
+      },
+      "children": []
+    }
+  }
+}
