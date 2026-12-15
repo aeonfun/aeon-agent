@@ -1,17 +1,11 @@
 {
   "skill": "repo-pulse",
-  "last_analyzed": "2026-12-15T21:59:53Z",
+  "last_analyzed": "2026-12-15T22:13:58Z",
   "quality_score": 2,
-  "assessment": "Substantive and mostly internally consistent, but it misses the core job: most new stargazers and forkers are unenriched (e.g. 2 of 11, 4 of 6, 1 of 5), and verdicts rest on a defaulted avg4w=7 baseline with a truncated diel-cloud window.",
-  "flags": [
-    "low_quality"
-  ],
-  "avg_score": 3.73,
+  "assessment": "Transparent dedup skip that cites a real earlier log, but it delivers no new pulse for this run: no fresh star/fork/release counts, no stargazer or forker profile enrichment, and no growth verdict for the current window.",
+  "flags": [],
+  "avg_score": 3.67,
   "history": [
-    {
-      "date": "2026-06-24",
-      "score": 4
-    },
     {
       "date": "2026-06-25",
       "score": 4
@@ -138,6 +132,12 @@
       "date": "2026-12-15",
       "score": 2,
       "ts": "2026-12-15T21:59:53Z",
+      "harness": "claude"
+    },
+    {
+      "date": "2026-12-15",
+      "score": 2,
+      "ts": "2026-12-15T22:13:58Z",
       "harness": "claude"
     }
   ]
