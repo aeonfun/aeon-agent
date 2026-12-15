@@ -1,8 +1,9 @@
-*$AEON: SLIDING*
+*$AEON: RALLYING*
 
-Price down 6.5% over 24h on 1.0x average volume; whales 6 buys / 4 sells.
++7.17% over 24h, but on thin volume (0.70x the 7d mean), so not a breakout. Buyers lead: 5 of 6 whale trades were buys.
 
-Price $0.00001696 (-6.5% 24h) | Liq $353.4K (-4.9% since last report) | Vol $27.2K (0.93× 7d)
-Buys/Sells 81/81 (ratio 1.00) | Whales: 10
+Price $0.00002512 (+7.2% 24h) | Liq $384.8K | Vol $27.0K (0.70× 7d)
+Buys/Sells 92/74 (ratio 1.24) | Whales: 6
+7d +15.0% | 30d +54.4%
 
 Chart: https://www.geckoterminal.com/base/pools/0x4a9b9e13975d26f4e3e17c655593bb82145dd4452aedafb826d856b817c9cfd4

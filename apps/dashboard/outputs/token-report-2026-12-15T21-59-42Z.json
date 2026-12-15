@@ -1,0 +1,158 @@
+{
+  "root": "card",
+  "state": {},
+  "elements": {
+    "card": {
+      "type": "Card",
+      "props": {
+        "title": "$AEON: RALLYING",
+        "description": "token-report"
+      },
+      "children": [
+        "headline",
+        "whales_note",
+        "sep1",
+        "stats_grid",
+        "sep2",
+        "chart_caption",
+        "chart_link"
+      ]
+    },
+    "headline": {
+      "type": "Text",
+      "props": {
+        "text": "+7.17% over 24h, but on thin volume (0.70x the 7d mean), so not a breakout.",
+        "variant": "lead"
+      },
+      "children": []
+    },
+    "whales_note": {
+      "type": "Text",
+      "props": {
+        "text": "Buyers lead: 5 of 6 whale trades were buys.",
+        "variant": "body"
+      },
+      "children": []
+    },
+    "sep1": {
+      "type": "Separator",
+      "props": {
+        "orientation": "horizontal"
+      },
+      "children": []
+    },
+    "stats_grid": {
+      "type": "Grid",
+      "props": {
+        "columns": 4,
+        "gap": "md"
+      },
+      "children": [
+        "stat_price",
+        "stat_24h",
+        "stat_liq",
+        "stat_vol",
+        "stat_buysells",
+        "stat_whales",
+        "stat_7d",
+        "stat_30d"
+      ]
+    },
+    "stat_price": {
+      "type": "Stat",
+      "props": {
+        "label": "Price",
+        "value": "$0.00002512",
+        "delta": "+7.2% 24h",
+        "trend": "up"
+      },
+      "children": []
+    },
+    "stat_24h": {
+      "type": "Stat",
+      "props": {
+        "label": "24h Change",
+        "value": "+7.17%",
+        "delta": "+7.17% over 24h",
+        "trend": "up"
+      },
+      "children": []
+    },
+    "stat_liq": {
+      "type": "Stat",
+      "props": {
+        "label": "Liquidity",
+        "value": "$384.8K"
+      },
+      "children": []
+    },
+    "stat_vol": {
+      "type": "Stat",
+      "props": {
+        "label": "Volume",
+        "value": "$27.0K",
+        "delta": "0.70× 7d",
+        "trend": "neutral"
+      },
+      "children": []
+    },
+    "stat_buysells": {
+      "type": "Stat",
+      "props": {
+        "label": "Buys / Sells",
+        "value": "92 / 74",
+        "delta": "ratio 1.24"
+      },
+      "children": []
+    },
+    "stat_whales": {
+      "type": "Stat",
+      "props": {
+        "label": "Whales",
+        "value": "6"
+      },
+      "children": []
+    },
+    "stat_7d": {
+      "type": "Stat",
+      "props": {
+        "label": "7d Change",
+        "value": "+15.0%",
+        "trend": "up"
+      },
+      "children": []
+    },
+    "stat_30d": {
+      "type": "Stat",
+      "props": {
+        "label": "30d Change",
+        "value": "+54.4%",
+        "trend": "up"
+      },
+      "children": []
+    },
+    "sep2": {
+      "type": "Separator",
+      "props": {
+        "orientation": "horizontal"
+      },
+      "children": []
+    },
+    "chart_caption": {
+      "type": "Text",
+      "props": {
+        "text": "Chart",
+        "variant": "caption"
+      },
+      "children": []
+    },
+    "chart_link": {
+      "type": "Link",
+      "props": {
+        "label": "GeckoTerminal pool chart",
+        "href": "https://www.geckoterminal.com/base/pools/0x4a9b9e13975d26f4e3e17c655593bb82145dd4452aedafb826d856b817c9cfd4"
+      },
+      "children": []
+    }
+  }
+}
