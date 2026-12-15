@@ -1,36 +1,34 @@
 # $AEON: 2026-12-15
 
-**Verdict:** RALLYING - +7.2% over 24h to $0.00002546, but on thin volume (0.75× the 7d average).
+**Verdict:** RALLYING - +13.4% over 24h, but on only 0.83x the 7-day average volume, thin buying.
 
 ## 24h at a glance
 
-| Metric | Now | 24h Δ | vs 7d avg |
-|--------|-----|-------|-----------|
-| Price | $0.00002546 | +7.2% | - |
-| Liquidity | $391.4K | - | - |
-| Volume (24h) | $28.5K | - | 0.75× |
-| Buys / Sells | 93 / 77 | - | ratio 1.21 (under the 1.3 accumulation bar) |
-| Whale trades (≥$1k) | 6 (5 buys, 1 sell) | - | - |
-| FDV | $2.55M | - | - |
-
-No report landed in the last 30 days (latest 11-12), so there is no since-last-report column.
+| Metric | Now | 24h Δ | Since last report (779h) | vs 7d avg |
+|--------|-----|-------|--------------------------|-----------|
+| Price | $0.00002692 | +13.4% | +58.7% | - |
+| Liquidity | $399.4K | - | +13.0% | - |
+| Volume (24h) | $32.0K | - | - | 0.83× |
+| Buys / Sells | 97 / 85 | - | ratio 1.14 (was 1.00) | - |
+| Whale trades (≥$1k) | 7 (6 buys, 1 sell) | - | - | - |
+| FDV | $2.69M | - | - | - |
 
 ## Trend
-- **7d:** +16.6% (~7d, daily candle close; climbing, with a 12-12 spike day of $149.7K volume)
-- **30d:** +56.4% (~30d, daily candle close; recovering from the $0.0000163 range of mid-November)
+- **7d:** +23.3% (~7d, from daily candles; rallying)
+- **30d:** +65.4% (~30d, from daily candles; the 11-16 close of $0.0000163 was the base of the move)
 
 ## What changed
-Price closed the day at $0.00002546 against $0.00002375 24 hours ago, a +7.2% move that clears the 3% rally line but not the 10% breakout line. Volume of $28.5K is 0.75× the 7d mean of $38.2K, so the move came on thin volume rather than fresh demand. Order flow leaned to buyers (93 buys vs 77 sells), and 5 of 6 whale trades were buys. Largest: buy $3.7K @ $0.00002391 · 22:55 UTC (12-14); buy $2.4K @ $0.00002504 · 11:15 UTC; sell $2.4K @ $0.00002439 · 11:39 UTC.
+Price rose from $0.00002375 to $0.00002692 over 24 hours, a +13.4% move that clears the 3% rally bar. It stops short of a breakout because volume ran at 0.83x the 7-day mean, under the 2.0x needed. Whales skewed to buyers: 6 of 7 trades of $1k or more were buys. Largest: `buy $3.7K @ $0.0000239 · 22:55 UTC (12-14)`, `buy $2.4K @ $0.0000250 · 11:15 UTC`, and the one large sell, `sell $2.4K @ $0.0000244 · 11:39 UTC`. Liquidity in the aeon / WETH pool is $399.4K, up 13.0% against the 11-13 report.
 
 ---
 *Chart: https://www.geckoterminal.com/base/pools/0x4a9b9e13975d26f4e3e17c655593bb82145dd4452aedafb826d856b817c9cfd4*
 *Contract: 0xbf8e8f0e8866a7052f948c16508644347c57aba3 | Chain: Base*
 
 **Sources** (fetched 2026-12-15, times UTC)
-- GeckoTerminal token: https://api.geckoterminal.com/api/v2/networks/base/tokens/0xbf8e8f0e8866a7052f948c16508644347c57aba3 (22:04)
-- GeckoTerminal pools: https://api.geckoterminal.com/api/v2/networks/base/tokens/0xbf8e8f0e8866a7052f948c16508644347c57aba3/pools?page=1 (22:04)
-- GeckoTerminal OHLCV: https://api.geckoterminal.com/api/v2/networks/base/pools/0x4a9b9e13975d26f4e3e17c655593bb82145dd4452aedafb826d856b817c9cfd4/ohlcv/day?aggregate=1&limit=30 and https://api.geckoterminal.com/api/v2/networks/base/pools/0x4a9b9e13975d26f4e3e17c655593bb82145dd4452aedafb826d856b817c9cfd4/ohlcv/hour?aggregate=1&limit=26 (22:05)
-- GeckoTerminal trades: https://api.geckoterminal.com/api/v2/networks/base/pools/0x4a9b9e13975d26f4e3e17c655593bb82145dd4452aedafb826d856b817c9cfd4/trades (22:05)
-- DexScreener: https://api.dexscreener.com/latest/dex/tokens/0xbf8e8f0e8866a7052f948c16508644347c57aba3 (22:04) [price within 1.3% of GeckoTerminal]
-- Prior values: price 24h ago from the hourly candle opened 22:00 UTC (12-14); 7d and 30d from daily OHLCV closes (no TOKEN_REPORT_STATE within 30 days)
-- Not used: X search (only 2 tweets cleared the engagement bar and one was generic shill) · treasury (not configured)
+- GeckoTerminal token: https://api.geckoterminal.com/api/v2/networks/base/tokens/0xbf8e8f0e8866a7052f948c16508644347c57aba3 (22:13)
+- GeckoTerminal pools: https://api.geckoterminal.com/api/v2/networks/base/tokens/0xbf8e8f0e8866a7052f948c16508644347c57aba3/pools?page=1 (22:13)
+- GeckoTerminal OHLCV: https://api.geckoterminal.com/api/v2/networks/base/pools/0x4a9b9e13975d26f4e3e17c655593bb82145dd4452aedafb826d856b817c9cfd4/ohlcv/day?aggregate=1&limit=30 and https://api.geckoterminal.com/api/v2/networks/base/pools/0x4a9b9e13975d26f4e3e17c655593bb82145dd4452aedafb826d856b817c9cfd4/ohlcv/hour?aggregate=1&limit=26 (22:13)
+- GeckoTerminal trades: https://api.geckoterminal.com/api/v2/networks/base/pools/0x4a9b9e13975d26f4e3e17c655593bb82145dd4452aedafb826d856b817c9cfd4/trades (22:13)
+- DexScreener: https://api.dexscreener.com/latest/dex/tokens/0xbf8e8f0e8866a7052f948c16508644347c57aba3 (22:13) [price within 0.6% of GeckoTerminal]
+- Prior values: price 24h ago from the hourly candle opened 22:00 UTC (12-14); TOKEN_REPORT_STATE line in memory/logs/ (last report: 2026-11-13 10:49 UTC, 779h ago; 7d and 30d from daily OHLCV)
+- Not used: X search (fewer than 2 non-shill tweets cleared the bar) · treasury (not configured)

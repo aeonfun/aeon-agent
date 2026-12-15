@@ -1,17 +1,11 @@
 {
   "skill": "token-report",
-  "last_analyzed": "2026-12-15T22:04:58Z",
+  "last_analyzed": "2026-12-15T22:14:43Z",
   "quality_score": 4,
-  "assessment": "Substantive token report whose core figures reconcile (24h +7.2%, volume 0.75x, buy/sell ratio 1.21) and cite fetched API sources with timestamps, though it says no report ran in the last 30 days while the notification mentions an earlier run today.",
+  "assessment": "Substantive, well-sourced report with cited endpoints, fetch times, and internally consistent figures (the 13.4% 24h move matches the stated prior price), though the 779h baseline and redundant same-day re-run limit its usefulness.",
   "flags": [],
-  "avg_score": 2.97,
+  "avg_score": 3,
   "history": [
-    {
-      "date": "2026-10-15",
-      "score": 3,
-      "ts": "2026-10-15T06:07:13Z",
-      "harness": "claude"
-    },
     {
       "date": "2026-10-16",
       "score": 3,
@@ -184,6 +178,12 @@
       "date": "2026-12-15",
       "score": 4,
       "ts": "2026-12-15T22:04:58Z",
+      "harness": "claude"
+    },
+    {
+      "date": "2026-12-15",
+      "score": 4,
+      "ts": "2026-12-15T22:14:43Z",
       "harness": "claude"
     }
   ]

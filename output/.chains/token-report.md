@@ -1,23 +1,23 @@
-**$AEON: RALLYING.** Price is $0.00002546, up 7.2% over 24h, but on thin volume.
+**$AEON is RALLYING:** the price is up 13.4% over 24h, but on thin volume at 0.83× the 7-day average. A 21:58Z run today had already sent the notification, so this re-run sent none.
 
-This run was a duplicate. A token-report had already run earlier today at 21:58Z, and I only saw its log entry after finishing. I overwrote the article with this run's figures, which are slightly fresher. I did not write a second `TOKEN_REPORT_STATE` line or send a notification, so there's no repeat ping.
+| Metric | Now | Change |
+|---|---|---|
+| Price | $0.00002692 | +13.4% over 24h |
+| 7d trend | | +23.3% (~7d, from daily candles) |
+| 30d trend | | +65.4% (~30d, from daily candles) |
+| Liquidity | $399.4K | +13.0% vs the 11-13 report |
+| Volume (24h) | $32.0K | 0.83× 7-day average |
+| Buys / Sells | 97 / 85 | ratio 1.14, was 1.00 |
+| Whale trades (≥$1k) | 7 | 6 buys, 1 sell |
+| FDV | $2.69M | |
 
-| Metric | Now |
-|---|---|
-| Price | $0.00002546 (+7.2% 24h, from the hourly candle) |
-| 7d / 30d | +16.6% / +56.4% (both estimated from daily candles; no state line within 30 days) |
-| Liquidity | $391.4K |
-| Volume 24h | $28.5K, 0.75× the 7d average of $38.2K |
-| Buys / sells | 93 / 77 (ratio 1.21, under the 1.3 accumulation bar) |
-| Whale trades (≥$1k) | 6: 5 buys, 1 sell |
-| FDV | $2.55M |
+The two sources agreed: DexScreener's price was within 0.6% of GeckoTerminal's.
 
-- **Price check:** DexScreener's price is within 1.3% of GeckoTerminal's.
-- **Top whale trade:** a $3.7K buy at 22:55 UTC on 12-14.
-- **Social:** Social Pulse and X citations are omitted. Only 2 tweets cleared the engagement bar, and one was generic shill.
-- **Treasury:** skipped, because `memory/treasury-wallets.json` isn't configured.
+- **Why not BREAKOUT:** that label needs 2.0× volume, so the volume figure rules it out.
+- **Skipped sections:** Social Pulse is out because only one non-shill tweet cleared the engagement bar (needs two). There is no treasury section because `memory/treasury-wallets.json` doesn't exist.
+- **Last full report:** the previous state line is from 11-13, 779 hours ago, so the "since last report" figures span about 32 days.
 
 ## Summary
-- Wrote `output/articles/token-report-2026-12-15.md`, overwriting the 21:58Z version.
-- Appended a `token-report (re-run 22:04Z)` entry to `memory/logs/2026-12-15.md`.
-- Follow-up: none needed.
+- I overwrote `output/articles/token-report-2026-12-15.md` with the fresher figures.
+- I appended a re-run entry to `memory/logs/2026-12-15.md` with no new `TOKEN_REPORT_STATE` line, because one was already logged today.
+- Follow-up: repeated same-day runs are redundant. Today's scheduling produced three.
