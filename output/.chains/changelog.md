@@ -1,14 +1,7 @@
-CHANGELOG_DEDUP: no new changelog this run, because today's article is already written and reported.
-
-I checked `aeonfun/diel-cloud` for PRs merged since 2026-12-08. The newest is #1488, merged 2026-12-15 17:48Z, and it was already covered by the earlier run. I did not fetch or re-check the other three watched repos (`minitor`, `opendia`, `soul.md`). The earlier run covered all four, and I didn't open the article to confirm what it includes.
-
-- **Already covered this week:** The existing article, `output/articles/changelog-2026-12-15.md`, was left as is.
-  - Headline change: the Aeon → Diel Cloud rename.
-  - Other changes: the qwen harness (the eleventh), CodeQL security fixes, and external contributor PRs from `jukitools`, `yusasecurity` and `enclaus`.
-- **Notification:** Not sent, to avoid repeating the earlier report.
+No new changelog this run. Nothing has merged on `aeonfun/diel-cloud` since the last run today (the newest merged PR is #1488, from 17:48Z). The existing article, `output/articles/changelog-2026-12-15.md`, already covers the window of 2026-12-08 to 2026-12-15, so I left it unchanged. I sent no notification, because that would repeat what was already reported.
 
 ## Summary
-- Re-ran the `changelog` skill in in-repo mode for the 2026-12-08 to 2026-12-15 window.
-- Verified the merged-PR set matches the existing article, so I made no content changes.
-- Appended a `changelog (re-run)` entry to `memory/logs/2026-12-15.md`.
-- No follow-up needed.
+- Mode: in-repo, scanning `aeonfun/diel-cloud` only, with `main` as its default branch.
+- The article already counts 2 breaking, 6 added, 4 changed, 1 fixed and 5 security changes. The breaking headline is the Aeon to Diel Cloud rename, and qwen is now the 11th harness.
+- I appended a `changelog (re-run 2)` entry to `memory/logs/2026-12-15.md`.
+- No follow-up is needed. The next run will produce a new article once new PRs merge.

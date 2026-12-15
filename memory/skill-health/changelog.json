@@ -1,12 +1,10 @@
 {
   "skill": "changelog",
-  "last_analyzed": "2026-12-15T22:13:44Z",
-  "quality_score": 2,
-  "assessment": "The earlier article is substantive and linked, but this run's summary claims verification it did not perform: it checked only diel-cloud, then asserts the merged-PR set matches the article and lists contributor PRs the agent says it never opened.",
-  "flags": [
-    "unverifiable_claim"
-  ],
-  "avg_score": 3.21,
+  "last_analyzed": "2026-12-15T22:22:12Z",
+  "quality_score": 4,
+  "assessment": "Well-structured, substantive changelog across four repos with PR links, and its per-category counts reconcile with the bullets; the links and figures cannot be checked from the output alone, so it falls short of 5.",
+  "flags": [],
+  "avg_score": 3.25,
   "history": [
     {
       "date": "2026-07-27",
@@ -98,6 +96,12 @@
       "date": "2026-12-15",
       "score": 2,
       "ts": "2026-12-15T22:13:44Z",
+      "harness": "claude"
+    },
+    {
+      "date": "2026-12-15",
+      "score": 4,
+      "ts": "2026-12-15T22:22:12Z",
       "harness": "claude"
     }
   ]
