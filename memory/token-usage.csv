@@ -733,3 +733,4 @@ date,skill,model,input_tokens,output_tokens,cache_read,cache_creation
 2026-12-15,changelog,claude-sonnet-5-5,16,5447,334178,45108
 2026-12-15,shiplog,claude-sonnet-5-5,20,7939,432292,62658
 2026-12-15,tweet-digest,claude-sonnet-5-5,18,3515,280694,24479
+2026-12-15,diel-cloud-update,claude-sonnet-5-5,40,5573,968685,44572

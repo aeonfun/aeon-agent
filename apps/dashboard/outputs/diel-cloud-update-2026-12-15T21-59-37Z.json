@@ -1,0 +1,152 @@
+{
+  "root": "card",
+  "state": {},
+  "elements": {
+    "card": {
+      "type": "Card",
+      "props": {
+        "title": "diel-cloud-update",
+        "description": "2026-12-15"
+      },
+      "children": [
+        "status",
+        "upstream",
+        "stats",
+        "sep1",
+        "new_items",
+        "manual",
+        "sep2",
+        "pr_link"
+      ]
+    },
+    "status": {
+      "type": "Text",
+      "props": {
+        "text": "synced 7 commits → PR",
+        "variant": "lead"
+      },
+      "children": []
+    },
+    "upstream": {
+      "type": "Text",
+      "props": {
+        "text": "Upstream aeonfun/diel-cloud is 7 commits ahead. Applied 54 cleanly, 2 need review.",
+        "variant": "body"
+      },
+      "children": []
+    },
+    "stats": {
+      "type": "Stack",
+      "props": {
+        "direction": "horizontal",
+        "gap": "md"
+      },
+      "children": [
+        "stat_commits",
+        "stat_applied",
+        "stat_review"
+      ]
+    },
+    "stat_commits": {
+      "type": "Stat",
+      "props": {
+        "label": "Upstream commits ahead",
+        "value": "7"
+      },
+      "children": []
+    },
+    "stat_applied": {
+      "type": "Stat",
+      "props": {
+        "label": "Applied cleanly",
+        "value": "54"
+      },
+      "children": []
+    },
+    "stat_review": {
+      "type": "Stat",
+      "props": {
+        "label": "Need review",
+        "value": "2",
+        "trend": "neutral"
+      },
+      "children": []
+    },
+    "sep1": {
+      "type": "Separator",
+      "props": {
+        "orientation": "horizontal"
+      },
+      "children": []
+    },
+    "new_items": {
+      "type": "Stack",
+      "props": {
+        "direction": "vertical",
+        "gap": "sm"
+      },
+      "children": [
+        "new_badge",
+        "new_text"
+      ]
+    },
+    "new_badge": {
+      "type": "Badge",
+      "props": {
+        "text": "New",
+        "variant": "default"
+      },
+      "children": []
+    },
+    "new_text": {
+      "type": "Text",
+      "props": {
+        "text": "qwen as the eleventh harness (QWEN_API_KEY); CodeQL security fixes; anatomy jsLiteral hardening.",
+        "variant": "body"
+      },
+      "children": []
+    },
+    "manual": {
+      "type": "Stack",
+      "props": {
+        "direction": "vertical",
+        "gap": "sm"
+      },
+      "children": [
+        "manual_badge",
+        "manual_text"
+      ]
+    },
+    "manual_badge": {
+      "type": "Badge",
+      "props": {
+        "text": "Manual",
+        "variant": "secondary"
+      },
+      "children": []
+    },
+    "manual_text": {
+      "type": "Text",
+      "props": {
+        "text": "AGENTS.md (deleted locally), .github/README.md (local edit). diel-cloud.yml upstream change is comments only.",
+        "variant": "body"
+      },
+      "children": []
+    },
+    "sep2": {
+      "type": "Separator",
+      "props": {
+        "orientation": "horizontal"
+      },
+      "children": []
+    },
+    "pr_link": {
+      "type": "Link",
+      "props": {
+        "label": "PR",
+        "href": "https://github.com/aeonfun/diel-cloud-aeon/pull/328"
+      },
+      "children": []
+    }
+  }
+}
