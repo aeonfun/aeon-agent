@@ -214,12 +214,12 @@
   "changelog": {
     "last_dispatch": "2026-11-09T10:15:48Z",
     "last_status": "success",
-    "last_success": "2026-11-09T10:18:13Z",
-    "total_runs": 22,
-    "total_successes": 17,
+    "last_success": "2026-12-15T21:59:34Z",
+    "total_runs": 23,
+    "total_successes": 18,
     "total_failures": 5,
     "consecutive_failures": 0,
-    "success_rate": 0.77,
+    "success_rate": 0.78,
     "last_quality_score": 3,
     "last_failed": "2026-10-19T19:16:53Z",
     "last_error": null
