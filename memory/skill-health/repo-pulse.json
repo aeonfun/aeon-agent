@@ -1,15 +1,13 @@
 {
   "skill": "repo-pulse",
-  "last_analyzed": "2026-11-09T10:17:49Z",
-  "quality_score": 3,
-  "assessment": "Substantive, well-structured digest with a verdict per repo and profile enrichment for many accounts, but it misses the job's 'every new stargazer and forker' requirement (about seven accounts are listed without profile data), aeon's +5 forks don't match the 3 forks listed, and the profile details can't be verified from the output alone.",
-  "flags": [],
-  "avg_score": 3.8,
+  "last_analyzed": "2026-12-15T21:59:53Z",
+  "quality_score": 2,
+  "assessment": "Substantive and mostly internally consistent, but it misses the core job: most new stargazers and forkers are unenriched (e.g. 2 of 11, 4 of 6, 1 of 5), and verdicts rest on a defaulted avg4w=7 baseline with a truncated diel-cloud window.",
+  "flags": [
+    "low_quality"
+  ],
+  "avg_score": 3.73,
   "history": [
-    {
-      "date": "2026-06-23",
-      "score": 4
-    },
     {
       "date": "2026-06-24",
       "score": 4
@@ -134,6 +132,12 @@
       "date": "2026-11-09",
       "score": 3,
       "ts": "2026-11-09T10:17:49Z",
+      "harness": "claude"
+    },
+    {
+      "date": "2026-12-15",
+      "score": 2,
+      "ts": "2026-12-15T21:59:53Z",
       "harness": "claude"
     }
   ]

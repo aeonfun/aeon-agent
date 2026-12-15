@@ -1,0 +1,949 @@
+{
+  "root": "card",
+  "state": {},
+  "elements": {
+    "card": {
+      "type": "Card",
+      "props": {
+        "title": "Repo Pulse - 2026-12-15"
+      },
+      "children": [
+        "badge_active",
+        "table_overview",
+        "note_deltas",
+        "sep_1",
+        "sec_soul",
+        "sep_2",
+        "sec_diel",
+        "sep_3",
+        "sec_opendia",
+        "sep_4",
+        "txt_source"
+      ]
+    },
+    "badge_active": {
+      "type": "Badge",
+      "props": {
+        "text": "ACTIVE",
+        "variant": "default"
+      }
+    },
+    "table_overview": {
+      "type": "Table",
+      "props": {
+        "columns": [
+          "Repo",
+          "Stars",
+          "Forks",
+          "Rel",
+          "Verdict"
+        ],
+        "rows": [
+          [
+            "diel-cloud",
+            "807 (+6)",
+            "341 (+9)",
+            "+1",
+            "STEADY"
+          ],
+          [
+            "minitor",
+            "23 (-)",
+            "6 (-)",
+            "-",
+            "QUIET"
+          ],
+          [
+            "opendia",
+            "1950 (+5)",
+            "158 (+1)",
+            "-",
+            "STEADY"
+          ],
+          [
+            "soul.md",
+            "736 (+11)",
+            "78 (+1)",
+            "-",
+            "ACTIVE"
+          ]
+        ]
+      }
+    },
+    "note_deltas": {
+      "type": "Text",
+      "props": {
+        "text": "Deltas are 7-day event counts (no prior-week baseline logged under these repo names; avg4w defaults to 7).",
+        "variant": "caption"
+      }
+    },
+    "sep_1": {
+      "type": "Separator",
+      "props": {
+        "orientation": "horizontal"
+      }
+    },
+    "sep_2": {
+      "type": "Separator",
+      "props": {
+        "orientation": "horizontal"
+      }
+    },
+    "sep_3": {
+      "type": "Separator",
+      "props": {
+        "orientation": "horizontal"
+      }
+    },
+    "sep_4": {
+      "type": "Separator",
+      "props": {
+        "orientation": "horizontal"
+      }
+    },
+    "sec_soul": {
+      "type": "Stack",
+      "props": {
+        "direction": "vertical",
+        "gap": "md"
+      },
+      "children": [
+        "h_soul",
+        "badge_soul",
+        "txt_soul_avg",
+        "stat_soul_stars",
+        "stat_soul_forks",
+        "txt_soul_enriched",
+        "sv_jaot92",
+        "txt_soul_newforks",
+        "sv_perficity_fork",
+        "txt_soul_stargazers",
+        "grid_soul_gz"
+      ]
+    },
+    "h_soul": {
+      "type": "Heading",
+      "props": {
+        "text": "aeonfun/soul.md",
+        "level": "h3"
+      }
+    },
+    "badge_soul": {
+      "type": "Badge",
+      "props": {
+        "text": "ACTIVE",
+        "variant": "default"
+      }
+    },
+    "txt_soul_avg": {
+      "type": "Text",
+      "props": {
+        "text": "avg4w ≈ 7, 11 stars vs 1.5× = 10.5",
+        "variant": "muted"
+      }
+    },
+    "stat_soul_stars": {
+      "type": "Stat",
+      "props": {
+        "label": "Stars (7d)",
+        "value": "736",
+        "delta": "+11",
+        "trend": "up"
+      }
+    },
+    "stat_soul_forks": {
+      "type": "Stat",
+      "props": {
+        "label": "Forks (7d)",
+        "value": "78",
+        "delta": "+1",
+        "trend": "up"
+      }
+    },
+    "txt_soul_enriched": {
+      "type": "Text",
+      "props": {
+        "text": "Enriched 2 of 11:",
+        "variant": "lead"
+      }
+    },
+    "sv_jaot92": {
+      "type": "Stack",
+      "props": {
+        "direction": "vertical",
+        "gap": "sm"
+      },
+      "children": [
+        "link_jaot92",
+        "txt_jaot92"
+      ]
+    },
+    "link_jaot92": {
+      "type": "Link",
+      "props": {
+        "label": "github.com/jaot92",
+        "href": "https://github.com/jaot92"
+      }
+    },
+    "txt_jaot92": {
+      "type": "Text",
+      "props": {
+        "text": "Jose Ortiz · 📍 Puerto Rico · 121 repos"
+      }
+    },
+    "txt_soul_newforks": {
+      "type": "Text",
+      "props": {
+        "text": "New forks:",
+        "variant": "lead"
+      }
+    },
+    "sv_perficity_fork": {
+      "type": "Stack",
+      "props": {
+        "direction": "vertical",
+        "gap": "sm"
+      },
+      "children": [
+        "link_perficity_fork",
+        "txt_perficity_fork"
+      ]
+    },
+    "link_perficity_fork": {
+      "type": "Link",
+      "props": {
+        "label": "github.com/Perficity",
+        "href": "https://github.com/Perficity"
+      }
+    },
+    "txt_perficity_fork": {
+      "type": "Text",
+      "props": {
+        "text": "195 repos · 8 followers (also starred + forked diel-cloud and opendia same day: 12-12)"
+      }
+    },
+    "txt_soul_stargazers": {
+      "type": "Text",
+      "props": {
+        "text": "Other new stargazers:",
+        "variant": "lead"
+      }
+    },
+    "grid_soul_gz": {
+      "type": "Grid",
+      "props": {
+        "columns": 2,
+        "gap": "sm"
+      },
+      "children": [
+        "lsg_georgie",
+        "lsg_n9flex",
+        "lsg_arik",
+        "lsg_dimethyl",
+        "lsg_perficity",
+        "lsg_ruby",
+        "lsg_rodolfo",
+        "lsg_tyler",
+        "lsg_logic",
+        "lsg_prynix"
+      ]
+    },
+    "lsg_georgie": {
+      "type": "Link",
+      "props": {
+        "label": "github.com/georgiemiller49-lab",
+        "href": "https://github.com/georgiemiller49-lab"
+      }
+    },
+    "lsg_n9flex": {
+      "type": "Link",
+      "props": {
+        "label": "github.com/n9flex",
+        "href": "https://github.com/n9flex"
+      }
+    },
+    "lsg_arik": {
+      "type": "Link",
+      "props": {
+        "label": "github.com/ArikRahman",
+        "href": "https://github.com/ArikRahman"
+      }
+    },
+    "lsg_dimethyl": {
+      "type": "Link",
+      "props": {
+        "label": "github.com/Dimethyltree",
+        "href": "https://github.com/Dimethyltree"
+      }
+    },
+    "lsg_perficity": {
+      "type": "Link",
+      "props": {
+        "label": "github.com/Perficity",
+        "href": "https://github.com/Perficity"
+      }
+    },
+    "lsg_ruby": {
+      "type": "Link",
+      "props": {
+        "label": "github.com/rubydotexe",
+        "href": "https://github.com/rubydotexe"
+      }
+    },
+    "lsg_rodolfo": {
+      "type": "Link",
+      "props": {
+        "label": "github.com/rodolfolguin",
+        "href": "https://github.com/rodolfolguin"
+      }
+    },
+    "lsg_tyler": {
+      "type": "Link",
+      "props": {
+        "label": "github.com/TylrDn",
+        "href": "https://github.com/TylrDn"
+      }
+    },
+    "lsg_logic": {
+      "type": "Link",
+      "props": {
+        "label": "github.com/logic-spirals",
+        "href": "https://github.com/logic-spirals"
+      }
+    },
+    "lsg_prynix": {
+      "type": "Link",
+      "props": {
+        "label": "github.com/prynix",
+        "href": "https://github.com/prynix"
+      }
+    },
+    "sec_diel": {
+      "type": "Stack",
+      "props": {
+        "direction": "vertical",
+        "gap": "md"
+      },
+      "children": [
+        "h_diel",
+        "badge_diel",
+        "stat_diel_stars",
+        "stat_diel_forks",
+        "alert_diel_window",
+        "txt_diel_notable",
+        "sv_yiftah",
+        "sv_cloudbranch",
+        "sv_kai",
+        "txt_diel_newforks",
+        "sv_enclaus",
+        "sv_binyang",
+        "sv_pdonohoe",
+        "sv_perficity_diel",
+        "sv_mbuyisileh",
+        "sv_joodjameal",
+        "sv_clausssy",
+        "sv_clearway",
+        "txt_diel_other",
+        "stack_diel_other_gz",
+        "txt_diel_release",
+        "badge_v020"
+      ]
+    },
+    "h_diel": {
+      "type": "Heading",
+      "props": {
+        "text": "aeonfun/diel-cloud",
+        "level": "h3"
+      }
+    },
+    "badge_diel": {
+      "type": "Badge",
+      "props": {
+        "text": "STEADY",
+        "variant": "default"
+      }
+    },
+    "stat_diel_stars": {
+      "type": "Stat",
+      "props": {
+        "label": "Stars (7d)",
+        "value": "807",
+        "delta": "+6",
+        "trend": "up"
+      }
+    },
+    "stat_diel_forks": {
+      "type": "Stat",
+      "props": {
+        "label": "Forks (7d)",
+        "value": "341",
+        "delta": "+9",
+        "trend": "up"
+      }
+    },
+    "alert_diel_window": {
+      "type": "Alert",
+      "props": {
+        "title": "Window truncated",
+        "message": "avg4w ≈ 7. Event feed capped, counts are a lower bound.",
+        "type": "warning"
+      }
+    },
+    "txt_diel_notable": {
+      "type": "Text",
+      "props": {
+        "text": "Notable new stargazers (enriched 4 of 6):",
+        "variant": "lead"
+      }
+    },
+    "sv_yiftah": {
+      "type": "Stack",
+      "props": {
+        "direction": "vertical",
+        "gap": "sm"
+      },
+      "children": [
+        "link_yiftah",
+        "txt_yiftah"
+      ]
+    },
+    "link_yiftah": {
+      "type": "Link",
+      "props": {
+        "label": "github.com/YiftahCooper",
+        "href": "https://github.com/YiftahCooper"
+      }
+    },
+    "txt_yiftah": {
+      "type": "Text",
+      "props": {
+        "text": "Yiftah · 25 repos"
+      }
+    },
+    "sv_cloudbranch": {
+      "type": "Stack",
+      "props": {
+        "direction": "vertical",
+        "gap": "sm"
+      },
+      "children": [
+        "link_cloudbranch",
+        "txt_cloudbranch"
+      ]
+    },
+    "link_cloudbranch": {
+      "type": "Link",
+      "props": {
+        "label": "github.com/CloudBranch",
+        "href": "https://github.com/CloudBranch"
+      }
+    },
+    "txt_cloudbranch": {
+      "type": "Text",
+      "props": {
+        "text": "📍 Fort Wayne, IN - Joshua Whalen"
+      }
+    },
+    "sv_kai": {
+      "type": "Stack",
+      "props": {
+        "direction": "vertical",
+        "gap": "sm"
+      },
+      "children": [
+        "link_kai",
+        "txt_kai"
+      ]
+    },
+    "link_kai": {
+      "type": "Link",
+      "props": {
+        "label": "github.com/kai-in-ai",
+        "href": "https://github.com/kai-in-ai"
+      }
+    },
+    "txt_kai": {
+      "type": "Text",
+      "props": {
+        "text": "k.ai · 5 repos"
+      }
+    },
+    "txt_diel_newforks": {
+      "type": "Text",
+      "props": {
+        "text": "New forks (enriched 8 of 9):",
+        "variant": "lead"
+      }
+    },
+    "sv_enclaus": {
+      "type": "Stack",
+      "props": {
+        "direction": "vertical",
+        "gap": "sm"
+      },
+      "children": [
+        "link_enclaus_fork",
+        "txt_enclaus",
+        "link_enclaus_site",
+        "txt_enclaus_bio"
+      ]
+    },
+    "link_enclaus_fork": {
+      "type": "Link",
+      "props": {
+        "label": "github.com/enclaus/diel-cloud",
+        "href": "https://github.com/enclaus/diel-cloud"
+      }
+    },
+    "txt_enclaus": {
+      "type": "Text",
+      "props": {
+        "text": "Enclaus · 7 repos · 🐦 @EnclausPrivate"
+      }
+    },
+    "link_enclaus_site": {
+      "type": "Link",
+      "props": {
+        "label": "🌐 enclaus.dev",
+        "href": "https://enclaus.dev"
+      }
+    },
+    "txt_enclaus_bio": {
+      "type": "Text",
+      "props": {
+        "text": "\"The private task market for AI agents. Sealed in, proven out. Built on Robinhood Chain.\"",
+        "variant": "muted"
+      }
+    },
+    "sv_binyang": {
+      "type": "Stack",
+      "props": {
+        "direction": "vertical",
+        "gap": "sm"
+      },
+      "children": [
+        "link_binyang",
+        "txt_binyang"
+      ]
+    },
+    "link_binyang": {
+      "type": "Link",
+      "props": {
+        "label": "github.com/binyangzhu000-sudo",
+        "href": "https://github.com/binyangzhu000-sudo"
+      }
+    },
+    "txt_binyang": {
+      "type": "Text",
+      "props": {
+        "text": "nb213 · 947 repos · 25 followers"
+      }
+    },
+    "sv_pdonohoe": {
+      "type": "Stack",
+      "props": {
+        "direction": "vertical",
+        "gap": "sm"
+      },
+      "children": [
+        "link_pdonohoe",
+        "txt_pdonohoe"
+      ]
+    },
+    "link_pdonohoe": {
+      "type": "Link",
+      "props": {
+        "label": "github.com/pdonohoe02",
+        "href": "https://github.com/pdonohoe02"
+      }
+    },
+    "txt_pdonohoe": {
+      "type": "Text",
+      "props": {
+        "text": "711 repos"
+      }
+    },
+    "sv_perficity_diel": {
+      "type": "Stack",
+      "props": {
+        "direction": "vertical",
+        "gap": "sm"
+      },
+      "children": [
+        "link_perficity_diel",
+        "txt_perficity_diel"
+      ]
+    },
+    "link_perficity_diel": {
+      "type": "Link",
+      "props": {
+        "label": "github.com/Perficity",
+        "href": "https://github.com/Perficity"
+      }
+    },
+    "txt_perficity_diel": {
+      "type": "Text",
+      "props": {
+        "text": "195 repos · 8 followers"
+      }
+    },
+    "sv_mbuyisileh": {
+      "type": "Stack",
+      "props": {
+        "direction": "vertical",
+        "gap": "sm"
+      },
+      "children": [
+        "link_mbuyisileh",
+        "txt_mbuyisileh"
+      ]
+    },
+    "link_mbuyisileh": {
+      "type": "Link",
+      "props": {
+        "label": "github.com/mbuyisileh-oss",
+        "href": "https://github.com/mbuyisileh-oss"
+      }
+    },
+    "txt_mbuyisileh": {
+      "type": "Text",
+      "props": {
+        "text": "1 repo"
+      }
+    },
+    "sv_joodjameal": {
+      "type": "Stack",
+      "props": {
+        "direction": "vertical",
+        "gap": "sm"
+      },
+      "children": [
+        "link_joodjameal",
+        "txt_joodjameal"
+      ]
+    },
+    "link_joodjameal": {
+      "type": "Link",
+      "props": {
+        "label": "github.com/joodjameal-ship-it",
+        "href": "https://github.com/joodjameal-ship-it"
+      }
+    },
+    "txt_joodjameal": {
+      "type": "Text",
+      "props": {
+        "text": "1 repo"
+      }
+    },
+    "sv_clausssy": {
+      "type": "Stack",
+      "props": {
+        "direction": "vertical",
+        "gap": "sm"
+      },
+      "children": [
+        "link_clausssy",
+        "txt_clausssy"
+      ]
+    },
+    "link_clausssy": {
+      "type": "Link",
+      "props": {
+        "label": "github.com/clausssy",
+        "href": "https://github.com/clausssy"
+      }
+    },
+    "txt_clausssy": {
+      "type": "Text",
+      "props": {
+        "text": "1 repo"
+      }
+    },
+    "sv_clearway": {
+      "type": "Stack",
+      "props": {
+        "direction": "vertical",
+        "gap": "sm"
+      },
+      "children": [
+        "link_clearway",
+        "txt_clearway"
+      ]
+    },
+    "link_clearway": {
+      "type": "Link",
+      "props": {
+        "label": "github.com/ClearWayBiblicalStudies",
+        "href": "https://github.com/ClearWayBiblicalStudies"
+      }
+    },
+    "txt_clearway": {
+      "type": "Text",
+      "props": {
+        "text": "4 repos"
+      }
+    },
+    "txt_diel_other": {
+      "type": "Text",
+      "props": {
+        "text": "Other new stargazers:",
+        "variant": "lead"
+      }
+    },
+    "stack_diel_other_gz": {
+      "type": "Stack",
+      "props": {
+        "direction": "horizontal",
+        "gap": "sm"
+      },
+      "children": [
+        "link_dg_julibuilds",
+        "link_dg_logic",
+        "link_dg_perficity"
+      ]
+    },
+    "link_dg_julibuilds": {
+      "type": "Link",
+      "props": {
+        "label": "github.com/julibuilds",
+        "href": "https://github.com/julibuilds"
+      }
+    },
+    "link_dg_logic": {
+      "type": "Link",
+      "props": {
+        "label": "github.com/logic-spirals",
+        "href": "https://github.com/logic-spirals"
+      }
+    },
+    "link_dg_perficity": {
+      "type": "Link",
+      "props": {
+        "label": "github.com/Perficity",
+        "href": "https://github.com/Perficity"
+      }
+    },
+    "txt_diel_release": {
+      "type": "Text",
+      "props": {
+        "text": "New releases:",
+        "variant": "lead"
+      }
+    },
+    "badge_v020": {
+      "type": "Badge",
+      "props": {
+        "text": "v0.2.0",
+        "variant": "outline"
+      }
+    },
+    "sec_opendia": {
+      "type": "Stack",
+      "props": {
+        "direction": "vertical",
+        "gap": "md"
+      },
+      "children": [
+        "h_opendia",
+        "badge_opendia",
+        "txt_opendia_avg",
+        "stat_opendia_stars",
+        "stat_opendia_forks",
+        "txt_opendia_enriched",
+        "sv_alinhle",
+        "txt_opendia_newforks",
+        "sv_khadeer",
+        "txt_opendia_other",
+        "stack_opendia_other_gz"
+      ]
+    },
+    "h_opendia": {
+      "type": "Heading",
+      "props": {
+        "text": "aeonfun/opendia",
+        "level": "h3"
+      }
+    },
+    "badge_opendia": {
+      "type": "Badge",
+      "props": {
+        "text": "STEADY",
+        "variant": "default"
+      }
+    },
+    "txt_opendia_avg": {
+      "type": "Text",
+      "props": {
+        "text": "avg4w ≈ 7",
+        "variant": "muted"
+      }
+    },
+    "stat_opendia_stars": {
+      "type": "Stat",
+      "props": {
+        "label": "Stars (7d)",
+        "value": "1950",
+        "delta": "+5",
+        "trend": "up"
+      }
+    },
+    "stat_opendia_forks": {
+      "type": "Stat",
+      "props": {
+        "label": "Forks (7d)",
+        "value": "158",
+        "delta": "+1",
+        "trend": "up"
+      }
+    },
+    "txt_opendia_enriched": {
+      "type": "Text",
+      "props": {
+        "text": "Enriched 1 of 5:",
+        "variant": "lead"
+      }
+    },
+    "sv_alinhle": {
+      "type": "Stack",
+      "props": {
+        "direction": "vertical",
+        "gap": "sm"
+      },
+      "children": [
+        "link_alinhle",
+        "txt_alinhle",
+        "link_alinhle_site",
+        "txt_alinhle_bio"
+      ]
+    },
+    "link_alinhle": {
+      "type": "Link",
+      "props": {
+        "label": "github.com/alinhle",
+        "href": "https://github.com/alinhle"
+      }
+    },
+    "txt_alinhle": {
+      "type": "Text",
+      "props": {
+        "text": "Linh Lê · 📍 Germany · 46 followers"
+      }
+    },
+    "link_alinhle_site": {
+      "type": "Link",
+      "props": {
+        "label": "🌐 www.linhle.com",
+        "href": "https://www.linhle.com"
+      }
+    },
+    "txt_alinhle_bio": {
+      "type": "Text",
+      "props": {
+        "text": "\"Software Architect and Developer based in Berlin.\"",
+        "variant": "muted"
+      }
+    },
+    "txt_opendia_newforks": {
+      "type": "Text",
+      "props": {
+        "text": "New forks:",
+        "variant": "lead"
+      }
+    },
+    "sv_khadeer": {
+      "type": "Stack",
+      "props": {
+        "direction": "vertical",
+        "gap": "sm"
+      },
+      "children": [
+        "link_khadeer",
+        "txt_khadeer",
+        "link_khadeer_site",
+        "txt_khadeer_bio"
+      ]
+    },
+    "link_khadeer": {
+      "type": "Link",
+      "props": {
+        "label": "github.com/KhadeerBasha1232",
+        "href": "https://github.com/KhadeerBasha1232"
+      }
+    },
+    "txt_khadeer": {
+      "type": "Text",
+      "props": {
+        "text": "SHAIK KHADEER BASHA · 📍 India · 🏢 Wantik Technologies · 96 repos"
+      }
+    },
+    "link_khadeer_site": {
+      "type": "Link",
+      "props": {
+        "label": "🌐 khadeerbasha.in",
+        "href": "https://khadeerbasha.in"
+      }
+    },
+    "txt_khadeer_bio": {
+      "type": "Text",
+      "props": {
+        "text": "\"Full Stack & Applied AI Developer · open-source contributor\"",
+        "variant": "muted"
+      }
+    },
+    "txt_opendia_other": {
+      "type": "Text",
+      "props": {
+        "text": "Other new stargazers:",
+        "variant": "lead"
+      }
+    },
+    "stack_opendia_other_gz": {
+      "type": "Stack",
+      "props": {
+        "direction": "horizontal",
+        "gap": "sm"
+      },
+      "children": [
+        "link_og_l2d",
+        "link_og_libsod",
+        "link_og_yosu",
+        "link_og_vjk"
+      ]
+    },
+    "link_og_l2d": {
+      "type": "Link",
+      "props": {
+        "label": "github.com/l2D",
+        "href": "https://github.com/l2D"
+      }
+    },
+    "link_og_libsod": {
+      "type": "Link",
+      "props": {
+        "label": "github.com/Libsod",
+        "href": "https://github.com/Libsod"
+      }
+    },
+    "link_og_yosu": {
+      "type": "Link",
+      "props": {
+        "label": "github.com/YosuRiadey",
+        "href": "https://github.com/YosuRiadey"
+      }
+    },
+    "link_og_vjk": {
+      "type": "Link",
+      "props": {
+        "label": "github.com/vjkancherla",
+        "href": "https://github.com/vjkancherla"
+      }
+    },
+    "txt_source": {
+      "type": "Text",
+      "props": {
+        "text": "Source: events · minitor QUIET (no activity)",
+        "variant": "caption"
+      }
+    }
+  }
+}
