@@ -1,19 +1,11 @@
 {
   "skill": "tweet-digest",
-  "last_analyzed": "2026-11-12T22:29:14Z",
-  "quality_score": 1,
-  "assessment": "Output is a two-line stub that links one self-authored tweet and names a theme; it contains no digest of tracked accounts' recent tweets, no account list, and no substantive content.",
-  "flags": [
-    "low_quality"
-  ],
+  "last_analyzed": "2026-12-15T21:59:30Z",
+  "quality_score": 3,
+  "assessment": "Delivers a themed, account-scoped digest with per-tweet links that a reader could check, but the output shows no fetch time or date range, and its figures and the Dec 9 merge date cannot be confirmed from the output alone.",
+  "flags": [],
   "avg_score": 2.23,
   "history": [
-    {
-      "date": "2026-10-13",
-      "score": 3,
-      "ts": "2026-10-13T17:04:04Z",
-      "harness": "claude"
-    },
     {
       "date": "2026-10-14",
       "score": 2,
@@ -186,6 +178,12 @@
       "date": "2026-11-12",
       "score": 1,
       "ts": "2026-11-12T22:29:14Z",
+      "harness": "claude"
+    },
+    {
+      "date": "2026-12-15",
+      "score": 3,
+      "ts": "2026-12-15T21:59:30Z",
       "harness": "claude"
     }
   ]

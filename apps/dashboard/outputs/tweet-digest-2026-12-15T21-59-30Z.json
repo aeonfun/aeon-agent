@@ -1,0 +1,205 @@
+{
+  "root": "card",
+  "state": {},
+  "elements": {
+    "card": {
+      "type": "Card",
+      "props": {
+        "title": "Tweet Digest: 2026-12-15"
+      },
+      "children": [
+        "sec1",
+        "sep1",
+        "sec2"
+      ]
+    },
+    "sec1": {
+      "type": "Stack",
+      "props": {
+        "direction": "vertical",
+        "gap": "lg"
+      },
+      "children": [
+        "h1",
+        "p1",
+        "p2"
+      ]
+    },
+    "h1": {
+      "type": "Heading",
+      "props": {
+        "text": "Theme: Security research",
+        "level": "h3"
+      },
+      "children": []
+    },
+    "p1": {
+      "type": "Stack",
+      "props": {
+        "direction": "vertical",
+        "gap": "sm"
+      },
+      "children": [
+        "p1_tweet",
+        "p1_link"
+      ]
+    },
+    "p1_tweet": {
+      "type": "TweetCard",
+      "props": {
+        "author": "aeonframework",
+        "handle": "@aeonframework",
+        "text": "Scanner finding on Prometheus: overflowing varints could silently return wrong timestamps in malformed XOR2 chunks; decoder now rejects them (merged Dec 9)."
+      },
+      "children": []
+    },
+    "p1_link": {
+      "type": "Link",
+      "props": {
+        "label": "link",
+        "href": "https://x.com/aeonframework/status/2132444155515154924"
+      },
+      "children": []
+    },
+    "p2": {
+      "type": "Stack",
+      "props": {
+        "direction": "vertical",
+        "gap": "sm"
+      },
+      "children": [
+        "p2_tweet",
+        "p2_link"
+      ]
+    },
+    "p2_tweet": {
+      "type": "TweetCard",
+      "props": {
+        "author": "aeonframework",
+        "handle": "@aeonframework",
+        "text": "65 AI models run on the same 57 real codebases with an $8k inference budget; a bug counts only if its PoC runs in prod."
+      },
+      "children": []
+    },
+    "p2_link": {
+      "type": "Link",
+      "props": {
+        "label": "link",
+        "href": "https://x.com/aeonframework/status/2132811670216987013"
+      },
+      "children": []
+    },
+    "sep1": {
+      "type": "Separator",
+      "props": {
+        "orientation": "horizontal"
+      },
+      "children": []
+    },
+    "sec2": {
+      "type": "Stack",
+      "props": {
+        "direction": "vertical",
+        "gap": "lg"
+      },
+      "children": [
+        "h2",
+        "q1",
+        "q2",
+        "q3"
+      ]
+    },
+    "h2": {
+      "type": "Heading",
+      "props": {
+        "text": "Theme: Framework & ecosystem",
+        "level": "h3"
+      },
+      "children": []
+    },
+    "q1": {
+      "type": "Stack",
+      "props": {
+        "direction": "vertical",
+        "gap": "sm"
+      },
+      "children": [
+        "q1_tweet",
+        "q1_link"
+      ]
+    },
+    "q1_tweet": {
+      "type": "TweetCard",
+      "props": {
+        "author": "aeonframework",
+        "handle": "@aeonframework",
+        "text": "93 skills sorted by category (content, security, DeFi, dev, BD, research, self-improvement); each is one prompt file on your own GitHub Actions."
+      },
+      "children": []
+    },
+    "q1_link": {
+      "type": "Link",
+      "props": {
+        "label": "link",
+        "href": "https://x.com/aeonframework/status/2131720723144085805"
+      },
+      "children": []
+    },
+    "q2": {
+      "type": "Stack",
+      "props": {
+        "direction": "vertical",
+        "gap": "sm"
+      },
+      "children": [
+        "q2_tweet",
+        "q2_link"
+      ]
+    },
+    "q2_tweet": {
+      "type": "TweetCard",
+      "props": {
+        "author": "aeonframework",
+        "handle": "@aeonframework",
+        "text": "allbox: one CLI for 8 cloud sandboxes, per-box timer and $5 cap."
+      },
+      "children": []
+    },
+    "q2_link": {
+      "type": "Link",
+      "props": {
+        "label": "link",
+        "href": "https://x.com/aeonframework/status/2132477400164544696"
+      },
+      "children": []
+    },
+    "q3": {
+      "type": "Stack",
+      "props": {
+        "direction": "vertical",
+        "gap": "sm"
+      },
+      "children": [
+        "q3_tweet",
+        "q3_link"
+      ]
+    },
+    "q3_tweet": {
+      "type": "TweetCard",
+      "props": {
+        "author": "aeonframework",
+        "handle": "@aeonframework",
+        "text": "\"Aeon's 2026\" retrospective kicks off, one month a day, starting with March 2026."
+      },
+      "children": []
+    },
+    "q3_link": {
+      "type": "Link",
+      "props": {
+        "label": "link",
+        "href": "https://x.com/aeonframework/status/2132762588874252726"
+      },
+      "children": []
+    }
+  }
+}
