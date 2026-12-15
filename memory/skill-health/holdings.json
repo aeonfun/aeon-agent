@@ -1,10 +1,10 @@
 {
   "skill": "holdings",
-  "last_analyzed": "2026-12-15T22:22:18Z",
-  "quality_score": 3,
-  "assessment": "Correct and verifiable: reports balance (20.90B, 20.90% of supply), wallet breakdown that sums to the total, no dollar value, and honestly labels 7d/30d as building with the last snapshot disclosed; the growth windows are unfilled, so the job is only partly delivered.",
+  "last_analyzed": "2026-12-15T22:31:57Z",
+  "quality_score": 4,
+  "assessment": "Meets the holdings job: amount, % of supply, and honest 'building' growth windows with no dollar value, with sources stated and the wallet-set change correctly explained. Per-wallet figures reconcile to the total within rounding, but the balances can't be verified from the output alone.",
   "flags": [],
-  "avg_score": 3.57,
+  "avg_score": 3.59,
   "history": [
     {
       "date": "2026-07-30",
@@ -104,6 +104,12 @@
       "date": "2026-12-15",
       "score": 3,
       "ts": "2026-12-15T22:22:18Z",
+      "harness": "claude"
+    },
+    {
+      "date": "2026-12-15",
+      "score": 4,
+      "ts": "2026-12-15T22:31:57Z",
       "harness": "claude"
     }
   ]

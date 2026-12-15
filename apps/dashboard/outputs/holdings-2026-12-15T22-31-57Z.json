@@ -1,0 +1,155 @@
+{
+  "root": "card",
+  "state": {},
+  "elements": {
+    "card": {
+      "type": "Card",
+      "props": {
+        "title": "Holdings - aeon"
+      },
+      "children": [
+        "heading",
+        "supply_text",
+        "supply_progress",
+        "sep1",
+        "wallets_intro",
+        "wallets_table",
+        "sep2",
+        "growth_stack",
+        "sep3",
+        "fomo_alert",
+        "sep4",
+        "sources"
+      ]
+    },
+    "heading": {
+      "type": "Heading",
+      "props": {
+        "text": "Holdings - aeon",
+        "level": "h2"
+      },
+      "children": []
+    },
+    "supply_text": {
+      "type": "Stat",
+      "props": {
+        "label": "Holdings",
+        "value": "21.41B"
+      },
+      "children": []
+    },
+    "supply_progress": {
+      "type": "Progress",
+      "props": {
+        "value": 21.41,
+        "max": 100,
+        "label": "21.41% of supply"
+      },
+      "children": []
+    },
+    "sep1": {
+      "type": "Separator",
+      "props": {
+        "orientation": "horizontal"
+      },
+      "children": []
+    },
+    "wallets_intro": {
+      "type": "Text",
+      "props": {
+        "text": "3 wallets: safe 20.90B, fomo-account 500.18M, deployer 399.58K",
+        "variant": "body"
+      },
+      "children": []
+    },
+    "wallets_table": {
+      "type": "Table",
+      "props": {
+        "columns": [
+          "Wallet",
+          "Balance"
+        ],
+        "rows": [
+          [
+            "safe",
+            "20.90B"
+          ],
+          [
+            "fomo-account",
+            "500.18M"
+          ],
+          [
+            "deployer",
+            "399.58K"
+          ]
+        ]
+      },
+      "children": []
+    },
+    "sep2": {
+      "type": "Separator",
+      "props": {
+        "orientation": "horizontal"
+      },
+      "children": []
+    },
+    "growth_stack": {
+      "type": "Stack",
+      "props": {
+        "direction": "horizontal",
+        "gap": "sm"
+      },
+      "children": [
+        "growth_7d",
+        "growth_30d"
+      ]
+    },
+    "growth_7d": {
+      "type": "Badge",
+      "props": {
+        "text": "7d building",
+        "variant": "outline"
+      },
+      "children": []
+    },
+    "growth_30d": {
+      "type": "Badge",
+      "props": {
+        "text": "30d building",
+        "variant": "outline"
+      },
+      "children": []
+    },
+    "sep3": {
+      "type": "Separator",
+      "props": {
+        "orientation": "horizontal"
+      },
+      "children": []
+    },
+    "fomo_alert": {
+      "type": "Alert",
+      "props": {
+        "title": "Fomo wallet newly tracked",
+        "message": "+500.18M vs earlier snapshot today is the added wallet, not a buy.",
+        "type": "info"
+      },
+      "children": []
+    },
+    "sep4": {
+      "type": "Separator",
+      "props": {
+        "orientation": "horizontal"
+      },
+      "children": []
+    },
+    "sources": {
+      "type": "Text",
+      "props": {
+        "text": "Balances: public RPC. Supply: GeckoTerminal. Growth: own snapshots. 2026-12-15",
+        "variant": "caption"
+      },
+      "children": []
+    }
+  }
+}
