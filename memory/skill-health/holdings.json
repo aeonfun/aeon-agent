@@ -1,10 +1,10 @@
 {
   "skill": "holdings",
-  "last_analyzed": "2026-12-15T22:14:04Z",
+  "last_analyzed": "2026-12-15T22:22:18Z",
   "quality_score": 3,
-  "assessment": "Delivers the core amount, % supply, and per-wallet balances with internally consistent figures and cited RPC/supply sources, but the requested 7d/30d growth is 'building' for lack of a snapshot in the window, so the growth part of the job is unfulfilled.",
+  "assessment": "Correct and verifiable: reports balance (20.90B, 20.90% of supply), wallet breakdown that sums to the total, no dollar value, and honestly labels 7d/30d as building with the last snapshot disclosed; the growth windows are unfilled, so the job is only partly delivered.",
   "flags": [],
-  "avg_score": 3.6,
+  "avg_score": 3.57,
   "history": [
     {
       "date": "2026-07-30",
@@ -98,6 +98,12 @@
       "date": "2026-12-15",
       "score": 3,
       "ts": "2026-12-15T22:14:04Z",
+      "harness": "claude"
+    },
+    {
+      "date": "2026-12-15",
+      "score": 3,
+      "ts": "2026-12-15T22:22:18Z",
       "harness": "claude"
     }
   ]
