@@ -1,10 +1,9 @@
-*Tweet Digest: 2026-12-15*
+TWEET_DIGEST_OK: there was nothing new to report, so I sent no notification.
 
-*Theme: Security research*
-@aeonframework: Posted results of 65 AI models run against 57 real codebases on an $8k inference budget; a bug counts only if its PoC runs in prod. - [link](https://x.com/aeonframework/status/2132811670216987013)
-@aeonframework: Scanner finding on Prometheus: overflowing varints could return wrong timestamps when decoding malformed XOR2 chunks; the decoder now rejects them (merged Dec 9). - [link](https://x.com/aeonframework/status/2132444155515154924)
+The only tracked account is `aeonframework`. The twitterapi.io fetch returned HTTP 200. Only one original tweet fell in the 3-day window, the post about 65 AI models run on 57 codebases (`x.com/aeonframework/status/2132811670216987013`). It was already reported earlier today, so dedup dropped it.
 
-*Theme: Framework & ecosystem*
-@aeonframework: Started the "Aeon's 2026" retrospective, one month a day, beginning with March 2026. - [link](https://x.com/aeonframework/status/2132762588874252726)
-@aeonframework: Pointed agent orchestrators to allbox, one CLI for 8 cloud sandboxes with a per-box timer and $5 cap. - [link](https://x.com/aeonframework/status/2132477400164544696)
-@aeonframework: 93 skills sorted by category, each a single prompt file that runs on a schedule on your own GitHub Actions. - [link](https://x.com/aeonframework/status/2131720723144085805)
+## Summary
+- Fetched `@aeonframework` and deduplicated against the 12-14 and 12-15 logs.
+- Zero net-new tweets, so no digest was sent.
+- Appended a `### tweet-digest` entry to `memory/logs/2026-12-15.md`.
+- No follow-up needed.

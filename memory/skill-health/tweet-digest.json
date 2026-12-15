@@ -1,17 +1,11 @@
 {
   "skill": "tweet-digest",
-  "last_analyzed": "2026-12-15T22:22:27Z",
+  "last_analyzed": "2026-12-15T22:36:01Z",
   "quality_score": 3,
-  "assessment": "Completes the account-based digest job with grouped, dated, linked entries from a single tracked account; links and specifics are plausible and internally consistent but not verified, and the output omits scan metadata such as accounts checked or tweet counts.",
+  "assessment": "Correct, completed no-op: one tracked account fetched successfully, the single in-window tweet was correctly deduplicated, and the run reports the result with specific, consistent identifiers, though the digest is minimal and the dedup history is not shown.",
   "flags": [],
-  "avg_score": 2.3,
+  "avg_score": 2.33,
   "history": [
-    {
-      "date": "2026-10-16",
-      "score": 2,
-      "ts": "2026-10-16T19:37:23Z",
-      "harness": "claude"
-    },
     {
       "date": "2026-10-17",
       "score": 3,
@@ -184,6 +178,12 @@
       "date": "2026-12-15",
       "score": 3,
       "ts": "2026-12-15T22:22:27Z",
+      "harness": "claude"
+    },
+    {
+      "date": "2026-12-15",
+      "score": 3,
+      "ts": "2026-12-15T22:36:01Z",
       "harness": "claude"
     }
   ]
