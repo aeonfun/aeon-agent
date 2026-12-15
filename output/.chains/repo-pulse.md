@@ -1,19 +1,56 @@
-I skipped this repo-pulse run because `memory/logs/2026-12-15.md` already has a full pulse from earlier today. That earlier run covered all 4 watched repos and sent one stacked notification. Re-running would resend nearly the same 7-day window, and CLAUDE.md says not to re-report the same signal. I made no API calls and sent no notification.
+ℹ️ Repo Pulse 2026-12-15
 
-Results from that earlier pulse:
+*Repo Pulse - 2026-12-15* - [ACTIVE]
 
-| Repo | Stars | Forks | Releases | Verdict |
+| Repo | Stars | Forks | Rel | Verdict |
 |---|---|---|---|---|
-| diel-cloud | 807 (+6) | 341 (+9) | +1 (v0.2.0) | STEADY |
-| minitor | 23 (—) | 6 (—) | — | QUIET |
-| opendia | 1950 (+5) | 158 (+1) | — | STEADY |
-| soul.md | 736 (+11) | 78 (+1) | — | ACTIVE |
+| diel-cloud | 807 (+6) | 341 (+8) | +1 | STEADY |
+| soul.md | 736 (+11) | 78 (+1) | - | ACTIVE |
+| opendia | 1950 (+5) | 158 (+1) | - | STEADY |
+| minitor | 23 (-) | 6 (-) | - | QUIET |
 
-- **Truncated window:** the diel-cloud events window was truncated, so its counts may be incomplete.
-- **Baseline:** the verdicts used the default `avg4w=7`, because there is no per-repo history under the current repo names.
-- **Possible farming:** Perficity forked diel-cloud and soul.md, and starred or forked three repos on 12-12.
+**aeonfun/soul.md** - ACTIVE (11 > 1.5 × avg4w 7; no weekly baseline logged, default used)
+Notable new stargazers (enriched 8 of 11):
+github.com/jaot92 - Jose Ortiz · 📍 Puerto Rico · 121 repos
+github.com/TylrDn - Taylor Dean · 📍 Virginia · 73 repos · 17 followers
+  "Electrical Engineer turned Software Engineer"
+github.com/ArikRahman - Arik · 93 repos · 22 followers
+github.com/Dimethyltree - 37 repos
+Other new stargazers:
+github.com/georgiemiller49-lab | github.com/n9flex | github.com/rubydotexe | github.com/rodolfolguin | github.com/Perficity | github.com/logic-spirals | github.com/prynix
+New forks:
+github.com/Perficity - 195 repos
 
-## Summary
-- I added a short "repo-pulse (re-run 22:13Z)" entry to `memory/logs/2026-12-15.md` noting the dedup skip.
-- No other files changed, and no notification went out.
-- No follow-up is needed. The next scheduled weekly run will produce a fresh pulse.
+**aeonfun/diel-cloud** - STEADY (v0.2.0 published 12-14)
+Notable new stargazers (enriched 4 of 6):
+github.com/julibuilds - Julian · 956 repos
+  "Fullstack Developer | AI | Web3"
+github.com/YiftahCooper - Yiftah · 25 repos
+Other new stargazers:
+github.com/CloudBranch | github.com/kai-in-ai | github.com/Perficity | github.com/logic-spirals
+New forks (8):
+github.com/enclaus - Enclaus · 🌐 enclaus.dev · 🐦 @EnclausPrivate · 7 repos
+  "The private task market for AI agents. Sealed in, proven out. Built on Robinhood Chain."
+github.com/KhadeerBasha1232 - SHAIK KHADEER BASHA · 📍 India · 🏢 Wantik Technologies · 96 repos · 🌐 khadeerbasha.in
+  "Full Stack & Applied AI Developer · open-source contributor"
+github.com/binyangzhu000-sudo - nb213 · 947 repos · 25 followers
+github.com/pdonohoe02 - 711 repos
+github.com/Perficity - 195 repos
+github.com/ClearWayBiblicalStudies - 4 repos
+github.com/mbuyisileh-oss | github.com/joodjameal-ship-it | github.com/clausssy - 1 repo each, no profile info
+New releases:
+v0.2.0
+
+**aeonfun/opendia** - STEADY
+Notable new stargazers (enriched 3 of 5):
+github.com/l2D - 94 repos · 39 followers
+  "No learn, No gain 🌱"
+Other new stargazers:
+github.com/alinhle | github.com/Libsod | github.com/YosuRiadey | github.com/vjkancherla
+New forks:
+github.com/KhadeerBasha1232 - SHAIK KHADEER BASHA · 📍 India · 🏢 Wantik Technologies · 96 repos
+  "Full Stack & Applied AI Developer · open-source contributor"
+
+Flag: Perficity (195 repos, no profile) starred and forked diel-cloud and soul.md within minutes on 12-12, and several diel-cloud forkers have bulk-repo or empty accounts - treat the fork delta as unverified organic growth.
+
+Source: events · minitor QUIET (no activity)
