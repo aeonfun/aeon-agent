@@ -1,10 +1,12 @@
 {
   "skill": "changelog",
-  "last_analyzed": "2026-11-09T10:18:03Z",
+  "last_analyzed": "2026-12-15T21:59:22Z",
   "quality_score": 3,
-  "assessment": "Completes the changelog job with specific, checkable references (draft PR #742, branch, 20 PRs, named highlight PRs), but the changelog text itself isn't in the output, and the website build is explicitly unverified.",
-  "flags": [],
-  "avg_score": 3.29,
+  "assessment": "Task completed with an article and notification, but the headline counts (2 breaking, 4 changed, 5 security) don't reconcile with the bullets shown, and the article itself wasn't provided to verify them.",
+  "flags": [
+    "low_quality"
+  ],
+  "avg_score": 3.28,
   "history": [
     {
       "date": "2026-07-27",
@@ -84,6 +86,12 @@
       "date": "2026-11-09",
       "score": 3,
       "ts": "2026-11-09T10:18:03Z",
+      "harness": "claude"
+    },
+    {
+      "date": "2026-12-15",
+      "score": 3,
+      "ts": "2026-12-15T21:59:22Z",
       "harness": "claude"
     }
   ]

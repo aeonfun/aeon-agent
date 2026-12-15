@@ -1,0 +1,149 @@
+{
+  "root": "card",
+  "state": {},
+  "elements": {
+    "card": {
+      "type": "Card",
+      "props": {
+        "title": "Changelog - Week of 2026-12-15"
+      },
+      "children": [
+        "summary",
+        "statsGrid",
+        "breakingAlert",
+        "sepA",
+        "topHeading",
+        "top1",
+        "top2",
+        "sepB",
+        "fullNote"
+      ]
+    },
+    "summary": {
+      "type": "Text",
+      "props": {
+        "text": "4 repos: 18 user-facing changes (2 breaking, 6 added, 1 fixed, 5 security).",
+        "variant": "body"
+      },
+      "children": []
+    },
+    "statsGrid": {
+      "type": "Grid",
+      "props": {
+        "columns": 3,
+        "gap": "md"
+      },
+      "children": [
+        "statRepos",
+        "statChanges",
+        "statBreaking",
+        "statAdded",
+        "statFixed",
+        "statSecurity"
+      ]
+    },
+    "statRepos": {
+      "type": "Stat",
+      "props": {
+        "label": "Repos",
+        "value": "4"
+      },
+      "children": []
+    },
+    "statChanges": {
+      "type": "Stat",
+      "props": {
+        "label": "User-facing changes",
+        "value": "18"
+      },
+      "children": []
+    },
+    "statBreaking": {
+      "type": "Stat",
+      "props": {
+        "label": "Breaking",
+        "value": "2"
+      },
+      "children": []
+    },
+    "statAdded": {
+      "type": "Stat",
+      "props": {
+        "label": "Added",
+        "value": "6"
+      },
+      "children": []
+    },
+    "statFixed": {
+      "type": "Stat",
+      "props": {
+        "label": "Fixed",
+        "value": "1"
+      },
+      "children": []
+    },
+    "statSecurity": {
+      "type": "Stat",
+      "props": {
+        "label": "Security",
+        "value": "5"
+      },
+      "children": []
+    },
+    "breakingAlert": {
+      "type": "Alert",
+      "props": {
+        "title": "Breaking changes",
+        "message": "2 breaking changes this week.",
+        "type": "warning"
+      },
+      "children": []
+    },
+    "sepA": {
+      "type": "Separator",
+      "props": {
+        "orientation": "horizontal"
+      },
+      "children": []
+    },
+    "topHeading": {
+      "type": "Heading",
+      "props": {
+        "text": "Top",
+        "level": "h3"
+      },
+      "children": []
+    },
+    "top1": {
+      "type": "Text",
+      "props": {
+        "text": "Aeon renamed to Diel Cloud (old names still read via a bridge).",
+        "variant": "body"
+      },
+      "children": []
+    },
+    "top2": {
+      "type": "Text",
+      "props": {
+        "text": "Qwen Code CLI is the eleventh harness.",
+        "variant": "body"
+      },
+      "children": []
+    },
+    "sepB": {
+      "type": "Separator",
+      "props": {
+        "orientation": "horizontal"
+      },
+      "children": []
+    },
+    "fullNote": {
+      "type": "Text",
+      "props": {
+        "text": "Full: output/articles/changelog-2026-12-15.md",
+        "variant": "caption"
+      },
+      "children": []
+    }
+  }
+}

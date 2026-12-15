@@ -1,4 +1,2 @@
-*Changelog (push-to) - 2026-11-09*
-aeonfun/aeon -> aeonfun/aeon-website
-20 new PRs -> changelog entry "ICP skill packs, trace-driven reliability fixes"
-https://github.com/aeonfun/aeon-website/pull/742
+*Changelog - Week of 2026-12-15*
+4 repos: 18 user-facing changes (2 breaking, 6 added, 1 fixed, 5 security). Top: Aeon renamed to Diel Cloud (old names still read via a bridge); Qwen Code CLI is the eleventh harness. Full: output/articles/changelog-2026-12-15.md
