@@ -1,0 +1,192 @@
+{
+  "root": "card",
+  "state": {},
+  "elements": {
+    "card": {
+      "type": "Card",
+      "props": {
+        "title": "diel cloud shiplog ⭐ nov 9 → dec 15"
+      },
+      "children": [
+        "intro",
+        "sep1",
+        "bytesHeading",
+        "bytesStack",
+        "sep2",
+        "tractionHeading",
+        "tractionGrid",
+        "sep3",
+        "articleLink",
+        "starLine"
+      ]
+    },
+    "intro": {
+      "type": "Text",
+      "props": {
+        "text": "aeon is now diel cloud. rename landed across every repo in one day. v0.2.0 is out.",
+        "variant": "lead"
+      },
+      "children": []
+    },
+    "sep1": {
+      "type": "Separator",
+      "props": {
+        "orientation": "horizontal"
+      },
+      "children": []
+    },
+    "bytesHeading": {
+      "type": "Heading",
+      "props": {
+        "text": "the bytes",
+        "level": "h3"
+      },
+      "children": []
+    },
+    "bytesStack": {
+      "type": "Stack",
+      "props": {
+        "direction": "vertical",
+        "gap": "sm"
+      },
+      "children": [
+        "byte1",
+        "byte2",
+        "byte3",
+        "byte4",
+        "byte5"
+      ]
+    },
+    "byte1": {
+      "type": "Text",
+      "props": {
+        "text": "rename: update engine, workflows, harness adapter, CLI, MCP server, docs, all swept. @aeonframework",
+        "variant": "body"
+      },
+      "children": []
+    },
+    "byte2": {
+      "type": "Text",
+      "props": {
+        "text": "qwen code CLI is the 11th harness. `QWEN_API_KEY` & go",
+        "variant": "body"
+      },
+      "children": []
+    },
+    "byte3": {
+      "type": "Text",
+      "props": {
+        "text": "security: CodeQL alerts cleared in diel-cloud, MiroShark, opendia, minitor, soul.md. least-privilege tokens on CI. @miroshark_ 🦈",
+        "variant": "body"
+      },
+      "children": []
+    },
+    "byte4": {
+      "type": "Text",
+      "props": {
+        "text": "research: py-shiny CVE-2026-123728, OpenCart, music-assistant, Prometheus varint bug",
+        "variant": "body"
+      },
+      "children": []
+    },
+    "byte5": {
+      "type": "Text",
+      "props": {
+        "text": "allbox: one CLI, 8 cloud sandboxes. rent a big box for minutes, throw it away",
+        "variant": "body"
+      },
+      "children": []
+    },
+    "sep2": {
+      "type": "Separator",
+      "props": {
+        "orientation": "horizontal"
+      },
+      "children": []
+    },
+    "tractionHeading": {
+      "type": "Heading",
+      "props": {
+        "text": "traction",
+        "level": "h3"
+      },
+      "children": []
+    },
+    "tractionGrid": {
+      "type": "Grid",
+      "props": {
+        "columns": 2,
+        "gap": "md"
+      },
+      "children": [
+        "statDiel",
+        "statSoul",
+        "statMiro",
+        "statOpendia"
+      ]
+    },
+    "statDiel": {
+      "type": "Stat",
+      "props": {
+        "label": "diel-cloud",
+        "value": "807 ⭐",
+        "delta": "+18 since 11-09",
+        "trend": "up"
+      },
+      "children": []
+    },
+    "statSoul": {
+      "type": "Stat",
+      "props": {
+        "label": "soul.md",
+        "value": "736 ⭐",
+        "delta": "+33 since 11-09",
+        "trend": "up"
+      },
+      "children": []
+    },
+    "statMiro": {
+      "type": "Stat",
+      "props": {
+        "label": "MiroShark 🦈",
+        "value": "1505 ⭐",
+        "delta": "+16 since 11-09",
+        "trend": "up"
+      },
+      "children": []
+    },
+    "statOpendia": {
+      "type": "Stat",
+      "props": {
+        "label": "opendia",
+        "value": "1950 ⭐",
+        "delta": "+17 since 11-09",
+        "trend": "up"
+      },
+      "children": []
+    },
+    "sep3": {
+      "type": "Separator",
+      "props": {
+        "orientation": "horizontal"
+      },
+      "children": []
+    },
+    "articleLink": {
+      "type": "Link",
+      "props": {
+        "label": "shiplog-2026-12-15.md",
+        "href": "https://github.com/aeonfun/diel-cloud-aeon/blob/main/output/articles/shiplog-2026-12-15.md"
+      },
+      "children": []
+    },
+    "starLine": {
+      "type": "Text",
+      "props": {
+        "text": "⭐",
+        "variant": "body"
+      },
+      "children": []
+    }
+  }
+}

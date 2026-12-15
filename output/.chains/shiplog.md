@@ -1,18 +1,21 @@
-aeon + miroshark shiplog ⭐🦈 oct 26 → nov 9
+diel cloud shiplog ⭐ nov 9 → dec 15
 
-two weeks. 23 merged PRs on aeon, 100+ across the stack. the bytes:
+aeon is now diel cloud. rename landed across every repo in one day. v0.2.0 is out.
 
-- canister-audit: IC Rust-canister security audits as a skill, plus an ICP monitoring + deploy-check pack @aeonframework
-- scheduler fix: catch-up window 12h → 23h so slow ticks stop dropping slots
-- token-movers: true 24h change from hourly candles, real sources cited
-- vuln-verify: Go harness + pinned-block fork proofs for EVM bugs (nimrod-quip & nimrod-audit)
-- pwn-bench: rejudged rarity board, full benchmark up front
-- accepted into NEAR AI RED @NEARProtocol
+the bytes:
+
+- rename: update engine, workflows, harness adapter, CLI, MCP server, docs, all swept. @aeonframework
+- qwen code CLI is the 11th harness. `QWEN_API_KEY` & go
+- security: CodeQL alerts cleared in diel-cloud, MiroShark, opendia, minitor, soul.md. least-privilege tokens on CI. @miroshark_ 🦈
+- research: py-shiny CVE-2026-123728, OpenCart, music-assistant, Prometheus varint bug
+- allbox: one CLI, 8 cloud sandboxes. rent a big box for minutes, throw it away
 
 traction:
-- aeon 789 ⭐ (+7) · soul.md 703 (+4)
-- MiroShark 1489 🦈 (+9)
-- listed in @BaseHubHB's Base Ecosystem Tier List (56.8k) + 4 recaps
+- diel-cloud 807 ⭐ (+18 since 11-09)
+- soul.md 736 ⭐ (+33)
+- MiroShark 1505 ⭐ (+16) 🦈
+- opendia 1950 ⭐ (+17)
 
 ⭐
-https://github.com/aeonfun/aeon-agent/blob/main/output/articles/shiplog-2026-11-09.md
+
+https://github.com/aeonfun/diel-cloud-aeon/blob/main/output/articles/shiplog-2026-12-15.md
