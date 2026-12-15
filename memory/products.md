@@ -11,10 +11,10 @@ One `##` block per product (format matches each skill's Config section).
 **scouts:** @buildonbase, @Base_Insights, @BaseHubHB, @PremierBase   <!-- ecosystem recap/ranking accounts the shiplog skill scans for product mentions (parity with aaeron) -->
 
 ## Aeon
-- repos: aeonfun/diel-cloud (public), aeonfun/aeon-website (private), aeonfun/aeon-agent (public, automation), MiroShark/miroshark-aeon (public, automation), aaronjmars/aeon-nur (private, automation), aaronjmars/aeon-vuln (private, automation), aaronjmars/aeon-serv (private, automation)
+- repos: aeonfun/diel-cloud (public), aeonfun/aeon-website (private), aeonfun/diel-cloud-aeon (public, automation), MiroShark/miroshark-aeon (public, automation), aaronjmars/aeon-nur (private, automation), aaronjmars/aeon-vuln (private, automation), aaronjmars/aeon-serv (private, automation)
 - handles: @aeonframework, @aaronjmars
-- terms: "Aeon", "aeon framework", "autonomous agent framework", "aaronjmars/aeon", "built on aeon"
-- surface: Multiply yourself ⭐ Give every idea its own swarm, 24/7. Outwork any company.
+- terms: "Aeon", "Diel Cloud", "aeonfun/diel-cloud", "aeon framework", "autonomous agent framework", "aaronjmars/aeon", "built on aeon"
+- surface: Diel Cloud: AI agents that ship PRs, find bugs and write your reports, 24/7.
 
 ## Miroshark
 - repos: MiroShark/MiroShark (public), MiroShark/miroshark-x402 (private), MiroShark/miroshark-website (private), MiroShark/miroshark-bench (private)

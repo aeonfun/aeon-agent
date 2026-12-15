@@ -28,7 +28,7 @@ v0.1.0 released 2026-07-10. docs-sync (changelog push-to) last ran 10-12 (aeon-w
 ## repo-pulse (10-12, complete window)
 aeon 771★/280 forks (+6/+3); soul.md 688★/75; opendia 1927★/161 (-2 forks); minitor 17★/4. All STEADY. Truncation risk remains (see lessons).
 
-## aeon-agent fork sync (aeon-update)
+## diel-cloud-aeon fork sync (diel-cloud-update)
 Baseline `df013db` after PR #259 (10-12, 27 commits, 184 files). PR #268 (10-17, `df013db..3a747cd`, 42 commits, 90 files applied, 29 pending conflicts incl. 12 ci-*.yml runs-on overrides; new skill `anatomy` held back - generators/eyebrow can't run headless) is open/unmerged as far as logs show. Earlier conflicts carried: `.github/README.md`, `.github/workflows/aeon.yml` (ships apt-hang + snapshot fixes - hand-merge worth it), `CHANGELOG.md`, `llms.txt`, `docs/examples/README.md`, `docs/skill-packs.md`, `skills/shiplog/SKILL.md`. Catalog 91 skills.
 
 ## Working tree anomaly
