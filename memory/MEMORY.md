@@ -13,7 +13,7 @@ type: Index
 |-------|----------|-------|
 | AEON  | 0xbf8e8f0e8866a7052f948c16508644347c57aba3 | base |
 
-`token-report` reads this table. Latest 12-15: price 0.00002546, 24h +7.2%, 7d +15.0%, 30d +54.4%, RALLYING (was 0.00001998 on 11-08). Holdings 12-15: 20.90% of supply. [source: logs/2026-12-15#token-report]
+`token-report` reads this table. Latest 12-15 (22:13Z): price 0.00002692, 24h +13.4%, 7d +23.3%, 30d +65.4%, RALLYING (was 0.00001998 on 11-08). Holdings 12-15: 20.90% of supply. [source: logs/2026-12-15#token-report]
 
 ## Watched Repos
 See `memory/watched-repos.md` - `aeonfun/diel-cloud`, `aeonfun/diel-cloud-aeon`, `aeonfun/minitor`.
@@ -64,7 +64,7 @@ Detail: `memory/topics/priorities.md`.
 - **Health-issue auto-close:** 9/9 skills green, but 9 stale `health: <skill>` GitHub issues (#230–#272) still open — close manually or fix auto-close. [source: logs/2026-11-03#heartbeat]
 - **Fleet recovered 12-15:** all scheduled skills (token-report, tweet-digest, changelog, holdings, repo-pulse, shiplog, memory-flush) succeeded again after a 11-13→12-14 gap with no logs (cause never found); heartbeat WATCH, monitor for relapse. [source: logs/2026-12-15#heartbeat]
 - **secured-watch:** disabled since ~10-01, no logged operator decision; fix `note` parser before re-enabling.
-- **diel-cloud-update:** 12-15 run applied 54 files from upstream `711e77f..ec30820` (qwen = 11th harness, CodeQL fixes) via PR #328 — review/merge; 2 conflicts pending (AGENTS.md deleted-locally, .github/README.md customized). Earlier 12-14 push was rejected for missing `workflows` token permission. [source: logs/2026-12-15#diel-cloud-update]
+- **diel-cloud-update:** PR #328 (54 files, upstream `711e77f..ec30820`, qwen 11th harness) merged 12-15 22:03Z; 2 conflicts pending (AGENTS.md, .github/README.md). Old `aeon-update` cron-state success is false (branch 404). [source: logs/2026-12-15#heartbeat]
 - **aeon:** 12-15: diel-cloud 807★ (+18 since 11-09, 6 this wk, avg≈7), 341 forks, v0.2.0 released; soul.md 736★, opendia 1950★. Possible star/fork farming: Perficity (12-12), earlier DarcosNetwork, Oniolove. [source: logs/2026-12-15#repo-pulse]
 - **minitor:** 23★/6 forks, QUIET; remaining manifest.ts/ci.yml and README Deploy section (MED). [source: logs/2026-12-15#repo-pulse]
 - Re-enable `fetch-tweets`, `tweet-allocator` only on organic signal.

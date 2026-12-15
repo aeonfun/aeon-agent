@@ -1,0 +1,289 @@
+{
+  "root": "card",
+  "state": {},
+  "elements": {
+    "card": {
+      "type": "Card",
+      "props": {
+        "title": "Memory flush 2026-12-15",
+        "description": "Skill: memory-flush"
+      },
+      "children": [
+        "info_text",
+        "h_main",
+        "window",
+        "sep1",
+        "h_updated",
+        "updated",
+        "sep2",
+        "token_stack",
+        "sep3",
+        "h_fleet",
+        "fleet",
+        "sep4",
+        "h_open",
+        "alert_wt",
+        "open_health",
+        "open_secured",
+        "sep5",
+        "h_pruned",
+        "pruned",
+        "sep6",
+        "h_size",
+        "size_alert"
+      ]
+    },
+    "info_text": {
+      "type": "Text",
+      "props": {
+        "text": "ℹ️ Memory flush",
+        "variant": "lead"
+      },
+      "children": []
+    },
+    "h_main": {
+      "type": "Heading",
+      "props": {
+        "text": "Memory flush 2026-12-15",
+        "level": "h2"
+      },
+      "children": []
+    },
+    "window": {
+      "type": "Text",
+      "props": {
+        "text": "Window: 12-15 only (watermark 12-15). Forced re-run, since the earlier report was never delivered.",
+        "variant": "body"
+      },
+      "children": []
+    },
+    "sep1": {
+      "type": "Separator",
+      "props": {
+        "orientation": "horizontal"
+      },
+      "children": []
+    },
+    "h_updated": {
+      "type": "Heading",
+      "props": {
+        "text": "Updated",
+        "level": "h3"
+      },
+      "children": []
+    },
+    "updated": {
+      "type": "Text",
+      "props": {
+        "text": "diel-cloud-update sync PR #328 is merged (22:03Z). The 2 conflicts are still pending (AGENTS.md, .github/README.md). The aeon-update cron-state \"success\" is false, because its branch 404s on the remote.",
+        "variant": "body"
+      },
+      "children": []
+    },
+    "sep2": {
+      "type": "Separator",
+      "props": {
+        "orientation": "horizontal"
+      },
+      "children": []
+    },
+    "token_stack": {
+      "type": "Stack",
+      "props": {
+        "direction": "vertical",
+        "gap": "md"
+      },
+      "children": [
+        "h_token",
+        "grid_token",
+        "badge_rally"
+      ]
+    },
+    "h_token": {
+      "type": "Heading",
+      "props": {
+        "text": "Token: $AEON",
+        "level": "h3"
+      },
+      "children": []
+    },
+    "grid_token": {
+      "type": "Grid",
+      "props": {
+        "columns": 5,
+        "gap": "md"
+      },
+      "children": [
+        "stat_price",
+        "stat_24h",
+        "stat_7d",
+        "stat_30d",
+        "stat_holdings"
+      ]
+    },
+    "stat_price": {
+      "type": "Stat",
+      "props": {
+        "label": "$AEON price",
+        "value": "0.00002692"
+      },
+      "children": []
+    },
+    "stat_24h": {
+      "type": "Stat",
+      "props": {
+        "label": "24h",
+        "value": "+13.4%",
+        "delta": "+13.4%",
+        "trend": "up"
+      },
+      "children": []
+    },
+    "stat_7d": {
+      "type": "Stat",
+      "props": {
+        "label": "7d",
+        "value": "+23.3%",
+        "delta": "+23.3%",
+        "trend": "up"
+      },
+      "children": []
+    },
+    "stat_30d": {
+      "type": "Stat",
+      "props": {
+        "label": "30d",
+        "value": "+65.4%",
+        "delta": "+65.4%",
+        "trend": "up"
+      },
+      "children": []
+    },
+    "stat_holdings": {
+      "type": "Stat",
+      "props": {
+        "label": "Holdings",
+        "value": "20.90% of supply"
+      },
+      "children": []
+    },
+    "badge_rally": {
+      "type": "Badge",
+      "props": {
+        "text": "RALLYING",
+        "variant": "default"
+      },
+      "children": []
+    },
+    "sep3": {
+      "type": "Separator",
+      "props": {
+        "orientation": "horizontal"
+      },
+      "children": []
+    },
+    "h_fleet": {
+      "type": "Heading",
+      "props": {
+        "text": "Fleet",
+        "level": "h3"
+      },
+      "children": []
+    },
+    "fleet": {
+      "type": "Text",
+      "props": {
+        "text": "Every scheduled skill succeeded again on 12-15 after the 11-13 to 12-14 gap. The cause was never found, so keep watching for a relapse.",
+        "variant": "body"
+      },
+      "children": []
+    },
+    "sep4": {
+      "type": "Separator",
+      "props": {
+        "orientation": "horizontal"
+      },
+      "children": []
+    },
+    "h_open": {
+      "type": "Heading",
+      "props": {
+        "text": "Open items",
+        "level": "h3"
+      },
+      "children": []
+    },
+    "alert_wt": {
+      "type": "Alert",
+      "props": {
+        "title": "Working-tree anomaly (120+ days)",
+        "message": "AGENTS.md deleted, 3 untracked helper scripts.",
+        "type": "warning"
+      },
+      "children": []
+    },
+    "open_health": {
+      "type": "Text",
+      "props": {
+        "text": "9 stale health issues.",
+        "variant": "body"
+      },
+      "children": []
+    },
+    "open_secured": {
+      "type": "Text",
+      "props": {
+        "text": "Secured-watch still disabled.",
+        "variant": "body"
+      },
+      "children": []
+    },
+    "sep5": {
+      "type": "Separator",
+      "props": {
+        "orientation": "horizontal"
+      },
+      "children": []
+    },
+    "h_pruned": {
+      "type": "Heading",
+      "props": {
+        "text": "Pruned",
+        "level": "h3"
+      },
+      "children": []
+    },
+    "pruned": {
+      "type": "Text",
+      "props": {
+        "text": "The over-300-char priority line was shortened. There are no open improve: PRs and nothing was archived.",
+        "variant": "body"
+      },
+      "children": []
+    },
+    "sep6": {
+      "type": "Separator",
+      "props": {
+        "orientation": "horizontal"
+      },
+      "children": []
+    },
+    "h_size": {
+      "type": "Heading",
+      "props": {
+        "text": "Size",
+        "level": "h3"
+      },
+      "children": []
+    },
+    "size_alert": {
+      "type": "Alert",
+      "props": {
+        "title": "MEMORY.md size",
+        "message": "MEMORY.md is within the byte budget but over the ~50-line guide (71 lines).",
+        "type": "info"
+      },
+      "children": []
+    }
+  }
+}
