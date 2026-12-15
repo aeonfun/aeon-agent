@@ -1,17 +1,11 @@
 {
   "skill": "tweet-digest",
-  "last_analyzed": "2026-12-15T22:14:22Z",
+  "last_analyzed": "2026-12-15T22:22:27Z",
   "quality_score": 3,
-  "assessment": "Completed a legitimate no-op digest run: HTTP 200 fetch, dedup against the earlier run, and no net-new items worth reporting, with no invented tweet content, though it gives little tweet-level detail.",
+  "assessment": "Completes the account-based digest job with grouped, dated, linked entries from a single tracked account; links and specifics are plausible and internally consistent but not verified, and the output omits scan metadata such as accounts checked or tweet counts.",
   "flags": [],
-  "avg_score": 2.27,
+  "avg_score": 2.3,
   "history": [
-    {
-      "date": "2026-10-15",
-      "score": 2,
-      "ts": "2026-10-15T17:03:30Z",
-      "harness": "claude"
-    },
     {
       "date": "2026-10-16",
       "score": 2,
@@ -184,6 +178,12 @@
       "date": "2026-12-15",
       "score": 3,
       "ts": "2026-12-15T22:14:22Z",
+      "harness": "claude"
+    },
+    {
+      "date": "2026-12-15",
+      "score": 3,
+      "ts": "2026-12-15T22:22:27Z",
       "harness": "claude"
     }
   ]
