@@ -1,12 +1,32 @@
 {
-  "baseline_sha": "711e77f8947f15682f4726dd635792acaa6058f2",
+  "baseline_sha": "ec30820d9e9cad499d17618e5d5b5e33cb0137b3",
   "upstream": "aeonfun/diel-cloud",
-  "last_run": "2026-12-14",
-  "last_pr": null,
+  "last_run": "2026-12-15",
+  "last_pr": "https://github.com/aeonfun/diel-cloud-aeon/pull/328",
   "applied": {
-    "note": "full rsync-style migration to canon 711e77f (manual, 2026-12-14)"
+    "added": 3,
+    "updated": 49,
+    "merged": 2,
+    "deleted": 0
   },
-  "pending_conflicts": [],
+  "pending_conflicts": [
+    {
+      "path": ".github/README.md",
+      "reason": "operator-customized",
+      "upstream_commits": [
+        "56cc3a3",
+        "f00d7e0",
+        "f9e86dd"
+      ]
+    },
+    {
+      "path": "AGENTS.md",
+      "reason": "deleted-locally",
+      "upstream_commits": [
+        "56cc3a3"
+      ]
+    }
+  ],
   "keep_local": [
     "CHANGELOG.md"
   ]

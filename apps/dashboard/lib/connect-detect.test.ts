@@ -1,7 +1,7 @@
 import { describe, it } from "node:test";
 import { strict as assert } from "node:assert";
 import { execFileSync } from "node:child_process";
-import { mkdtempSync, mkdirSync, writeFileSync, symlinkSync } from "node:fs";
+import { mkdtempSync, mkdirSync, readFileSync, writeFileSync, symlinkSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { gzipSync, gunzipSync } from "node:zlib";
@@ -99,6 +99,8 @@ describe("detectPaste: keys by prefix (from the manifest)", () => {
     ["plainkey123", "vibe", "MISTRAL_API_KEY", "Mistral API key"],
     ["plainkey123", "cursor", "CURSOR_API_KEY", "Cursor API key"],
     ["plainkey123", "droid", "FACTORY_API_KEY", "Factory API key"],
+    // Token Plan keys start sk-sp-: the longer prefix beats kimi's sk-.
+    ["sk-sp-abc", "qwen", "QWEN_API_KEY", "Qwen Token Plan API key"],
     ["plainkey123", "fx", "AI_GATEWAY_API_KEY", "Vercel AI Gateway key"],
   ];
   for (const [key, harness, secret, label] of cases) {
@@ -150,7 +152,8 @@ describe("detectPaste: keys by prefix (from the manifest)", () => {
       !acceptsOpenRouter("cursor") &&
         !acceptsOpenRouter("fx") &&
         !acceptsOpenRouter("grok") &&
-        !acceptsOpenRouter("droid"),
+        !acceptsOpenRouter("droid") &&
+        !acceptsOpenRouter("qwen"),
     );
     assert.equal(new Set(PROVIDER_OPTIONS.map(p => p.secret)).size, PROVIDER_OPTIONS.length);
   });
@@ -210,8 +213,7 @@ describe("login captures", () => {
       // The runner's own restore (`base64 -d | tar xzf - -C $HOME`) reads it back intact.
       const home = mkdtempSync(join(tmpdir(), "diel-cloud-restore-"));
       execFileSync("sh", ["-c", 'printf "%s" "$1" | base64 -d | tar xzf - -C "$2"', "sh", value, home]);
-      for (const [rel, body] of Object.entries(files))
-        assert.equal(execFileSync("cat", [join(home, rel)]).toString(), body);
+      for (const [rel, body] of Object.entries(files)) assert.equal(readFileSync(join(home, rel), "utf8"), body);
     }
   });
 
