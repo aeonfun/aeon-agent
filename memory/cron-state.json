@@ -226,13 +226,13 @@
   },
   "holdings": {
     "last_status": "success",
-    "last_success": "2026-12-15T22:22:30Z",
-    "total_runs": 27,
-    "total_successes": 21,
+    "last_success": "2026-12-15T22:32:06Z",
+    "total_runs": 28,
+    "total_successes": 22,
     "total_failures": 6,
     "consecutive_failures": 0,
-    "success_rate": 0.78,
-    "last_quality_score": 3,
+    "success_rate": 0.79,
+    "last_quality_score": 4,
     "last_dispatch": "2026-11-09T10:15:48Z",
     "last_failed": "2026-10-19T19:16:59Z",
     "last_error": null
