@@ -13,7 +13,7 @@ type: Index
 |-------|----------|-------|
 | AEON  | 0xbf8e8f0e8866a7052f948c16508644347c57aba3 | base |
 
-`token-report` reads this table. Latest 11-08: price 0.00001998, 24h -1.5%, 7d +6.3%, 30d +1.8%, CONSOLIDATING (11-04 spike 0.00002469 +33.8%, then SLIDING 11-05/06). Holdings 11-02: 15.18% of supply. [source: logs/2026-11-08#token-report]
+`token-report` reads this table. Latest 12-15: price 0.00002546, 24h +7.2%, 7d +15.0%, 30d +54.4%, RALLYING (was 0.00001998 on 11-08). Holdings 12-15: 20.90% of supply. [source: logs/2026-12-15#token-report]
 
 ## Watched Repos
 See `memory/watched-repos.md` - `aeonfun/diel-cloud`, `aeonfun/diel-cloud-aeon`, `aeonfun/minitor`.
@@ -41,7 +41,7 @@ Older rows archived to `memory/topics/digests-history.md`.
 ## Skills Built
 | Skill | Date | Notes |
 |-------|------|-------|
-| holdings | 2026-07-30 | Daily treasury snapshot — AEON + MiroShark holdings via RPC. 10-12: 14.93% of supply |
+| holdings | 2026-07-30 | Daily treasury snapshot — AEON + MiroShark holdings via RPC. 12-15: 20.90% of supply [source: logs/2026-12-15#holdings] |
 
 ## Lessons Learned
 Detail: `memory/topics/lessons.md`; older: `memory/topics/lessons-history.md`.
@@ -62,10 +62,10 @@ Detail: `memory/topics/lessons.md`; older: `memory/topics/lessons-history.md`.
 Detail: `memory/topics/priorities.md`.
 - **Scratch-file git hygiene:** 268 tracked scratch files (102 in `output/.tmp-aeon-update/`) — needs skill-repair + `.gitignore`d scratch dirs.
 - **Health-issue auto-close:** 9/9 skills green, but 9 stale `health: <skill>` GitHub issues (#230–#272) still open — close manually or fix auto-close. [source: logs/2026-11-03#heartbeat]
-- **Fleet stale (P0):** no scheduled skill success since 11-13 (token-report, tweet-digest, changelog, holdings, repo-pulse, shiplog, memory-flush); no logs 11-14..12-13, cause unknown. Heartbeat recovered 12-14; status WATCH. [source: logs/2026-12-15#heartbeat]
+- **Fleet recovered 12-15:** all scheduled skills (token-report, tweet-digest, changelog, holdings, repo-pulse, shiplog, memory-flush) succeeded again after a 11-13→12-14 gap with no logs (cause never found); heartbeat WATCH, monitor for relapse. [source: logs/2026-12-15#heartbeat]
 - **secured-watch:** disabled since ~10-01, no logged operator decision; fix `note` parser before re-enabling.
-- **aeon-update:** 12-14 sync `5981e1c..b793479` (86 commits, big aeon→diel-cloud rename, 46 conflicts) built on branch `aeon-update/sync-b793479` but push rejected: token lacks `workflows` permission. Grant it or push manually, then open PR. [source: logs/2026-12-14#aeon-update]
-- **aeon:** 11-03: 787★ (+4 net/wk, avg≈7), 297 forks, soul.md 701★, opendia 1930★. Docs-sync 11-02 (aeon-website PR #719). Possible star-farming: DarcosNetwork, Oniolove (10-26). [source: logs/2026-11-03#repo-pulse]
-- **minitor:** 20★/4 forks, QUIET; remaining manifest.ts/ci.yml and README Deploy section (MED). [source: logs/2026-11-03#repo-pulse]
+- **diel-cloud-update:** 12-15 run applied 54 files from upstream `711e77f..ec30820` (qwen = 11th harness, CodeQL fixes) via PR #328 — review/merge; 2 conflicts pending (AGENTS.md deleted-locally, .github/README.md customized). Earlier 12-14 push was rejected for missing `workflows` token permission. [source: logs/2026-12-15#diel-cloud-update]
+- **aeon:** 12-15: diel-cloud 807★ (+18 since 11-09, 6 this wk, avg≈7), 341 forks, v0.2.0 released; soul.md 736★, opendia 1950★. Possible star/fork farming: Perficity (12-12), earlier DarcosNetwork, Oniolove. [source: logs/2026-12-15#repo-pulse]
+- **minitor:** 23★/6 forks, QUIET; remaining manifest.ts/ci.yml and README Deploy section (MED). [source: logs/2026-12-15#repo-pulse]
 - Re-enable `fetch-tweets`, `tweet-allocator` only on organic signal.
-- **Working-tree anomaly:** `AGENTS.md` deleted + `notify`/`notify-jsonrender`/`secretcurl` untracked since 08-18 (120+ days, still present 12-15) — needs restore/commit/gitignore decision.
+- **Working-tree anomaly:** `AGENTS.md` deleted + `notify`/`notify-jsonrender`/`secretcurl` untracked since 08-18 (120+ days, still present 12-15; blocks AGENTS.md merge in diel-cloud-update) — needs restore/commit/gitignore decision. [source: logs/2026-12-15#diel-cloud-update]
