@@ -1,10 +1,10 @@
 {
   "skill": "shiplog",
-  "last_analyzed": "2026-12-15T22:14:14Z",
-  "quality_score": 4,
-  "assessment": "Substantive, well-structured digest with specific PR numbers, star deltas, and X links, and it discloses its own truncation and unfetched sources; it loses a point for drifting into security/cross-ecosystem coverage outside the framework lane and for hype-leaning copy like 'few realize'.",
+  "last_analyzed": "2026-12-15T22:22:14Z",
+  "quality_score": 3,
+  "assessment": "Substantive, well-structured shiplog with honest gaps (page-limited counts, unrefetched repos, agent downtime) and sourced PRs, stars, and X posts. It loses points for public copy that overclaims beyond the article: 'fixed upstream' for the Prometheus bug, 'CI tokens read-only' where the article says least-privilege, and 'one day' for a multi-day rename sweep.",
   "flags": [],
-  "avg_score": 3.81,
+  "avg_score": 3.78,
   "history": [
     {
       "date": "2026-06-15",
@@ -120,6 +120,12 @@
       "date": "2026-12-15",
       "score": 4,
       "ts": "2026-12-15T22:14:14Z",
+      "harness": "claude"
+    },
+    {
+      "date": "2026-12-15",
+      "score": 3,
+      "ts": "2026-12-15T22:22:14Z",
       "harness": "claude"
     }
   ]

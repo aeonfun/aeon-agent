@@ -1,12 +1,25 @@
-**Status: SHIPLOG_NOTHING_NEW**
+ℹ️ diel cloud shiplog
 
-Shiplog already ran today at 21:58Z (SHIPLOG_OK, covering 2026-11-09 → 2026-12-15). This re-run's window was only 15 minutes, so there was nothing new to report.
+diel cloud shiplog ⭐ nov 9 → dec 15
 
-- **Flagship commits:** `aeonfun/diel-cloud` has 0 commits since 21:58:30Z.
-- **PRs:** a search for PRs by `aeonframework` created today returned none. I used that handle as the operator without running `gh api user`, so PRs under a different login would be missed.
-- **Skipped:** I didn't run the star-delta check or the X and ecosystem sweeps, because the window was empty. No article was written and no notification was sent. Today's earlier article, `output/articles/shiplog-2026-12-15.md`, is untouched.
+aeon is now diel cloud. rename landed across every repo in one day. v0.2.0 is out.
 
-## Summary
-- Updated `memory/state/shiplog-last.json`: `last_run_at` is now 2026-12-15T22:13:51Z, and the window start is 21:58:30Z.
-- Appended a `### shiplog (re-run 22:13Z)` entry to `memory/logs/2026-12-15.md`.
-- No follow-up needed. The next scheduled run will cover from 22:13Z.
+the bytes:
+
+- rename: update engine, workflows, harness adapter, CLI, MCP server, docs, all swept. @aeonframework
+- qwen code CLI is the 11th harness. `QWEN_API_KEY` & go
+- security: CodeQL alerts cleared in diel-cloud, MiroShark, opendia, minitor, soul.md. least-privilege tokens on CI. @miroshark_ 🦈
+- research: py-shiny CVE-2026-123728, OpenCart, music-assistant, Prometheus varint bug
+- allbox: one CLI, 8 cloud sandboxes. rent a big box for minutes, throw it away
+
+traction:
+- diel-cloud 807 ⭐ (+18 since 11-09)
+- soul.md 736 ⭐ (+33)
+- MiroShark 1505 ⭐ (+16) 🦈
+- opendia 1950 ⭐ (+17)
+
+note: PR and commit counts are page-limited lower bounds; the agent itself had no successful runs 11-13 → 12-14.
+
+⭐
+
+https://github.com/aeonfun/diel-cloud-aeon/blob/main/output/articles/shiplog-2026-12-15.md

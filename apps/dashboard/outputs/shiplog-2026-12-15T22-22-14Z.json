@@ -1,0 +1,280 @@
+{
+  "root": "card",
+  "state": {},
+  "elements": {
+    "card": {
+      "type": "Card",
+      "props": {
+        "title": "diel cloud shiplog",
+        "description": "shiplog ⭐ nov 9 → dec 15"
+      },
+      "children": [
+        "lead",
+        "sep1",
+        "h_bytes",
+        "row_rename",
+        "row_qwen",
+        "row_security",
+        "row_research",
+        "row_allbox",
+        "sep2",
+        "h_traction",
+        "traction_grid",
+        "note",
+        "article_link",
+        "closing"
+      ]
+    },
+    "lead": {
+      "type": "Text",
+      "props": {
+        "text": "aeon is now diel cloud. rename landed across every repo in one day. v0.2.0 is out.",
+        "variant": "lead"
+      },
+      "children": []
+    },
+    "sep1": {
+      "type": "Separator",
+      "props": {
+        "orientation": "horizontal"
+      },
+      "children": []
+    },
+    "h_bytes": {
+      "type": "Heading",
+      "props": {
+        "text": "the bytes",
+        "level": "h2"
+      },
+      "children": []
+    },
+    "row_rename": {
+      "type": "Stack",
+      "props": {
+        "direction": "horizontal",
+        "gap": "sm"
+      },
+      "children": [
+        "badge_rename",
+        "text_rename"
+      ]
+    },
+    "badge_rename": {
+      "type": "Badge",
+      "props": {
+        "text": "rename",
+        "variant": "default"
+      },
+      "children": []
+    },
+    "text_rename": {
+      "type": "Text",
+      "props": {
+        "text": "rename: update engine, workflows, harness adapter, CLI, MCP server, docs, all swept. @aeonframework",
+        "variant": "body"
+      },
+      "children": []
+    },
+    "row_qwen": {
+      "type": "Stack",
+      "props": {
+        "direction": "horizontal",
+        "gap": "sm"
+      },
+      "children": [
+        "badge_qwen",
+        "text_qwen"
+      ]
+    },
+    "badge_qwen": {
+      "type": "Badge",
+      "props": {
+        "text": "qwen",
+        "variant": "secondary"
+      },
+      "children": []
+    },
+    "text_qwen": {
+      "type": "Text",
+      "props": {
+        "text": "qwen code CLI is the 11th harness. `QWEN_API_KEY` & go",
+        "variant": "body"
+      },
+      "children": []
+    },
+    "row_security": {
+      "type": "Stack",
+      "props": {
+        "direction": "horizontal",
+        "gap": "sm"
+      },
+      "children": [
+        "badge_security",
+        "text_security"
+      ]
+    },
+    "badge_security": {
+      "type": "Badge",
+      "props": {
+        "text": "security",
+        "variant": "outline"
+      },
+      "children": []
+    },
+    "text_security": {
+      "type": "Text",
+      "props": {
+        "text": "security: CodeQL alerts cleared in diel-cloud, MiroShark, opendia, minitor, soul.md. least-privilege tokens on CI. @miroshark_ 🦈",
+        "variant": "body"
+      },
+      "children": []
+    },
+    "row_research": {
+      "type": "Stack",
+      "props": {
+        "direction": "horizontal",
+        "gap": "sm"
+      },
+      "children": [
+        "badge_research",
+        "text_research"
+      ]
+    },
+    "badge_research": {
+      "type": "Badge",
+      "props": {
+        "text": "research",
+        "variant": "secondary"
+      },
+      "children": []
+    },
+    "text_research": {
+      "type": "Text",
+      "props": {
+        "text": "research: py-shiny CVE-2026-123728, OpenCart, music-assistant, Prometheus varint bug",
+        "variant": "body"
+      },
+      "children": []
+    },
+    "row_allbox": {
+      "type": "Stack",
+      "props": {
+        "direction": "horizontal",
+        "gap": "sm"
+      },
+      "children": [
+        "badge_allbox",
+        "text_allbox"
+      ]
+    },
+    "badge_allbox": {
+      "type": "Badge",
+      "props": {
+        "text": "allbox",
+        "variant": "default"
+      },
+      "children": []
+    },
+    "text_allbox": {
+      "type": "Text",
+      "props": {
+        "text": "allbox: one CLI, 8 cloud sandboxes. rent a big box for minutes, throw it away",
+        "variant": "body"
+      },
+      "children": []
+    },
+    "sep2": {
+      "type": "Separator",
+      "props": {
+        "orientation": "horizontal"
+      },
+      "children": []
+    },
+    "h_traction": {
+      "type": "Heading",
+      "props": {
+        "text": "traction",
+        "level": "h2"
+      },
+      "children": []
+    },
+    "traction_grid": {
+      "type": "Grid",
+      "props": {
+        "columns": 2,
+        "gap": "md"
+      },
+      "children": [
+        "stat_dielcloud",
+        "stat_soul",
+        "stat_miroshark",
+        "stat_opendia"
+      ]
+    },
+    "stat_dielcloud": {
+      "type": "Stat",
+      "props": {
+        "label": "diel-cloud ⭐",
+        "value": "807",
+        "delta": "+18 since 11-09",
+        "trend": "up"
+      },
+      "children": []
+    },
+    "stat_soul": {
+      "type": "Stat",
+      "props": {
+        "label": "soul.md ⭐",
+        "value": "736",
+        "delta": "+33",
+        "trend": "up"
+      },
+      "children": []
+    },
+    "stat_miroshark": {
+      "type": "Stat",
+      "props": {
+        "label": "MiroShark ⭐ 🦈",
+        "value": "1505",
+        "delta": "+16",
+        "trend": "up"
+      },
+      "children": []
+    },
+    "stat_opendia": {
+      "type": "Stat",
+      "props": {
+        "label": "opendia ⭐",
+        "value": "1950",
+        "delta": "+17",
+        "trend": "up"
+      },
+      "children": []
+    },
+    "note": {
+      "type": "Alert",
+      "props": {
+        "title": "note",
+        "message": "PR and commit counts are page-limited lower bounds; the agent itself had no successful runs 11-13 → 12-14.",
+        "type": "info"
+      },
+      "children": []
+    },
+    "article_link": {
+      "type": "Link",
+      "props": {
+        "label": "output/articles/shiplog-2026-12-15.md",
+        "href": "https://github.com/aeonfun/diel-cloud-aeon/blob/main/output/articles/shiplog-2026-12-15.md"
+      },
+      "children": []
+    },
+    "closing": {
+      "type": "Text",
+      "props": {
+        "text": "⭐",
+        "variant": "muted"
+      },
+      "children": []
+    }
+  }
+}
