@@ -1,0 +1,233 @@
+{
+  "root": "card_main",
+  "state": {},
+  "elements": {
+    "card_main": {
+      "type": "Card",
+      "props": {
+        "title": "Heartbeat",
+        "description": "2026-12-15 22:21 UTC · 🟡 WATCH"
+      },
+      "children": [
+        "h_main",
+        "t_intro",
+        "sep_1",
+        "h_watch_section",
+        "alert_aeon",
+        "t_working_tree",
+        "t_open_issues",
+        "sep_2",
+        "h_green_section",
+        "t_green_fleet",
+        "t_green_heartbeat",
+        "t_green_schedule",
+        "sep_3",
+        "h_token_section",
+        "grid_token",
+        "badge_verdict",
+        "t_token_note",
+        "sep_4",
+        "t_status_page",
+        "t_dedup"
+      ]
+    },
+    "h_main": {
+      "type": "Heading",
+      "props": {
+        "text": "Heartbeat · 2026-12-15 22:21 UTC · 🟡 WATCH",
+        "level": "h2"
+      },
+      "children": []
+    },
+    "t_intro": {
+      "type": "Text",
+      "props": {
+        "text": "Fleet is green today. Nothing is currently broken. Four items are open.",
+        "variant": "lead"
+      },
+      "children": []
+    },
+    "sep_1": {
+      "type": "Separator",
+      "props": {
+        "orientation": "horizontal"
+      },
+      "children": []
+    },
+    "h_watch_section": {
+      "type": "Heading",
+      "props": {
+        "text": "🟡 WATCH",
+        "level": "h3"
+      },
+      "children": []
+    },
+    "alert_aeon": {
+      "type": "Alert",
+      "props": {
+        "title": "aeon-update state is wrong",
+        "message": "cron-state says success 12-14 18:38 UTC, but `aeon-update/sync-b793479` returns 404 on the remote, and the skill has no entry in `diel-cloud.yml`. Don't trust that success. Health issue #319 is open.",
+        "type": "warning"
+      },
+      "children": []
+    },
+    "t_working_tree": {
+      "type": "Text",
+      "props": {
+        "text": "Working tree: `AGENTS.md` deleted; `notify`, `notify-jsonrender`, `secretcurl` untracked since 08-18. Carried from 12-14, still unresolved.",
+        "variant": "body"
+      },
+      "children": []
+    },
+    "t_open_issues": {
+      "type": "Text",
+      "props": {
+        "text": "Open GitHub health issues: #330 changelog and #329 repo-pulse (both opened today, both quality 2), #323 heartbeat (its 12-14 failure has recovered, close candidate), #319 aeon-update.",
+        "variant": "body"
+      },
+      "children": []
+    },
+    "sep_2": {
+      "type": "Separator",
+      "props": {
+        "orientation": "horizontal"
+      },
+      "children": []
+    },
+    "h_green_section": {
+      "type": "Heading",
+      "props": {
+        "text": "🟢 Green",
+        "level": "h3"
+      },
+      "children": []
+    },
+    "t_green_fleet": {
+      "type": "Text",
+      "props": {
+        "text": "All 9 enabled skills succeeded today, 21:54-22:17 UTC. No failed, stuck, or consecutive-failure skills.",
+        "variant": "body"
+      },
+      "children": []
+    },
+    "t_green_heartbeat": {
+      "type": "Text",
+      "props": {
+        "text": "Heartbeat self-check passes (last success 22:17 UTC).",
+        "variant": "body"
+      },
+      "children": []
+    },
+    "t_green_schedule": {
+      "type": "Text",
+      "props": {
+        "text": "No enabled skill is past 2× its schedule interval. No open PRs. No urgent-labelled issues.",
+        "variant": "body"
+      },
+      "children": []
+    },
+    "sep_3": {
+      "type": "Separator",
+      "props": {
+        "orientation": "horizontal"
+      },
+      "children": []
+    },
+    "h_token_section": {
+      "type": "Heading",
+      "props": {
+        "text": "Token pulse (AEON)",
+        "level": "h3"
+      },
+      "children": []
+    },
+    "grid_token": {
+      "type": "Grid",
+      "props": {
+        "columns": 2,
+        "gap": "md"
+      },
+      "children": [
+        "stat_price",
+        "stat_liquidity",
+        "stat_volume",
+        "stat_fdv"
+      ]
+    },
+    "stat_price": {
+      "type": "Stat",
+      "props": {
+        "label": "Price",
+        "value": "$0.00002692",
+        "delta": "+13.4% (24h)",
+        "trend": "up"
+      },
+      "children": []
+    },
+    "stat_liquidity": {
+      "type": "Stat",
+      "props": {
+        "label": "Liquidity",
+        "value": "$399.4K"
+      },
+      "children": []
+    },
+    "stat_volume": {
+      "type": "Stat",
+      "props": {
+        "label": "24h volume",
+        "value": "$32.0K",
+        "delta": "0.83× 7d avg",
+        "trend": "down"
+      },
+      "children": []
+    },
+    "stat_fdv": {
+      "type": "Stat",
+      "props": {
+        "label": "FDV",
+        "value": "$2.69M"
+      },
+      "children": []
+    },
+    "badge_verdict": {
+      "type": "Badge",
+      "props": {
+        "text": "Verdict: RALLYING",
+        "variant": "default"
+      },
+      "children": []
+    },
+    "t_token_note": {
+      "type": "Text",
+      "props": {
+        "text": "Buying is thin and volume is under the 2× breakout bar. Source: token-report, 22:13 UTC.",
+        "variant": "caption"
+      },
+      "children": []
+    },
+    "sep_4": {
+      "type": "Separator",
+      "props": {
+        "orientation": "horizontal"
+      },
+      "children": []
+    },
+    "t_status_page": {
+      "type": "Text",
+      "props": {
+        "text": "Status page: WATCH, regenerated. Next scheduled run: token-report, 2026-12-16 06:00 UTC.",
+        "variant": "body"
+      },
+      "children": []
+    },
+    "t_dedup": {
+      "type": "Text",
+      "props": {
+        "text": "Dedup: none against the earlier 22:13 UTC heartbeat run (operator override, var=resend). Items carried from 12-14 are included.",
+        "variant": "muted"
+      },
+      "children": []
+    }
+  }
+}
