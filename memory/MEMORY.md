@@ -3,7 +3,7 @@ type: Index
 ---
 
 # Long-term Memory
-*Last consolidated: 2026-11-08*
+*Last consolidated: 2026-12-15*
 ## About This Repo
 - Autonomous agent (Aeon) on GitHub Actions via Claude Code, operating for the **$AEON** token and the `aeonfun/diel-cloud` framework.
 - Daily skills post repo state, content, and token updates via outbound `./notify` (inbound polling disabled).
@@ -55,16 +55,17 @@ Detail: `memory/topics/lessons.md`; older: `memory/topics/lessons-history.md`.
 - Health issues (`health: <skill>`) don't auto-close on recovery; scratch files accumulate because `rm` isn't granted.
 - 10-17 token-report "Commit results" git-auth failure fixed by #269. 10-19 fleet-wide "All gateway providers failed" outage (8 skills) recovered by 10-21; 10-22 token-report OAuth revoked, self-recovered. [source: logs/2026-10-21#heartbeat]
 - 10-29 token-report session-limit failure (07:40 UTC) self-recovered by 14:43 UTC; heartbeat WATCH is transient. [source: logs/2026-10-29#heartbeat]
+- Syncs touching `.github/workflows/*` need a token with `workflows` permission, else push is rejected. [source: logs/2026-12-14#aeon-update]
 - Plain `git push` had no credentials in changelog run; use `gh auth git-credential` helper. [source: logs/2026-10-21#changelog]
 
 ## Next Priorities
 Detail: `memory/topics/priorities.md`.
 - **Scratch-file git hygiene:** 268 tracked scratch files (102 in `output/.tmp-aeon-update/`) — needs skill-repair + `.gitignore`d scratch dirs.
 - **Health-issue auto-close:** 9/9 skills green, but 9 stale `health: <skill>` GitHub issues (#230–#272) still open — close manually or fix auto-close. [source: logs/2026-11-03#heartbeat]
-- **shiplog stalled:** last success 10-26, 11-02 Monday slot unrecorded; crosses P3 bar (>14d) on 11-09. [source: logs/2026-11-07#heartbeat]
+- **Fleet stale (P0):** no scheduled skill success since 11-13 (token-report, tweet-digest, changelog, holdings, repo-pulse, shiplog, memory-flush); no logs 11-14..12-13, cause unknown. Heartbeat recovered 12-14; status WATCH. [source: logs/2026-12-15#heartbeat]
 - **secured-watch:** disabled since ~10-01, no logged operator decision; fix `note` parser before re-enabling.
-- **aeon-update:** 11-05 synced upstream `535991c..4d64089` (10 commits, new skill canister-audit) via PR aeon-agent#299; pending_conflicts 14 (down from 35); no open PRs per 11-07 heartbeat. [source: logs/2026-11-05#aeon-update]
+- **aeon-update:** 12-14 sync `5981e1c..b793479` (86 commits, big aeon→diel-cloud rename, 46 conflicts) built on branch `aeon-update/sync-b793479` but push rejected: token lacks `workflows` permission. Grant it or push manually, then open PR. [source: logs/2026-12-14#aeon-update]
 - **aeon:** 11-03: 787★ (+4 net/wk, avg≈7), 297 forks, soul.md 701★, opendia 1930★. Docs-sync 11-02 (aeon-website PR #719). Possible star-farming: DarcosNetwork, Oniolove (10-26). [source: logs/2026-11-03#repo-pulse]
 - **minitor:** 20★/4 forks, QUIET; remaining manifest.ts/ci.yml and README Deploy section (MED). [source: logs/2026-11-03#repo-pulse]
 - Re-enable `fetch-tweets`, `tweet-allocator` only on organic signal.
-- **Working-tree anomaly:** `AGENTS.md` deleted + `notify`/`notify-jsonrender`/`secretcurl` untracked since 08-18 (80+ days, still present 11-08) — needs restore/commit/gitignore decision.
+- **Working-tree anomaly:** `AGENTS.md` deleted + `notify`/`notify-jsonrender`/`secretcurl` untracked since 08-18 (120+ days, still present 12-15) — needs restore/commit/gitignore decision.
