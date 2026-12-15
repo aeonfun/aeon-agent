@@ -1,17 +1,11 @@
 {
   "skill": "tweet-digest",
-  "last_analyzed": "2026-12-15T21:59:30Z",
+  "last_analyzed": "2026-12-15T22:14:22Z",
   "quality_score": 3,
-  "assessment": "Delivers a themed, account-scoped digest with per-tweet links that a reader could check, but the output shows no fetch time or date range, and its figures and the Dec 9 merge date cannot be confirmed from the output alone.",
+  "assessment": "Completed a legitimate no-op digest run: HTTP 200 fetch, dedup against the earlier run, and no net-new items worth reporting, with no invented tweet content, though it gives little tweet-level detail.",
   "flags": [],
-  "avg_score": 2.23,
+  "avg_score": 2.27,
   "history": [
-    {
-      "date": "2026-10-14",
-      "score": 2,
-      "ts": "2026-10-14T17:03:45Z",
-      "harness": "claude"
-    },
     {
       "date": "2026-10-15",
       "score": 2,
@@ -184,6 +178,12 @@
       "date": "2026-12-15",
       "score": 3,
       "ts": "2026-12-15T21:59:30Z",
+      "harness": "claude"
+    },
+    {
+      "date": "2026-12-15",
+      "score": 3,
+      "ts": "2026-12-15T22:14:22Z",
       "harness": "claude"
     }
   ]
