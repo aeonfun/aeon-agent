@@ -1,10 +1,10 @@
 {
   "skill": "holdings",
-  "last_analyzed": "2026-11-09T10:17:10Z",
-  "quality_score": 4,
-  "assessment": "Reports balance, % of supply, and 7d/30d change per the skill spec, with sources and baseline dates stated; the arithmetic is internally consistent (wallets sum to 15.22B, percentages check out). Figures can't be independently verified from the output, and the '30d' window is actually 28 days, which the footer discloses.",
+  "last_analyzed": "2026-12-15T21:59:00Z",
+  "quality_score": 3,
+  "assessment": "Reports amount (20.90B), % of supply (20.90%), and per-wallet balances with no dollar value, and honestly marks 7d/30d growth as 'building' because no snapshot falls inside either window. Figures are internally consistent, but the core 7d/30d growth deliverable is unmet and wallet addresses are truncated, so they are not fully verifiable.",
   "flags": [],
-  "avg_score": 3.67,
+  "avg_score": 3.63,
   "history": [
     {
       "date": "2026-07-30",
@@ -86,6 +86,12 @@
       "date": "2026-11-09",
       "score": 4,
       "ts": "2026-11-09T10:17:10Z",
+      "harness": "claude"
+    },
+    {
+      "date": "2026-12-15",
+      "score": 3,
+      "ts": "2026-12-15T21:59:00Z",
       "harness": "claude"
     }
   ]

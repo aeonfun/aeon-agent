@@ -1,0 +1,64 @@
+{
+  "root": "card-1",
+  "state": {},
+  "elements": {
+    "card-1": {
+      "type": "Card",
+      "props": {
+        "title": "Holdings - aeon",
+        "description": "Balances: public RPC. Supply: GeckoTerminal. Growth: own snapshots. 2026-12-15"
+      },
+      "children": [
+        "stack-1"
+      ]
+    },
+    "stack-1": {
+      "type": "Stack",
+      "props": {
+        "direction": "vertical",
+        "gap": "md"
+      },
+      "children": [
+        "stat-1",
+        "separator-1",
+        "stat-2",
+        "text-1"
+      ]
+    },
+    "stat-1": {
+      "type": "Stat",
+      "props": {
+        "label": "Holdings",
+        "value": "20.90B",
+        "delta": "20.90% of supply",
+        "trend": "neutral"
+      },
+      "children": []
+    },
+    "separator-1": {
+      "type": "Separator",
+      "props": {
+        "orientation": "horizontal"
+      },
+      "children": []
+    },
+    "stat-2": {
+      "type": "Stat",
+      "props": {
+        "label": "30d growth (last snapshot 2026-11-09)",
+        "value": "+5.68B",
+        "delta": "+37.3%",
+        "trend": "up"
+      },
+      "children": []
+    },
+    "text-1": {
+      "type": "Text",
+      "props": {
+        "text": "7d building · 30d building",
+        "variant": "body"
+      },
+      "children": []
+    }
+  }
+}
