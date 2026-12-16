@@ -1,17 +1,11 @@
 {
   "skill": "tweet-digest",
-  "last_analyzed": "2026-12-15T22:36:01Z",
+  "last_analyzed": "2026-12-16T19:55:38Z",
   "quality_score": 3,
-  "assessment": "Correct, completed no-op: one tracked account fetched successfully, the single in-window tweet was correctly deduplicated, and the run reports the result with specific, consistent identifiers, though the digest is minimal and the dedup history is not shown.",
+  "assessment": "Completes the account-based digest with themed sections, dated header, and status links that point to the tweets it summarizes. It is thin, covering only two accounts and restating tweet text with little synthesis, and nothing in it is verifiable from the output alone beyond the links.",
   "flags": [],
   "avg_score": 2.33,
   "history": [
-    {
-      "date": "2026-10-17",
-      "score": 3,
-      "ts": "2026-10-17T18:01:01Z",
-      "harness": "claude"
-    },
     {
       "date": "2026-10-18",
       "score": 2,
@@ -184,6 +178,12 @@
       "date": "2026-12-15",
       "score": 3,
       "ts": "2026-12-15T22:36:01Z",
+      "harness": "claude"
+    },
+    {
+      "date": "2026-12-16",
+      "score": 3,
+      "ts": "2026-12-16T19:55:38Z",
       "harness": "claude"
     }
   ]

@@ -1,9 +1,8 @@
-TWEET_DIGEST_OK: there was nothing new to report, so I sent no notification.
+*Tweet Digest: 2026-12-16*
 
-The only tracked account is `aeonframework`. The twitterapi.io fetch returned HTTP 200. Only one original tweet fell in the 3-day window, the post about 65 AI models run on 57 codebases (`x.com/aeonframework/status/2132811670216987013`). It was already reported earlier today, so dedup dropped it.
+*Theme: Scanner findings*
+@aeonframework: scanner found a file-read bug in Shiny (NASA, World Bank, FDA, 57M+ downloads). An uploaded file could trick it into reading any file on the server. Fixed in 1.16.0, CVE-2026-123729. - [link](https://x.com/aeonframework/status/2133096074483052768)
 
-## Summary
-- Fetched `@aeonframework` and deduplicated against the 12-14 and 12-15 logs.
-- Zero net-new tweets, so no digest was sent.
-- Appended a `### tweet-digest` entry to `memory/logs/2026-12-15.md`.
-- No follow-up needed.
+*Theme: Aeon stack & 2026 recap*
+@aeonframework: introduces the Aeon stack, 7 open-source products on one token: Diel Cloud, soul.md, OpenDia, MiroShark, allbox, x402aff, minitor ⭐ - [link](https://x.com/aeonframework/status/2133099919422415211)
+@aeonframework: "Aeon's 2026, one month a day" recap series continues with April - [link](https://x.com/aeonframework/status/2133124996998234558)

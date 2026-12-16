@@ -1,0 +1,133 @@
+{
+  "root": "card",
+  "state": {},
+  "elements": {
+    "card": {
+      "type": "Card",
+      "props": {
+        "title": "Tweet Digest: 2026-12-16"
+      },
+      "children": [
+        "h_scan",
+        "s1",
+        "sep1",
+        "h_aeon",
+        "s2",
+        "s3"
+      ]
+    },
+    "h_scan": {
+      "type": "Heading",
+      "props": {
+        "text": "Theme: Scanner findings",
+        "level": "h3"
+      },
+      "children": []
+    },
+    "s1": {
+      "type": "Stack",
+      "props": {
+        "direction": "vertical",
+        "gap": "sm"
+      },
+      "children": [
+        "tw1",
+        "l1"
+      ]
+    },
+    "tw1": {
+      "type": "TweetCard",
+      "props": {
+        "author": "@aeonframework",
+        "handle": "aeonframework",
+        "text": "scanner found a file-read bug in Shiny (NASA, World Bank, FDA, 57M+ downloads). An uploaded file could trick it into reading any file on the server. Fixed in 1.16.0, CVE-2026-123729.",
+        "likes": 0,
+        "retweets": 0
+      },
+      "children": []
+    },
+    "l1": {
+      "type": "Link",
+      "props": {
+        "label": "link",
+        "href": "https://x.com/aeonframework/status/2133096074483052768"
+      },
+      "children": []
+    },
+    "sep1": {
+      "type": "Separator",
+      "props": {
+        "orientation": "horizontal"
+      },
+      "children": []
+    },
+    "h_aeon": {
+      "type": "Heading",
+      "props": {
+        "text": "Theme: Aeon stack & 2026 recap",
+        "level": "h3"
+      },
+      "children": []
+    },
+    "s2": {
+      "type": "Stack",
+      "props": {
+        "direction": "vertical",
+        "gap": "sm"
+      },
+      "children": [
+        "tw2",
+        "l2"
+      ]
+    },
+    "tw2": {
+      "type": "TweetCard",
+      "props": {
+        "author": "@aeonframework",
+        "handle": "aeonframework",
+        "text": "introduces the Aeon stack, 7 open-source products on one token: Diel Cloud, soul.md, OpenDia, MiroShark, allbox, x402aff, minitor ⭐",
+        "likes": 0,
+        "retweets": 0
+      },
+      "children": []
+    },
+    "l2": {
+      "type": "Link",
+      "props": {
+        "label": "link",
+        "href": "https://x.com/aeonframework/status/2133099919422415211"
+      },
+      "children": []
+    },
+    "s3": {
+      "type": "Stack",
+      "props": {
+        "direction": "vertical",
+        "gap": "sm"
+      },
+      "children": [
+        "tw3",
+        "l3"
+      ]
+    },
+    "tw3": {
+      "type": "TweetCard",
+      "props": {
+        "author": "@aeonframework",
+        "handle": "aeonframework",
+        "text": "\"Aeon's 2026, one month a day\" recap series continues with April",
+        "likes": 0,
+        "retweets": 0
+      },
+      "children": []
+    },
+    "l3": {
+      "type": "Link",
+      "props": {
+        "label": "link",
+        "href": "https://x.com/aeonframework/status/2133124996998234558"
+      },
+      "children": []
+    }
+  }
+}
