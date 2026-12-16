@@ -1,17 +1,11 @@
 {
   "skill": "token-report",
-  "last_analyzed": "2026-12-15T22:35:42Z",
+  "last_analyzed": "2026-12-16T09:51:21Z",
   "quality_score": 4,
-  "assessment": "Substantive, internally consistent token report whose computed figures (24h change, volume ratio, buy/sell ratio, liquidity delta) check out against the stated inputs, with sources and timestamps given; docked slightly because the output contradicts itself on whether the article was written this run.",
+  "assessment": "Substantive, well-sourced price report with timestamped endpoints and internally consistent liquidity, whale, and buy/sell figures; minor arithmetic mismatch (57.6K / 39.8K ≈ 1.45×, not the stated 1.49×), and the sources cannot be re-fetched here to confirm.",
   "flags": [],
-  "avg_score": 3.07,
+  "avg_score": 3.13,
   "history": [
-    {
-      "date": "2026-10-18",
-      "score": 2,
-      "ts": "2026-10-18T08:58:05Z",
-      "harness": "claude"
-    },
     {
       "date": "2026-10-21",
       "score": 2,
@@ -184,6 +178,12 @@
       "date": "2026-12-15",
       "score": 4,
       "ts": "2026-12-15T22:35:42Z",
+      "harness": "claude"
+    },
+    {
+      "date": "2026-12-16",
+      "score": 4,
+      "ts": "2026-12-16T09:51:21Z",
       "harness": "claude"
     }
   ]

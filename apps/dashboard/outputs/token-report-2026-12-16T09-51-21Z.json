@@ -1,0 +1,150 @@
+{
+  "root": "card-root",
+  "state": {},
+  "elements": {
+    "card-root": {
+      "type": "Card",
+      "props": {
+        "title": "token-report",
+        "description": "$AEON status report"
+      },
+      "children": [
+        "h-main",
+        "badge-status",
+        "summary-text",
+        "sep-1",
+        "stats-grid",
+        "vol-progress",
+        "whale-note",
+        "sep-2",
+        "chart-link"
+      ]
+    },
+    "h-main": {
+      "type": "Heading",
+      "props": {
+        "text": "$AEON: RALLYING",
+        "level": "h2"
+      },
+      "children": []
+    },
+    "badge-status": {
+      "type": "Badge",
+      "props": {
+        "text": "RALLYING",
+        "variant": "default"
+      },
+      "children": []
+    },
+    "summary-text": {
+      "type": "Text",
+      "props": {
+        "text": "+19.7% over 24h on 1.49× the 7d average volume, under the 2.0× breakout bar. Top 3 trades were whale buys overnight (up to $5.0K).",
+        "variant": "lead"
+      },
+      "children": []
+    },
+    "sep-1": {
+      "type": "Separator",
+      "props": {
+        "orientation": "horizontal"
+      },
+      "children": []
+    },
+    "stats-grid": {
+      "type": "Grid",
+      "props": {
+        "columns": 3,
+        "gap": "md"
+      },
+      "children": [
+        "stat-price",
+        "stat-liq",
+        "stat-vol",
+        "stat-bs",
+        "stat-whales"
+      ]
+    },
+    "stat-price": {
+      "type": "Stat",
+      "props": {
+        "label": "Price",
+        "value": "$0.00002844",
+        "delta": "+19.7% 24h",
+        "trend": "up"
+      },
+      "children": []
+    },
+    "stat-liq": {
+      "type": "Stat",
+      "props": {
+        "label": "Liquidity",
+        "value": "$406.9K",
+        "delta": "+1.6% since last report",
+        "trend": "up"
+      },
+      "children": []
+    },
+    "stat-vol": {
+      "type": "Stat",
+      "props": {
+        "label": "Volume",
+        "value": "$57.6K",
+        "delta": "1.49× 7d avg",
+        "trend": "up"
+      },
+      "children": []
+    },
+    "stat-bs": {
+      "type": "Stat",
+      "props": {
+        "label": "Buys/Sells",
+        "value": "117/111",
+        "delta": "ratio 1.05",
+        "trend": "neutral"
+      },
+      "children": []
+    },
+    "stat-whales": {
+      "type": "Stat",
+      "props": {
+        "label": "Whales",
+        "value": "13",
+        "trend": "neutral"
+      },
+      "children": []
+    },
+    "vol-progress": {
+      "type": "Progress",
+      "props": {
+        "value": 1.49,
+        "max": 2,
+        "label": "Volume vs 2.0× breakout bar (1.49×)"
+      },
+      "children": []
+    },
+    "whale-note": {
+      "type": "Text",
+      "props": {
+        "text": "Top 3 trades: whale buys overnight, up to $5.0K.",
+        "variant": "body"
+      },
+      "children": []
+    },
+    "sep-2": {
+      "type": "Separator",
+      "props": {
+        "orientation": "horizontal"
+      },
+      "children": []
+    },
+    "chart-link": {
+      "type": "Link",
+      "props": {
+        "label": "Chart: GeckoTerminal (Base pool)",
+        "href": "https://www.geckoterminal.com/base/pools/0x4a9b9e13975d26f4e3e17c655593bb82145dd4452aedafb826d856b817c9cfd4"
+      },
+      "children": []
+    }
+  }
+}
