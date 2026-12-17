@@ -1,17 +1,11 @@
 {
   "skill": "tweet-digest",
-  "last_analyzed": "2026-12-16T19:55:38Z",
+  "last_analyzed": "2026-12-17T19:43:30Z",
   "quality_score": 3,
-  "assessment": "Completes the account-based digest with themed sections, dated header, and status links that point to the tweets it summarizes. It is thin, covering only two accounts and restating tweet text with little synthesis, and nothing in it is verifiable from the output alone beyond the links.",
+  "assessment": "Completes the account-digest job with two sourced, date-consistent tweets (snowflake IDs fall around Dec 2026), but it is thin: no time window, no account coverage, and the CVE and status IDs could not be checked here.",
   "flags": [],
-  "avg_score": 2.33,
+  "avg_score": 2.37,
   "history": [
-    {
-      "date": "2026-10-18",
-      "score": 2,
-      "ts": "2026-10-18T18:37:37Z",
-      "harness": "claude"
-    },
     {
       "date": "2026-10-21",
       "score": 2,
@@ -184,6 +178,12 @@
       "date": "2026-12-16",
       "score": 3,
       "ts": "2026-12-16T19:55:38Z",
+      "harness": "claude"
+    },
+    {
+      "date": "2026-12-17",
+      "score": 3,
+      "ts": "2026-12-17T19:43:30Z",
       "harness": "claude"
     }
   ]
