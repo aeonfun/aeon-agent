@@ -1,0 +1,102 @@
+{
+  "root": "card",
+  "state": {},
+  "elements": {
+    "card": {
+      "type": "Card",
+      "props": {
+        "title": "$AEON: RALLYING"
+      },
+      "children": [
+        "summary",
+        "sep1",
+        "stats",
+        "sep2",
+        "chart"
+      ]
+    },
+    "summary": {
+      "type": "Text",
+      "props": {
+        "text": "+5.7% over 24h on 2.5× the 7-day average volume; liquidity up 5.4% since the last report, but the biggest whale trades were sells.",
+        "variant": "lead"
+      }
+    },
+    "sep1": {
+      "type": "Separator",
+      "props": {
+        "orientation": "horizontal"
+      }
+    },
+    "stats": {
+      "type": "Grid",
+      "props": {
+        "columns": 3,
+        "gap": "md"
+      },
+      "children": [
+        "price",
+        "liq",
+        "vol",
+        "bs",
+        "whales"
+      ]
+    },
+    "price": {
+      "type": "Stat",
+      "props": {
+        "label": "Price",
+        "value": "$0.00003054",
+        "delta": "+5.7% (24h)",
+        "trend": "up"
+      }
+    },
+    "liq": {
+      "type": "Stat",
+      "props": {
+        "label": "Liquidity",
+        "value": "$428.8K",
+        "delta": "+5.4% since last report",
+        "trend": "up"
+      }
+    },
+    "vol": {
+      "type": "Stat",
+      "props": {
+        "label": "Volume",
+        "value": "$154.9K",
+        "delta": "2.5× 7d avg",
+        "trend": "up"
+      }
+    },
+    "bs": {
+      "type": "Stat",
+      "props": {
+        "label": "Buys/Sells",
+        "value": "292/221",
+        "delta": "ratio 1.32",
+        "trend": "up"
+      }
+    },
+    "whales": {
+      "type": "Stat",
+      "props": {
+        "label": "Whales",
+        "value": "23"
+      }
+    },
+    "sep2": {
+      "type": "Separator",
+      "props": {
+        "orientation": "horizontal"
+      }
+    },
+    "chart": {
+      "type": "Link",
+      "props": {
+        "label": "Chart (GeckoTerminal)",
+        "href": "https://www.geckoterminal.com/base/pools/0x4a9b9e13975d26f4e3e17c655593bb82145dd4452aedafb826d856b817c9cfd4"
+      }
+    }
+  }
+}
