@@ -1,0 +1,117 @@
+{
+  "root": "card-root",
+  "state": {},
+  "elements": {
+    "card-root": {
+      "type": "Card",
+      "props": {
+        "title": "Tweet Digest: 2026-12-18"
+      },
+      "children": [
+        "section-1",
+        "sep-1",
+        "section-2"
+      ]
+    },
+    "section-1": {
+      "type": "Stack",
+      "props": {
+        "direction": "vertical",
+        "gap": "md"
+      },
+      "children": [
+        "theme-1-heading",
+        "t1",
+        "t1-link",
+        "t2",
+        "t2-link"
+      ]
+    },
+    "theme-1-heading": {
+      "type": "Heading",
+      "props": {
+        "text": "Theme: Framework & ecosystem",
+        "level": "h3"
+      },
+      "children": []
+    },
+    "t1": {
+      "type": "TweetCard",
+      "props": {
+        "author": "aeonframework",
+        "handle": "@aeonframework",
+        "text": "Weekly thread (Dec 11-18) covers the Aeon stack launch (7 open-source products, one token), scanner fixes in Shiny and Music Assistant, and 7.5M GitHub stars now secured by Aeon"
+      },
+      "children": []
+    },
+    "t1-link": {
+      "type": "Link",
+      "props": {
+        "label": "View tweet",
+        "href": "https://x.com/aeonframework/status/2133907211856548332"
+      },
+      "children": []
+    },
+    "t2": {
+      "type": "TweetCard",
+      "props": {
+        "author": "aeonframework",
+        "handle": "@aeonframework",
+        "text": "Aeon now has a dedicated page on the gg.xyz platform"
+      },
+      "children": []
+    },
+    "t2-link": {
+      "type": "Link",
+      "props": {
+        "label": "View tweet",
+        "href": "https://x.com/aeonframework/status/2133840830863400992"
+      },
+      "children": []
+    },
+    "sep-1": {
+      "type": "Separator",
+      "props": {
+        "orientation": "horizontal"
+      },
+      "children": []
+    },
+    "section-2": {
+      "type": "Stack",
+      "props": {
+        "direction": "vertical",
+        "gap": "md"
+      },
+      "children": [
+        "theme-2-heading",
+        "t3",
+        "t3-link"
+      ]
+    },
+    "theme-2-heading": {
+      "type": "Heading",
+      "props": {
+        "text": "Theme: Origins series",
+        "level": "h3"
+      },
+      "children": []
+    },
+    "t3": {
+      "type": "TweetCard",
+      "props": {
+        "author": "aeonframework",
+        "handle": "@aeonframework",
+        "text": "\"Aeon's 2026, one month a day\" continues with June"
+      },
+      "children": []
+    },
+    "t3-link": {
+      "type": "Link",
+      "props": {
+        "label": "View tweet",
+        "href": "https://x.com/aeonframework/status/2133849756892020991"
+      },
+      "children": []
+    }
+  }
+}

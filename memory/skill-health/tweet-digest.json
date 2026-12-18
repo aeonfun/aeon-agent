@@ -1,17 +1,11 @@
 {
   "skill": "tweet-digest",
-  "last_analyzed": "2026-12-17T19:43:30Z",
+  "last_analyzed": "2026-12-18T20:30:52Z",
   "quality_score": 3,
-  "assessment": "Completes the account-digest job with two sourced, date-consistent tweets (snowflake IDs fall around Dec 2026), but it is thin: no time window, no account coverage, and the CVE and status IDs could not be checked here.",
+  "assessment": "Accurate-looking digest of three @aeonframework posts with links; the tweet IDs are timestamp-consistent with a Dec 2026 run, but the output shows no fetch evidence and coverage is thin.",
   "flags": [],
-  "avg_score": 2.37,
+  "avg_score": 2.4,
   "history": [
-    {
-      "date": "2026-10-21",
-      "score": 2,
-      "ts": "2026-10-21T00:38:26Z",
-      "harness": "claude"
-    },
     {
       "date": "2026-10-21",
       "score": 3,
@@ -184,6 +178,12 @@
       "date": "2026-12-17",
       "score": 3,
       "ts": "2026-12-17T19:43:30Z",
+      "harness": "claude"
+    },
+    {
+      "date": "2026-12-18",
+      "score": 3,
+      "ts": "2026-12-18T20:30:52Z",
       "harness": "claude"
     }
   ]
