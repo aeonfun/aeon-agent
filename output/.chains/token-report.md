@@ -1,8 +1,8 @@
 *$AEON: RALLYING*
 
-+5.7% over 24h on 2.5× the 7-day average volume; liquidity up 5.4% since the last report, but the biggest whale trades were sells.
+Up 7.0% over 24h on 1.59× the 7d average volume; holding above $0.00003 for a second day.
 
-Price $0.00003054 (+5.7% 24h) | Liq $428.8K (+5.4% since last report) | Vol $154.9K (2.5× 7d)
-Buys/Sells 292/221 (ratio 1.32) | Whales: 23
+Price $0.00003207 (+7.0% 24h) | Liq $443.1K (+3.3% since last report) | Vol $114.9K (1.59× 7d)
+Buys/Sells 178/131 (ratio 1.36) | Whales: 20
 
 Chart: https://www.geckoterminal.com/base/pools/0x4a9b9e13975d26f4e3e17c655593bb82145dd4452aedafb826d856b817c9cfd4

@@ -1,17 +1,11 @@
 {
   "skill": "token-report",
-  "last_analyzed": "2026-12-17T07:47:36Z",
+  "last_analyzed": "2026-12-18T09:30:59Z",
   "quality_score": 4,
-  "assessment": "Covers the price, volume, liquidity, and context job with timestamped API sources and figures that mostly reconcile (volume ratio, liquidity change, 7d and 30d returns), but the prior buy/sell ratio is given as 1.05 in the table and 1.15 in the prose.",
+  "assessment": "Substantive, well-structured price report with cited endpoints, timestamps, and disclosed gaps (X search and treasury not used). Internal figures reconcile (buys/sells ratio, whale split, 24h/7d/30d deltas). Minor issues: the 30d % is slightly off from the stated base price, and the 'held above $0.00003 for two days' claim is not backed by the shown data, since the implied 24h-ago price was below that level.",
   "flags": [],
-  "avg_score": 3.2,
+  "avg_score": 3.27,
   "history": [
-    {
-      "date": "2026-10-22",
-      "score": 2,
-      "ts": "2026-10-22T14:54:14Z",
-      "harness": "claude"
-    },
     {
       "date": "2026-10-23",
       "score": 2,
@@ -184,6 +178,12 @@
       "date": "2026-12-17",
       "score": 4,
       "ts": "2026-12-17T07:47:36Z",
+      "harness": "claude"
+    },
+    {
+      "date": "2026-12-18",
+      "score": 4,
+      "ts": "2026-12-18T09:30:59Z",
       "harness": "claude"
     }
   ]
