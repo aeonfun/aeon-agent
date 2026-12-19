@@ -1,0 +1,123 @@
+{
+  "root": "card",
+  "state": {},
+  "elements": {
+    "card": {
+      "type": "Card",
+      "props": {
+        "title": "$AEON: BREAKOUT",
+        "description": "token-report"
+      },
+      "children": [
+        "headline",
+        "sep1",
+        "stats",
+        "sep2",
+        "whaleNote",
+        "chartLink"
+      ]
+    },
+    "headline": {
+      "type": "Text",
+      "props": {
+        "text": "Price up 53.2% in 24h on 2.59× the 7-day average volume; top-pool liquidity grew 25% since the last report.",
+        "variant": "lead"
+      },
+      "children": []
+    },
+    "sep1": {
+      "type": "Separator",
+      "props": {
+        "orientation": "horizontal"
+      },
+      "children": []
+    },
+    "stats": {
+      "type": "Grid",
+      "props": {
+        "columns": 3,
+        "gap": "md"
+      },
+      "children": [
+        "price",
+        "liq",
+        "vol",
+        "buysSells",
+        "whales"
+      ]
+    },
+    "price": {
+      "type": "Stat",
+      "props": {
+        "label": "Price",
+        "value": "$0.00004822",
+        "delta": "+53.2% 24h",
+        "trend": "up"
+      },
+      "children": []
+    },
+    "liq": {
+      "type": "Stat",
+      "props": {
+        "label": "Liq",
+        "value": "$553.9K",
+        "delta": "+25.0% since last report",
+        "trend": "up"
+      },
+      "children": []
+    },
+    "vol": {
+      "type": "Stat",
+      "props": {
+        "label": "Vol",
+        "value": "$222.1K",
+        "delta": "2.59× 7d",
+        "trend": "up"
+      },
+      "children": []
+    },
+    "buysSells": {
+      "type": "Stat",
+      "props": {
+        "label": "Buys/Sells",
+        "value": "490/255",
+        "delta": "ratio 1.92",
+        "trend": "up"
+      },
+      "children": []
+    },
+    "whales": {
+      "type": "Stat",
+      "props": {
+        "label": "Whales",
+        "value": "22",
+        "delta": "11 buys / 11 sells",
+        "trend": "neutral"
+      },
+      "children": []
+    },
+    "sep2": {
+      "type": "Separator",
+      "props": {
+        "orientation": "horizontal"
+      },
+      "children": []
+    },
+    "whaleNote": {
+      "type": "Text",
+      "props": {
+        "text": "Whales: 22 (11 buys / 11 sells, the 3 largest were sells)",
+        "variant": "caption"
+      },
+      "children": []
+    },
+    "chartLink": {
+      "type": "Link",
+      "props": {
+        "label": "Chart",
+        "href": "https://www.geckoterminal.com/base/pools/0x4a9b9e13975d26f4e3e17c655593bb82145dd4452aedafb826d856b817c9cfd4"
+      },
+      "children": []
+    }
+  }
+}
